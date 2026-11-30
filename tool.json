@@ -23,5 +23,9 @@
   "result_directory": {
     "path": "results/",
     "title": "Canadian airport passenger traffic histories"
+  },
+  "dataset": {
+    "title": "Canadian airport passenger traffic and screened passengers",
+    "section": "sources"
   }
 }
