@@ -38,3 +38,17 @@ class PublicationTests(unittest.TestCase):
         ds=next(x for x in data['@graph'] if x['@type']=='Dataset')
         self.assertEqual(ds['creator']['@type'],'Organization')
         self.assertTrue(ds['license'].startswith('https://') and ds['isBasedOn'])
+
+    def test_ranking_keeps_reference_periods_and_ties_separate(self):
+        from rankings import by_period
+        rows = [[name, 'Annual', 'ON', '', '', '', '', name] for name in 'ABC']
+        records = {'A':[['2025', 12],['2024', 15]], 'B':[['2024',15]], 'C':[['2024',0], ['2025',None]]}
+        rankings = by_period(rows, records)
+        self.assertEqual(rankings['2025'], [[1,'A','ON',12]])
+        self.assertEqual([r[0] for r in rankings['2024']], [1,1,3])
+        for spec in json.loads((ROOT/'web/config.json').read_text())['rankings']:
+            path = 'results/'+spec['slug']+'/'
+            page = (ROOT/'dist'/path/'index.html').read_text()
+            self.assertIn(path, (ROOT/'dist/sitemap.xml').read_text())
+            self.assertIn('ranked first with', page)
+            self.assertIn('<tbody id="ranked"><tr>', page)

@@ -27,6 +27,13 @@ try:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         (ROOT/'browser-checks').mkdir(exist_ok=True)
         page.screenshot(path=str(ROOT/'browser-checks/mobile.png'))
+        page.goto('http://127.0.0.1:'+str(server.server_port)+'/results/screened-passenger-rankings/')
+        selector=page.get_by_label('Reporting period',exact=True)
+        expect(selector).to_be_visible()
+        periods=selector.locator('option').all_text_contents()
+        selector.select_option(periods[1])
+        expect(page.locator('#rank-heading')).to_contain_text(periods[1])
+        assert page.locator('#ranked tr').count() > 1
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

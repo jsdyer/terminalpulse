@@ -3,7 +3,7 @@
 Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019. [Open Terminal Pulse](https://coolcode.ca/terminalpulse/) · [Saved results](https://coolcode.ca/terminalpulse/results/)
 
 <!-- coolcode:guide -->
-Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait.
+Compare airport rankings for one calendar year or one screening month in the saved results. Equal counts share a rank, and each table includes only airports reporting that period. Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -15,7 +15,7 @@ Statistics Canada annual airport movements and monthly screening series. Each re
 
 ## Expand or customize
 
-Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
+Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. Configure the two comparison series in `rankings`. Rankings are rebuilt from the same saved per-airport histories as the search. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 
 ## Refresh and publish
 

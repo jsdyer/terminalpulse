@@ -147,5 +147,23 @@
   "directoryTitle": "Canadian airport passenger traffic histories",
   "example": "YVR",
   "cron": "23 8 * * 3",
-  "license": "https://www.statcan.gc.ca/en/reference/licence"
+  "license": "https://www.statcan.gc.ca/en/reference/licence",
+  "rankings": [
+    {
+      "key": "annual",
+      "slug": "busiest-canadian-airports",
+      "measure": "Annual passenger movements",
+      "title": "Canada’s busiest airports by annual passenger traffic",
+      "definition": "Compare passenger movements at reporting airports for a single calendar year. The annual count includes passengers boarding and leaving aircraft.",
+      "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301"
+    },
+    {
+      "key": "monthly",
+      "slug": "screened-passenger-rankings",
+      "measure": "Monthly screened passengers",
+      "title": "Canadian airport rankings by monthly screened passengers",
+      "definition": "Compare passengers screened at the eight airports in Statistics Canada’s screening series for a single month.",
+      "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
+    }
+  ]
 }

@@ -1,0 +1,66 @@
+"""Rank airports within one measure and one reference period from saved histories."""
+from collections import defaultdict
+from html import escape
+import json
+from urllib.parse import urlencode
+
+
+def by_period(airports, histories):
+    periods = defaultdict(list)
+    for row in airports:
+        seen = set()
+        for period, passengers, *_ in histories[row[7]]:
+            if period in seen:
+                raise ValueError(f"Repeated reference period in {row[7]}")
+            seen.add(period)
+            if passengers is None:
+                continue
+            if type(passengers) is not int or passengers < 0:
+                raise ValueError("Unexpected passenger count")
+            periods[period].append([row[0], row[2], passengers])
+    for entries in periods.values():
+        entries.sort(key=lambda e: (-e[2], e[0], e[1]))
+        previous = None
+        for position, entry in enumerate(entries, 1):
+            if entry[2] != previous:
+                rank = position
+                previous = entry[2]
+            entry.insert(0, rank)
+    return dict(sorted(periods.items(), reverse=True))
+
+
+def publish_rankings(dist, web, records, config, base, render):
+    folder = dist / 'rankings'
+    folder.mkdir()
+    histories = {}
+    for path in (web / 'data/details').glob('*.json'):
+        histories.update(json.loads(path.read_text()))
+    links = []
+    for spec in config['rankings']:
+        measure = spec['measure']
+        periods = by_period([row for row in records if row[1] == measure], histories)
+        latest = next(iter(periods))
+        values = periods[latest]
+        (folder / (spec['key'] + '.json')).write_text(json.dumps(periods, ensure_ascii=False, separators=(',', ':')))
+        path = 'results/' + spec['slug'] + '/'
+        title = spec['title']
+        options = ''.join(f'<option>{escape(p)}</option>' for p in periods)
+        def history_url(name, province):
+            return base + '?' + urlencode(dict(group=measure, q=name, facet=province))
+        rows = ''.join(f'<tr><th scope="row">{rank}</th><td><a href="{escape(history_url(name,prov))}">{escape(name)}</a></td>'
+                       f'<td>{escape(prov)}</td><td>{count:,}</td></tr>' for rank,name,prov,count in values)
+        subtitle = f'{len(values):,} airports reported a value for {latest}.'
+        sources = f'<a href="{escape(spec["source"])}">Statistics Canada source table</a>'
+        lead_name, lead_count = values[0][1], values[0][3]
+        lead = f'{lead_name} ranked first with {lead_count:,} passengers in {latest}.'
+        body = (f'<h1>{escape(title)}</h1><p class="intro">{escape(spec["definition"])}</p>'
+                f'<p>{sources}. Equal counts share a rank. Airports without a value for the selected period are omitted.</p>'
+                f'<label id="period-control" hidden>Reporting period <select id="rank-period" aria-label="Reporting period">{options}</select></label>'
+                f'<h2 id="rank-heading">{escape(measure)} in {latest}</h2><p id="rank-summary" role="status">{escape(subtitle+" "+lead)}</p>'
+                f'<div class="scroll"><table><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>'
+                f'<th scope="col">Province or territory</th><th scope="col">Passengers</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
+                f'<p><a href="../">Browse all saved airport results</a></p>'
+                f'<script type="module" src="../../rankings.mjs" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
+        render(path, title, subtitle + ' ' + lead, body)
+        links.append('<li><a href="'+base+path+'">'+escape(title)+'</a></li>')
+    return ''.join(links)
