@@ -17,6 +17,8 @@ Statistics Canada annual airport movements and monthly screening series. Each re
 
 Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. Configure the two comparison series in `rankings`. Rankings are rebuilt from the same saved per-airport histories as the search. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 
+The public `airport-years.json` (schema version 1) exposes annual passenger movements by IATA code and calendar year for airports identified in `airportCodes`. Missing years are omitted, zeroes are preserved, and each snapshot includes its Statistics Canada table and check time. Halifax Stanfield’s saved page links to the airport’s occurrence records.
+
 ## Refresh and publish
 
 Use Python 3.12 and Node 22 or later. Run from the repository root.

@@ -52,3 +52,22 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(path, (ROOT/'dist/sitemap.xml').read_text())
             self.assertIn('ranked first with', page)
             self.assertIn('<tbody id="ranked"><tr>', page)
+
+    def test_airport_years_feed_matches_actual_historical_counts(self):
+        feed=json.loads((ROOT/'dist/airport-years.json').read_text())
+        self.assertEqual(feed['schema_version'],1)
+        config=json.loads((ROOT/'web/config.json').read_text())
+        data=ROOT/'web/data'
+        histories={}
+        for p in (data/'details').glob('*.json'):
+            histories.update(json.loads(p.read_text()))
+        series=next(s for s in config['series'] if s['key']=='annual')
+        self.assertEqual(feed['source'],series['url'])
+        self.assertEqual(set(feed['airports']),set(config['airportCodes'].values()))
+        for code,obj in feed['airports'].items():
+            name=obj['name'].removesuffix(' ('+code+')')
+            key='annual-'+name+', '+obj['province']
+            self.assertEqual(obj['years'],{d:n for d,n,*_ in histories[key] if n is not None})
+        html=(ROOT/'dist/results/halifax-airport-passenger-traffic/index.html').read_text()
+        self.assertIn('/records/halifax-stanfield-airport/',html)
+        self.assertIn('/records/a15h0002/',html)

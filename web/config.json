@@ -51,7 +51,17 @@
       "title": "Halifax Stanfield airport passenger traffic",
       "group": "",
       "q": "YHZ",
-      "facet": ""
+      "facet": "",
+      "related": [
+        [
+          "Transportation Safety Board occurrence A15H0002 at Halifax Stanfield",
+          "https://coolcode.ca/occurrenceatlas/records/a15h0002/"
+        ],
+        [
+          "Reported aviation occurrences at Halifax Stanfield",
+          "https://coolcode.ca/strangeskies/records/halifax-stanfield-airport/"
+        ]
+      ]
     },
     {
       "slug": "toronto-pearson-passenger-traffic",

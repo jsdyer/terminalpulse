@@ -29,12 +29,30 @@ def by_period(airports, histories):
     return dict(sorted(periods.items(), reverse=True))
 
 
-def publish_rankings(dist, web, records, config, base, render):
+def publish_rankings(dist, web, records, config, base, render, checked_at):
     folder = dist / 'rankings'
     folder.mkdir()
     histories = {}
     for path in (web / 'data/details').glob('*.json'):
         histories.update(json.loads(path.read_text()))
+    annual = next(series for series in config['series'] if series['key'] == 'annual')
+    known = {f'{name} ({code})': code for name, code in config['airportCodes'].items()}
+    airports = {}
+    for row in records:
+        if row[1] != annual['name'] or row[0] not in known:
+            continue
+        code = known[row[0]]
+        if code in airports:
+            raise ValueError(f"Ambiguous airport code: {code}")
+        years = {period:count for period,count,*sectors in histories[row[7]] if count is not None}
+        if any(not (year.isdecimal() and len(year) == 4) for year in years):
+            raise ValueError("Unexpected annual reference period")
+        airports[code] = {'name':row[0], 'province':row[2], 'years':years}
+    if not airports:
+        raise ValueError("No recognized airports with annual observations")
+    airport_years = {'schema_version':1, 'source':annual['url'], 'checked_at':checked_at,
+                     'measure':annual['name'], 'unit':'passengers', 'airports':airports}
+    (dist / 'airport-years.json').write_text(json.dumps(airport_years, ensure_ascii=False, separators=(',', ':')) + '\n')
     links = []
     for spec in config['rankings']:
         measure = spec['measure']

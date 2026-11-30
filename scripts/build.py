@@ -73,7 +73,7 @@ def build(root=ROOT):
                      'isBasedOn':[url for _,url in c['sources']]}
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
         (target/'index.html').write_text(shell)
-    ranking_links = publish_rankings(dist,web,allrows,c,base,render)
+    ranking_links = publish_rankings(dist,web,allrows,c,base,render,snap["checked_at"])
     def links():
         return '<ul class="pages">'+''.join('<li>'+link(base+'results/'+p['slug']+'/',p['title'])+'</li>' for p in c['pages'])+ranking_links+'</ul>'
     listings=[]
@@ -90,7 +90,11 @@ def build(root=ROOT):
         for row in selected[:25]:
             table+='<tr>'+''.join('<td>'+esc(fmt(row[i]) if row[i] not in ('',None) else '—')+'</td>' for i in columns)+'</tr>'
         table+='</tbody></table></div>'
-        render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
+        further = ''
+        if p.get('related'):
+            further = '<aside><h2>Halifax Stanfield occurrence records</h2><p>Read the airport’s incident reports alongside the traffic history. An occurrence report and a passenger movement measure different things.</p><ul>'
+            further += ''.join('<li>'+link(url,label)+'</li>' for label,url in p['related'])+'</ul></aside>'
+        render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+further+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
     render('results/',c['directoryTitle'],c['description'],directory+'<h2>Rank airports for one period</h2><ul>'+ranking_links+'</ul>')
