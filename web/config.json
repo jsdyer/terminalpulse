@@ -1,0 +1,147 @@
+{
+  "id": "terminalpulse",
+  "name": "Terminal Pulse",
+  "searchTitle": "Canadian airport passenger traffic by airport and year",
+  "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+  "creator": "Statistics Canada",
+  "sources": [
+    [
+      "Annual air passenger traffic · Table 23-10-0253-01",
+      "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301"
+    ],
+    [
+      "Monthly screened traffic · Table 23-10-0312-01",
+      "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
+    ]
+  ],
+  "note": "Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait.",
+  "columns": [
+    "Airport",
+    "Measure",
+    "Province or territory",
+    "Latest available period",
+    "Passengers",
+    "Change from previous year",
+    "Change from 2019",
+    "History identifier",
+    "Source URL"
+  ],
+  "groupLabel": "Measures",
+  "facetIndex": 2,
+  "show": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "defaultGroup": "Annual passenger movements",
+  "allowAll": true,
+  "pages": [
+    {
+      "slug": "vancouver-airport-passenger-traffic",
+      "title": "Vancouver airport passenger traffic and 2019 comparison",
+      "group": "",
+      "q": "YVR",
+      "facet": ""
+    },
+    {
+      "slug": "halifax-airport-passenger-traffic",
+      "title": "Halifax Stanfield airport passenger traffic",
+      "group": "",
+      "q": "YHZ",
+      "facet": ""
+    },
+    {
+      "slug": "toronto-pearson-passenger-traffic",
+      "title": "Toronto Pearson airport passenger traffic",
+      "group": "",
+      "q": "YYZ",
+      "facet": ""
+    },
+    {
+      "slug": "montreal-trudeau-passenger-traffic",
+      "title": "Montréal Trudeau airport passenger traffic",
+      "group": "",
+      "q": "YUL",
+      "facet": ""
+    }
+  ],
+  "related": [
+    [
+      "Plane Here",
+      "https://coolcode.ca/planehere/"
+    ],
+    [
+      "Aviation occurrence reports",
+      "https://coolcode.ca/strangeskies/"
+    ],
+    [
+      "Occurrence Atlas",
+      "https://coolcode.ca/occurrenceatlas/"
+    ]
+  ],
+  "links": [
+    [
+      8,
+      "Statistics Canada table"
+    ]
+  ],
+  "detailFile": 7,
+  "detailLabel": "Passenger history by period and sector",
+  "detailColumns": [
+    "Period",
+    "Passengers",
+    "Domestic",
+    "Transborder",
+    "Other international"
+  ],
+  "series": [
+    {
+      "name": "Annual passenger movements",
+      "file": "airannual.zip",
+      "key": "annual",
+      "field": "Air passenger traffic",
+      "measures": [
+        "Total, passengers enplaned and deplaned",
+        "Domestic sector",
+        "Transborder sector",
+        "Other International sector"
+      ],
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301"
+    },
+    {
+      "name": "Monthly screened passengers",
+      "file": "airmonth.zip",
+      "key": "monthly",
+      "field": "Screened traffic",
+      "measures": [
+        "Total passengers",
+        "Domestic sector passengers",
+        "Transborder sector passengers",
+        "Other International sector passengers"
+      ],
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
+    }
+  ],
+  "airportCodes": {
+    "Vancouver International": "YVR",
+    "Halifax/Robert L Stanfield International": "YHZ",
+    "Toronto/Lester B Pearson International": "YYZ",
+    "Montréal/Pierre Elliott Trudeau International": "YUL",
+    "Ottawa/Macdonald-Cartier International": "YOW",
+    "Winnipeg/James Armstrong Richardson International": "YWG",
+    "Edmonton International": "YEG",
+    "Calgary International": "YYC"
+  },
+  "inputs": {
+    "annual": "https://www150.statcan.gc.ca/n1/tbl/csv/23100253-eng.zip",
+    "monthly": "https://www150.statcan.gc.ca/n1/tbl/csv/23100312-eng.zip"
+  },
+  "sourceLine": "Statistics Canada annual airport movements and monthly screening series.",
+  "directoryTitle": "Canadian airport passenger traffic histories",
+  "example": "YVR",
+  "cron": "23 8 * * 3",
+  "license": "https://www.statcan.gc.ca/en/reference/licence"
+}

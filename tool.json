@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "terminalpulse",
+  "title": "Terminal Pulse",
+  "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+  "category": "places",
+  "icon": "map",
+  "tags": [
+    "Canada",
+    "airports",
+    "traffic",
+    "flights",
+    "passengers",
+    "travel"
+  ],
+  "url": "/terminalpulse/",
+  "source": "https://github.com/jsdyer/terminalpulse",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada annual airport movements and monthly screening series."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Canadian airport passenger traffic histories"
   }
 }
