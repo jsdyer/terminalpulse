@@ -1,4 +1,4 @@
-import {selectRows, sourceLink} from './model.mjs';
+import {passengerCount, selectRows, sourceLink} from './model.mjs?v=2';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
@@ -30,7 +30,7 @@ function draw(cfg) {
   for (const row of found.slice(page * take, (page + 1) * take)) {
     const item = el('li'), title = el('h3', row[0]), details = el('dl');
     for (const i of cfg.show) {
-      if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
+      if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], i === 4 ? passengerCount(row[i]) : row[i]);
     }
     item.append(title, details);
     for (const [i,label] of cfg.links || []) {
@@ -51,7 +51,13 @@ function draw(cfg) {
           for (const label of cfg.detailColumns) head.append(el('th',label));
           const thead=el('thead');
           thead.append(head);const tbody=el('tbody');
-          for (const entry of detail) {const tr=el('tr');for (const val of entry) tr.append(el('td', val === null ? 'Unreported' : val));tbody.append(tr);}
+          table.className='history';
+          for (const [period, ...counts] of detail) {
+            const tr=el('tr');
+            tr.append(el('td',period));
+            for (const count of counts) tr.append(el('td',passengerCount(count)));
+            tbody.append(tr);
+          }
           table.append(thead,tbody);wrapper.append(table);more.append(wrapper);
         } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
       }); item.append(more);

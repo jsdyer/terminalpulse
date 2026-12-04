@@ -8,6 +8,8 @@ Compare airport rankings for one calendar year or one screening month in the sav
 
 ## Data and interpretation
 
+Passenger totals use comma separators in search results and expanded histories. Paste a count with or without commas. Calendar years and percentage changes keep their original formatting. A displayed zero is a reported count. Unreported history cells have no published value.
+
 Statistics Canada annual airport movements and monthly screening series. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
 
 - [Annual air passenger traffic · Table 23-10-0253-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301)

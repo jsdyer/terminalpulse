@@ -34,6 +34,22 @@ try:
         selector.select_option(periods[1])
         expect(page.locator('#rank-heading')).to_contain_text(periods[1])
         assert page.locator('#ranked tr').count() > 1
+        page.goto('http://127.0.0.1:'+str(server.server_port)+'/?group=Annual+passenger+movements&q=yvr')
+        record=page.locator('#rows li').first
+        count=record.locator('dt:text-is("Passengers") + dd').inner_text()
+        assert ',' in count and count == format(int(count.replace(',', '')), ',')
+        period=record.locator('dt:text-is("Latest available period") + dd').inner_text()
+        assert period.isdigit() and len(period)==4
+        record.locator('summary').click()
+        year=record.locator('tbody tr').filter(has=page.get_by_role('cell',name=period,exact=True))
+        expect(year.locator('td').nth(1)).to_have_text(count)
+        for value in year.locator('td:not(:first-child)').all_text_contents():
+            if value!='Unreported':
+                assert value==format(int(value.replace(',', '')), ',')
+        page.locator('#query').fill('yvr '+count)
+        page.get_by_role('button',name='Search',exact=True).click()
+        expect(record).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors,errors
         browser.close()
 finally:server.shutdown()
