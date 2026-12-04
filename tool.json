@@ -1,7 +1,7 @@
 {
   "id": "terminalpulse",
   "title": "Terminal Pulse",
-  "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -10,7 +10,12 @@
     "traffic",
     "flights",
     "passengers",
-    "travel"
+    "travel",
+    "airport charts",
+    "YVR",
+    "Halifax",
+    "Toronto",
+    "screening"
   ],
   "url": "/terminalpulse/",
   "source": "https://github.com/jsdyer/terminalpulse",

@@ -66,11 +66,11 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
         def history_url(name, province):
             return base + '?' + urlencode(dict(group=measure, q=name, facet=province))
         rows = ''.join(f'<tr><th scope="row">{rank}</th><td><a href="{escape(history_url(name,prov))}">{escape(name)}</a></td>'
-                       f'<td>{escape(prov)}</td><td>{count:,}</td></tr>' for rank,name,prov,count in values)
+                       f'<td>{escape(prov)}</td><td class="rank-count">{count:,}<span style="width:{100*count/(values[0][3] or 1):.5f}%"></span></td></tr>' for rank,name,prov,count in values)
         subtitle = f'{len(values):,} airports reported a value for {latest}.'
         sources = f'<a href="{escape(spec["source"])}">Statistics Canada source table</a>'
         lead_name, lead_count = values[0][1], values[0][3]
-        lead = f'{lead_name} ranked first with {lead_count:,} passengers in {latest}.'
+        lead = f'{lead_name} ranked first with {lead_count:,} passengers in {latest}. Bars show each count relative to the busiest reporting airport.'
         body = (f'<h1>{escape(title)}</h1><p class="intro">{escape(spec["definition"])}</p>'
                 f'<p>{sources}. Equal counts share a rank. Airports without a value for the selected period are omitted.</p>'
                 f'<label id="period-control" hidden>Reporting period <select id="rank-period" aria-label="Reporting period">{options}</select></label>'
@@ -78,7 +78,7 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
                 f'<div class="scroll"><table><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>'
                 f'<th scope="col">Province or territory</th><th scope="col">Passengers</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
                 f'<p><a href="../">Browse all saved airport results</a></p>'
-                f'<script type="module" src="../../rankings.mjs" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
+                f'<script type="module" src="../../rankings.mjs?v=3" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
         page_title, description = title, subtitle + ' ' + lead
         if spec['key'] == 'annual':
             page_title = f"Canada’s busiest airports in {latest} by passenger count"

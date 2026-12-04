@@ -23,3 +23,27 @@ test('a copied passenger count matches the same raw record',()=>{
  const rows=[['Vancouver YVR','2025',23456789]];
  for (const q of ['YVR 23,456,789','YVR 23456789']) assert.deepEqual(selectRows(rows,q,'',1),rows);
 });
+
+import {calendar,difference,tickStep} from '../web/model.mjs';
+test('annual charts keep missing years and distinguish unknown sectors from zero',()=>{
+ const lines=[[['2023',14,null],['2021',9,0]],[['2024',18,7],['2021',12,4]]];
+ assert.deepEqual(calendar(lines,2),[
+  {date:'2021',counts:[0,4]}, {date:'2022',counts:[null,null]},
+  {date:'2023',counts:[null,null]}, {date:'2024',counts:[null,7]}
+ ]);
+ assert.equal(calendar(lines,1)[2].counts[0],14);
+});
+test('screening months cross year boundaries and can be compared seasonally',()=>{
+ const h=[[['2019-11',3],['2021-01',4]]];
+ assert.equal(calendar(h,1).length,15);
+ assert.deepEqual(calendar(h,1,'11'),[{date:'2019-11',counts:[3]},{date:'2020-11',counts:[null]}]);
+ assert.equal(calendar(h,1)[2].date,'2020-01');
+});
+test('percentage comparisons need a positive base, preserve real zero and rounded small changes',()=>{
+ assert.equal(difference(null,4),null);
+ assert.equal(difference(10,0),null);
+ assert.equal(difference(0,10),'100.0% lower');
+ assert.equal(difference(10,10),'unchanged');
+ assert.equal(difference(10001,10000),'under 0.1% higher');
+ for(const n of [0,1,6,27,8000,26013167])assert.ok(tickStep(n)>0 && n<=5*tickStep(n));
+});

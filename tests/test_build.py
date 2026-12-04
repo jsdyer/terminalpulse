@@ -23,6 +23,13 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(base+path,(ROOT/'dist/index.html').read_text())
         self.assertFalse('{{' in (ROOT/'dist/index.html').read_text())
 
+    def test_saved_airport_charts_link_each_bar_to_a_specific_history_period(self):
+        html=(ROOT/'dist/results/vancouver-airport-passenger-traffic/index.html').read_text()
+        self.assertEqual(html.count('class="saved-chart"'),2)
+        self.assertIn('period=2019#traffic',html)
+        self.assertIn('period=2019-01#traffic',html)
+        self.assertIn('class="rank-count"',(ROOT/'dist/results/busiest-canadian-airports/index.html').read_text())
+
     def test_shards_cover_the_capture_and_are_nonempty(self):
         data=ROOT/'web/data'; index=json.loads((data/'index.json').read_text())
         self.assertEqual(index['count'],sum(g['count'] for g in index['groups']))

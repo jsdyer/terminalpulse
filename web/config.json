@@ -1,8 +1,8 @@
 {
   "id": "terminalpulse",
   "name": "Terminal Pulse",
-  "searchTitle": "Canadian airport passenger traffic by airport and year",
-  "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+  "searchTitle": "Canadian airport passenger charts by year and month",
+  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019.",
   "creator": "Statistics Canada",
   "sources": [
     [
@@ -14,7 +14,7 @@
       "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
     ]
   ],
-  "note": "Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait.",
+  "note": "Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. A gap means the count was unavailable. Transborder covers travel between Canada and the United States. Other international covers travel beyond those two countries. Airport activity here measures past traffic and does not estimate today’s security wait.",
   "columns": [
     "Airport",
     "Measure",
@@ -175,5 +175,6 @@
       "definition": "Compare passengers screened at the eight airports in Statistics Canada’s screening series for a single month.",
       "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
     }
-  ]
+  ],
+  "chartAirport": "YVR"
 }

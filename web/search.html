@@ -1,5 +1,27 @@
 <h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<nav id="view" class="switch" aria-label="Choose a view"><a href="#form">Find an airport ↓</a><a id="swap" hidden></a><a href="results/busiest-canadian-airports/">Airport rankings</a></nav>
+<section id="traffic" hidden tabindex="-1" aria-labelledby="chart-title">
+<h2 id="chart-title" class="sr-only">Passenger traffic over time</h2>
+<div class="controls">
+<label>Airport in search results<select id="airport"></select></label>
+<label>Compare with another airport<select id="against"></select></label>
+<label>Traffic to show<select id="sector"><option value="1">All traffic</option><option value="2">Domestic</option><option value="3">Transborder (Canada–US)</option><option value="4">Other international</option></select></label>
+<label id="month-label" hidden>Months to include<select id="month"><option value="">Every month</option></select></label>
+</div>
+<p id="chart-status" role="status"></p>
+<div id="chart-body" hidden>
+<div class="plate">
+<p id="measure"></p><h3 id="when"></h3><div id="totals"></div>
+<svg id="graph" role="img"></svg>
+</div>
+<p class="hint">Point to preview a count. Tap a date to keep it, or use the slider. <span id="gap"></span></p>
+<div class="scrub"><button type="button" id="earlier" aria-label="Previous period">←</button><input id="period" aria-label="Inspect a year or month" type="range" min="0"><button type="button" id="later" aria-label="Next period">→</button></div>
+<p><a id="share">Link to this chart and period</a> · <a id="rank-link">Rank airports by period</a> · <a id="chart-source">Statistics Canada table</a> · <small id="checked"></small></p>
+</div>
+</section>
+<h2>Find an airport</h2><p>Search by name or code. Choose a measure or province to narrow the airports in the graph. Select “Graph this history” beside any result to bring it into view.</p>
+<form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Airport name or code<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<nav class="examples" aria-label="Try a passenger chart">{{EXAMPLES}}</nav>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
-<h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=2"></script>
+<h2>Matching records</h2><p>Open a passenger history for the complete table.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=3"></script>

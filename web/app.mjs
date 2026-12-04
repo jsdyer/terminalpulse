@@ -1,9 +1,11 @@
-import {passengerCount, selectRows, sourceLink} from './model.mjs?v=2';
+import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
+import {charts} from './chart.mjs';
+let chart;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
 const params = new URLSearchParams(location.search);
-let rows = [], found = [], page = 0, serial = 0;
+let rows = [], found = [], page = 0;
 const take = 20;
 const cached = new Map();
 
@@ -25,6 +27,15 @@ function options(select, labels, first) {
 function field(dl, label, value) {
   dl.append(el('dt', label), el('dd', String(value)));
 }
+async function historyFor(row) {
+  const key = String(row[7]);
+  const bucket = [...key].reduce((sum, c) => sum + c.codePointAt(0), 0) % 257;
+  const file='data/details/'+bucket+'.json';
+  if(!cached.has(file)) cached.set(file,await fetchJSON(file));
+  const series=cached.get(file)[key];
+  if(!series?.length)throw Error('Missing history');
+  return series;
+}
 function draw(cfg) {
   output.replaceChildren();
   for (const row of found.slice(page * take, (page + 1) * take)) {
@@ -32,7 +43,10 @@ function draw(cfg) {
     for (const i of cfg.show) {
       if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], i === 4 ? passengerCount(row[i]) : row[i]);
     }
-    item.append(title, details);
+    const graph=el('button','Graph this history');
+    graph.type='button';graph.className='secondary';
+    graph.onclick=()=>chart.open(row);
+    item.append(title, details, graph, document.createTextNode(' '));
     for (const [i,label] of cfg.links || []) {
       const url = sourceLink(row[i]);
       if (url) { const a=el('a', label); a.href=url; item.append(a, document.createTextNode(' ')); }
@@ -43,9 +57,7 @@ function draw(cfg) {
         if (!more.open || more.dataset.loaded) return;
         more.dataset.loaded='yes';
         try {
-          const key = String(row[cfg.detailFile]);
-          const bucket = [...key].reduce((sum, c) => sum + c.codePointAt(0), 0) % 257;
-          const detail = (await fetchJSON('data/details/'+bucket+'.json'))[key];
+          const detail=await historyFor(row);
           const wrapper=el('div'); wrapper.className='scroll';
           const table=el('table'), head=el('tr');
           for (const label of cfg.detailColumns) head.append(el('th',label));
@@ -69,6 +81,13 @@ function draw(cfg) {
 }
 async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  const groups=await Promise.all(index.groups.map(async g=>{
+    const records=await fetchJSON('data/'+g.file);
+    cached.set(g.file,records);
+    return records;
+  }));
+  chart=charts(cfg,historyFor,groups.flat());
+  $('checked').textContent='Source checked '+index.checked_at.slice(0,10);
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
   const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
@@ -97,32 +116,25 @@ async function main() {
       history.replaceState(null,'',url);
     }
     draw(cfg);
+    chart.show(rows,found,updateURL);
   }
-  async function load(selectedFacet='', updateURL=true, selectedExtra='') {
-    const seq=++serial;
-    status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
-    try {
-      const list=index.groups.filter(g=>!group.value||g.label===group.value);
-      const data=await Promise.all(list.map(async g=>{
-        if(!cached.has(g.file)) cached.set(g.file,await fetchJSON('data/'+g.file));
-        return cached.get(g.file);
-      }));
-      if(seq!==serial)return;
-      rows=data.flat(); const values=[...new Set(rows.map(r=>String(r[cfg.facetIndex]??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-      options(facet,values,'All'); facet.value=values.includes(selectedFacet)?selectedFacet:'';
-      if ($('extra')) {
-        const choices=[...new Set(rows.map(r=>r[cfg.extraFacet]).filter(Boolean))].sort();
-        options($('extra'),choices,'All'); $('extra').value=choices.includes(selectedExtra)?selectedExtra:'';
-      }
-      filter(updateURL);
-    } catch { if(seq===serial){ rows=[];found=[];status.textContent='Could not load these records. Choose another group or reload to retry.'; } }
+  function load(selectedFacet='', updateURL=true) {
+    rows=index.groups.filter(g=>!group.value||g.label===group.value).flatMap(g=>cached.get(g.file));
+    const values=[...new Set(rows.map(r=>r[cfg.facetIndex]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+    options(facet,values,'All');
+    facet.value=values.includes(selectedFacet)?selectedFacet:'';
+    filter(updateURL);
   }
   group.addEventListener('change',()=>load());
   $('extra')?.addEventListener('change',()=>filter(true));
   facet.addEventListener('change',()=>filter(true));
-  $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);});
+  $('form').addEventListener('submit',e=>{
+    e.preventDefault();filter(true);
+    if(found.length){$('traffic').focus();$('traffic').scrollIntoView();}
+    else status.focus();
+  });
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
-  await load(params.get('facet')||'',false,params.get('extra')||'');
+  load(params.get('facet')||'',false);
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});
