@@ -79,6 +79,11 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
                 f'<th scope="col">Province or territory</th><th scope="col">Passengers</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
                 f'<p><a href="../">Browse all saved airport results</a></p>'
                 f'<script type="module" src="../../rankings.mjs" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
-        render(path, title, subtitle + ' ' + lead, body)
+        page_title, description = title, subtitle + ' ' + lead
+        if spec['key'] == 'annual':
+            page_title = f"Canada’s busiest airports in {latest} by passenger count"
+            description = (f"Compare {len(values):,} Canadian airports in {latest} using Statistics Canada passenger counts. "
+                           "Switch years to see how rankings changed or select an airport for its history.")
+        render(path, page_title, description, body)
         links.append('<li><a href="'+base+path+'">'+escape(title)+'</a></li>')
     return ''.join(links)
