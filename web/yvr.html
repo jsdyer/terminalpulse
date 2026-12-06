@@ -1,0 +1,52 @@
+<p class="code">Terminal Pulse · YVR · Canadian dollars</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">For a jet with a registered maximum takeoff weight of 79,000 kg, the published landing fee alone is {{LANDING}}. Now add a gate, parking and the passengers flying out.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<nav class="switch"><a href="#calculator">Try a flight ↓</a><a href="#accounts">Airport revenue and rent ↓</a><a href="#terms">Assumptions and schedules ↓</a><a href="../vancouver-airport-passenger-traffic/">Vancouver passenger charts</a></nav>
+{{CHECKS}}
+<noscript>Enable JavaScript to change a flight. The landing examples, airport accounts and source documents remain available.</noscript>
+<section id="calculator" hidden>
+<p class="code">One aircraft arrives, uses a gate and leaves</p>
+<h2>Build an airline’s airport bill</h2>
+<p>Try the same 737 flying out to Calgary and Seattle. Watch which fees change at the border. These are illustrative aircraft weights and loads for a signatory airline using the Main Terminal. All examples exclude tax.</p>
+<div id="scenarios" role="group" aria-label="Example departures"></div>
+<p id="quick"><a href="#ticket" id="quick-total"></a></p>
+<p id="bad-link" class="fee-warning" hidden>This link has incomplete or invalid inputs. Showing the first example.</p>
+<p id="past" class="fee-warning" hidden>These are historical schedules. Check the airport’s site for newer rates.</p>
+<div class="turn-grid">
+<form id="turn">
+<label>Schedule from 1 January<select id="schedule">{{OPTIONS}}</select></label>
+<label>Departure to<select id="route"><option value="canada">Canada</option><option value="us">US with preclearance</option><option value="abroad">Other international</option></select></label>
+<label>Landing category<select id="engine"><option value="jet">Jet</option><option value="other">Turboprop or piston</option></select></label>
+<label>Gate category<select id="size"><option value="regional">Regional</option><option value="narrow">Narrowbody</option><option value="wide">Widebody</option></select></label>
+<label>Maximum takeoff weight (kg)<input required type="number" id="kg" step="1"></label>
+<label>Minutes from landing to takeoff (1–1,440)<input required type="number" id="minutes" step="1"></label>
+<label>Chargeable passengers starting at YVR<input required type="number" id="origin" step="1"></label>
+<label>Chargeable connecting passengers<input required type="number" id="transfer" step="1"></label>
+<label>Identical visits at these rates<input required type="number" id="visits" step="1"></label>
+<p>Try changing 239 minutes to 240, when the apron parking charge begins. <a href="#terms">See what counts</a>.</p>
+</form>
+<p id="invalid" role="alert" hidden>Enter whole numbers within the limits. Weight must be 1–1,000,000 kg, time 1–1,440 minutes, each passenger count 0–1,000 and visits 1–10,000.</p>
+<article tabindex="-1" id="ticket" aria-label="Selected airport charges">
+<div class="turn-total" aria-live="polite" aria-atomic="true"><p id="caption"></p><strong id="amount"></strong><p id="per"></p></div>
+<p>Selected charges only. Amounts cover all visits. Each calculation shows one visit.</p>
+<ul id="charges"></ul>
+<div id="comparison"></div>
+<a href="#calculator">Change inputs ↑</a> · <a id="share">Link to this example</a> · <a id="pdf"></a>
+</article></div>
+</section>
+<section id="terms">
+<h2>What is in this example?</h2>
+<p>The airport bills these charges to the airline. Passenger ticket prices and the airline’s actual contract are unknown. Inputs stay in this browser. The example link puts them in the part of the address after the #.</p>
+<ul>
+<li><strong>Landing.</strong> The registered maximum weight selects a single rate. Round the weight up to whole tonnes, multiply by that rate and apply the minimum. Actual load does not change the registered weight. Assume an ordinary commercial landing without emergency or state exemptions.</li>
+<li><strong>Gate.</strong> Assume one bridged gate use. Canadian departures use domestic gates 1–49 and other departures use international gates 50–96 in this example. Pick the published aircraft class separately from its weight. YVR groups the Dash 8 as regional, the 737 as narrowbody and the 787 as widebody.</li>
+<li><strong>Parking.</strong> Assume an authority-managed apron with no tow to a hangar. Under four hours is free. From four through 24 hours one daily rate applies. Longer stays have a separate tariff outside this calculator.</li>
+<li><strong>People.</strong> Count each chargeable departing passenger once, either starting here or connecting. Starting passengers incur the pre-security rate for their destination. A qualifying connection through the Main Terminal incurs a transfer fee. The scheduled window is four hours for domestic and US itineraries, except Hawaii. International itineraries and Hawaii use 24 hours. Leave out exemptions such as qualifying same-flight continuations and unticketed infants under two. For US departures the example also counts everyone entered as using preclearance.</li>
+</ul>
+<p>The subtotal leaves out other services, including handling, navigation, fuel, de-icing, security deposits and passenger improvement fees. Separate agreements can change charges. Schedules take effect January 1 of the labelled year and may be revised.</p>
+<p>Reviewed {{REVIEWED}} · {{PDFS}} · <a href="https://www.yvr.ca/en/business/fees-and-charges">YVR fee index</a>. See pages 1–5 for terms, charges and exemptions.</p>
+</section>
+{{ACCOUNTS}}
+<script id="fee-data" type="application/json">{{DATA}}</script>
+<script type="module" src="../../yvr.mjs"></script>

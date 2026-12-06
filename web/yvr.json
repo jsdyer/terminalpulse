@@ -1,0 +1,37 @@
+{
+  "reviewed": "2026-12-06",
+  "statement": "https://www.yvr.ca/-/media/yvr/images/2025-annual-report/ilp-pdfs/english/yvr_2025_consolidated-financial-statements_en.pdf",
+  "statementHash": "e9c97c6475250fcfb1c88c9ccba418501d4bbbf29d9c3cb5effd7990b7b58b5f",
+  "accountsMillionsCAD": {
+    "2024": {"landing":60.232,"terminal":129.655,"improvements":219.6,"eligible":188.6,"lease":73.629,"revenue":666.298,"result":19.545},
+    "2025": {"landing":66.101,"terminal":138.382,"improvements":227.5,"eligible":183.7,"lease":77.984,"revenue":717.745,"result":-50.381}
+  },
+  "landingLimitsKg": [21000,45000],
+  "parkingLimitsKg": [2000,5000,10000,30000,60000,100000,200000,300000],
+  "schedulesCents": {
+    "2026": {
+      "url":"https://www.yvr.ca/-/media/yvr/schedules-of-fees-and-charges-2025/oct-31---2025-update/2026-schedule-of-fees-and-charges---aeronautical.pdf",
+      "sha256":"0bf093a3bde5d79fb58262815e43e24702025cd495ec429e4a78981e646e343b",
+      "jet":[468,585,702],"other":[409,468,585],"minimum":5849,
+      "parking":[1637,1813,2018,3480,5468,8217,13714,19007,24679],
+      "domesticGate":{"regional":22276,"narrow":44552,"wide":89103},
+      "internationalGate":{"regional":40410,"narrow":80820,"wide":161639},
+      "canada":468,"abroad":1082,"transfer":500,"preclear":234
+    },
+    "2027": {
+      "url":"https://www.yvr.ca/-/media/yvr/schedule-of-fees-and-charges-2027/schedule-of-fees-and-charges---2027-aero.pdf",
+      "sha256":"263e263768cb06b906fb424d1d0da6ea86a7a12ad68bf453c13aeefe0e3a2ceb",
+      "jet":[491,614,737],"other":[430,491,614],"minimum":6141,
+      "parking":[1719,1904,2119,3654,5741,8628,14400,19957,25913],
+      "domesticGate":{"regional":23390,"narrow":46779,"wide":93559},
+      "internationalGate":{"regional":42430,"narrow":84861,"wide":169721},
+      "canada":491,"abroad":1136,"transfer":525,"preclear":246
+    }
+  },
+  "examples": [
+    {"name":"Calgary · 737","engine":"jet","size":"narrow","kg":79000,"route":"canada","origin":130,"transfer":30,"minutes":90,"visits":1},
+    {"name":"Seattle · 737","engine":"jet","size":"narrow","kg":79000,"route":"us","origin":130,"transfer":30,"minutes":90,"visits":1},
+    {"name":"Tokyo · 787","engine":"jet","size":"wide","kg":254000,"route":"abroad","origin":190,"transfer":80,"minutes":300,"visits":1},
+    {"name":"Victoria · Dash 8","engine":"other","size":"regional","kg":30000,"route":"canada","origin":52,"transfer":12,"minutes":50,"visits":1}
+  ]
+}

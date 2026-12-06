@@ -1,7 +1,7 @@
 {
   "id": "terminalpulse",
   "title": "Terminal Pulse",
-  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019.",
+  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Calculate airline fees at Vancouver airport.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -15,7 +15,10 @@
     "YVR",
     "Halifax",
     "Toronto",
-    "screening"
+    "screening",
+    "landing fees",
+    "airport revenue",
+    "airline charges"
   ],
   "url": "/terminalpulse/",
   "source": "https://github.com/jsdyer/terminalpulse",
@@ -23,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada annual airport movements and monthly screening series."
+    "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes separate fee schedules and annual accounts."
   },
   "result_directory": {
     "path": "results/",
@@ -32,5 +35,11 @@
   "dataset": {
     "title": "Canadian airport passenger traffic and screened passengers",
     "section": "sources"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "results/yvr-airline-fees/",
+      "title": "How much do airlines pay to land at Vancouver airport?"
+    }
+  ]
 }

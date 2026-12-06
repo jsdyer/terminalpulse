@@ -1,5 +1,6 @@
 """Separate annual passenger movements from monthly security-screened passengers."""
 from collections import defaultdict
+from yvr import check_documents
 from store_data import histories, publish, table
 
 def change(values, date, baseline, measure):
@@ -30,6 +31,7 @@ def collect(source,config,stage):
             records.append([title,series['name'],region,latest,values[(latest,key_metric)],change(values,latest,previous,key_metric),change(values,latest,'2019'+stamp,key_metric),identifier,series['url']])
             covered.append(latest)
     histories(stage,history)
+    check_documents(source,stage)
     return records, 'Annual records from 2008 and monthly screening from 2019. Latest observation '+max(covered)
 
 if __name__=='__main__':publish(collect)
