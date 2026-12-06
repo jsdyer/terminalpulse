@@ -1,9 +1,12 @@
 <h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 <nav id="view" class="switch" aria-label="Choose a view"><a href="#form">Find an airport ↓</a><a id="swap" hidden></a><a href="results/busiest-canadian-airports/">Airport rankings</a><a href="results/yvr-airline-fees/">What do airlines pay at YVR?</a><a href="results/airport-ground-rent/">What do airports pay Ottawa?</a></nav>
+<div id="airport-list" class="airport-list" hidden data-shortlist="{{SHORTLIST}}">
+<label><input type="checkbox" id="all-airports" aria-describedby="list-rule"> <span id="all-label">Show all airports</span></label>
+<p id="list-rule"></p></div>
 <section id="traffic" hidden tabindex="-1" aria-labelledby="chart-title">
 <h2 id="chart-title" class="sr-only">Passenger traffic over time</h2>
 <div class="controls">
-<label>Airport in search results<select id="airport"></select></label>
+<label>Airport<select id="airport"></select></label>
 <label>Compare with another airport<select id="against"></select></label>
 <label>Traffic to show<select id="sector"><option value="1">All traffic</option><option value="2">Domestic</option><option value="3">Transborder (Canada–US)</option><option value="4">Other international</option></select></label>
 <label id="month-label" hidden>Months to include<select id="month"><option value="">Every month</option></select></label>
@@ -19,9 +22,10 @@
 <p><a id="share">Link to this chart and period</a> · <a id="rank-link">Rank airports by period</a> · <a id="chart-source">Statistics Canada table</a> · <small id="checked"></small></p>
 </div>
 </section>
-<h2>Find an airport</h2><p>Search by name or code. Choose a measure or province to narrow the airports in the graph. Select “Graph this history” beside any result to bring it into view.</p>
+<h2>Find an airport</h2><p>Search by name, code or province across the full archive, including smaller airports and short histories. The comparison menu follows your airport list setting. Select “Graph this history” beside any result to bring it into view.</p>
 <form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Airport name or code<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<label class="all-search" hidden><input type="checkbox" id="all-results"> Include smaller airports and short histories when browsing</label>
 <nav class="examples" aria-label="Try a passenger chart">{{EXAMPLES}}</nav>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
 <h2>Matching records</h2><p>Open a passenger history for the complete table.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=3"></script>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=4"></script>

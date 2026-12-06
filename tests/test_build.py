@@ -10,6 +10,24 @@ class PublicationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):build()
 
+    def test_shortlist_uses_one_recent_window_and_recomputes_for_new_airports(self):
+        from rankings import annual_shortlist
+        rule=dict(minimumMovements=50000,windowYears=5,positiveYears=4)
+        archive={
+            'one-gap':[['2025',50000],['2023',1],['2022',1],['2021',1]],
+            'small':[['2025',49999],['2024',1],['2023',1],['2022',1]],
+            'sparse':[['2025',90000],['2024',0],['2023',None],['2022',1],['2021',1],['2020',1]],
+            'old':[[str(y),90000] for y in range(2017,2022)],
+        }
+        def result():
+            return annual_shortlist([[None]*7+[key] for key in archive],archive,rule)
+        self.assertEqual(result()['keys'],['one-gap'])
+        archive['new']=[[str(y),70000] for y in range(2021,2026)]
+        self.assertEqual(result()['keys'],['one-gap','new'])
+        archive['new'].append(['2026',70000])
+        self.assertEqual(result()['keys'],['new'])
+        self.assertEqual(result()['start'],2022)
+
     def test_real_examples_are_canonical_and_linked(self):
         cfg=json.loads((ROOT/'web/config.json').read_text())
         urls=[n.text for n in ET.parse(ROOT/'dist/sitemap.xml').findall('./{*}url/{*}loc')]

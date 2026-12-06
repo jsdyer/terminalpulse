@@ -176,5 +176,6 @@
       "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
     }
   ],
+  "annualShortlist": {"minimumMovements": 50000, "windowYears": 5, "positiveYears": 4},
   "chartAirport": "YVR"
 }

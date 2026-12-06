@@ -65,7 +65,7 @@ def build(root=ROOT):
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=5','ICON':prefix+'pulse.svg','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=6','ICON':prefix+'pulse.svg','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
@@ -83,7 +83,7 @@ def build(root=ROOT):
     render(rent.ROUTE,rent.TITLE,rent.DESC,rent.page(web,allrows))
     render(yvr.ROUTE,yvr.TITLE,yvr.DESCRIPTION,yvr.page(web,allrows))
     fee_link=link(base+yvr.ROUTE,yvr.TITLE)+" · "+link(base+rent.ROUTE,rent.TITLE)
-    ranking_links = publish_rankings(dist,web,allrows,c,base,render,snap["checked_at"])
+    ranking_links, shortlist = publish_rankings(dist,web,allrows,c,base,render,snap["checked_at"])
     def links():
         return '<ul class="pages">'+''.join('<li>'+link(base+'results/'+p['slug']+'/',p['title'])+'</li>' for p in c['pages'])+ranking_links+'</ul>'
     listings=[]
@@ -111,7 +111,7 @@ def build(root=ROOT):
         listings.append((p,intro))
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
     render('results/',c['directoryTitle'],c['description'],directory+'<h2>Airport finances</h2><p>'+fee_link+'</p><h2>Rank airports for one period</h2><ul>'+ranking_links+'</ul>')
-    body=(web/'search.html').read_text()
+    body=(web/'search.html').read_text().replace('{{SHORTLIST}}', esc(json.dumps(shortlist, ensure_ascii=False)))
     for token,value in {'EXAMPLES':shortcuts(c,base),'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')

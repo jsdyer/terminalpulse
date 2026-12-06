@@ -1,5 +1,5 @@
 import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
-import {charts} from './chart.mjs';
+import {charts} from './chart.mjs?v=4';
 let chart;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
@@ -93,7 +93,21 @@ async function main() {
   const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
   group.value=!requested&&cfg.allowAll&&hasSearch?'':index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
   query.value=params.get('q')||'';
-  function filter(updateURL) {
+  const shortlist=JSON.parse($('airport-list').dataset.shortlist);
+  const annual=cfg.series.find(s=>s.key==='annual').name, keys=new Set(shortlist.keys);
+  const listed=row=>row[1]!==annual||keys.has(row[7]);
+  const toggles=[$('all-airports'),$('all-results')];
+  const linkedOutside=groups.flat().some(r=>!listed(r)&&(r[7]===params.get('against')||
+    (r[7]===params.get('airport')&&!query.value.trim()&&!params.get('facet'))));
+  for(const toggle of toggles){
+    toggle.checked=params.get('airports')==='all'||linkedOutside||!keys.size;
+    toggle.onchange=()=>{
+      for(const other of toggles)other.checked=toggle.checked;
+      filter(true,true);
+    };
+  }
+  $('all-label').textContent='Show all '+passengerCount(shortlist.total)+' airports in the annual records';
+  function filter(updateURL,keepPeriod=false) {
     page=0;
     const extra = $('extra')?.value;
     const near = $('radius')?.value;
@@ -106,17 +120,28 @@ async function main() {
       const a=Math.sin(rad(row[10]-Number(lat))/2)**2 + Math.cos(rad(Number(lat)))*Math.cos(rad(row[10]))*Math.sin(rad(row[11]-Number(lon))/2)**2;
       return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
     }
-    found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
+    const full=toggles[0].checked, searching=!!(query.value.trim()||facet.value);
+    const peers=full?rows:rows.filter(listed);
+    const annualView=!group.value||group.value===annual;
+    $('airport-list').hidden=toggles[1].parentElement.hidden=!annualView;
+    $('list-rule').textContent=(full?'The full list includes smaller airports and short histories. ':
+      searching?'Your search covers every airport. The comparison menu uses the shortlist. ':'')+
+      'The shortlist includes '+keys.size+' airports with at least '+passengerCount(shortlist.minimumMovements)+
+      ' passenger movements in '+shortlist.end+' and positive totals in at least '+shortlist.positiveYears+
+      ' of the '+shortlist.windowYears+' years from '+shortlist.start+' to '+shortlist.end+'. ';
+    const find=el('a','Search the full archive');find.href='#form';$('list-rule').append(find);
+    found=selectRows(searching?rows:peers,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
     if(updateURL) {
       const url=new URL(location.href);
       for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
+      if(full)url.searchParams.set('airports','all');else url.searchParams.delete('airports');
       if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
       history.replaceState(null,'',url);
     }
     draw(cfg);
-    chart.show(rows,found,updateURL);
+    chart.show(peers,found,updateURL,keepPeriod);
   }
   function load(selectedFacet='', updateURL=true) {
     rows=index.groups.filter(g=>!group.value||g.label===group.value).flatMap(g=>cached.get(g.file));
@@ -130,7 +155,7 @@ async function main() {
   facet.addEventListener('change',()=>filter(true));
   $('form').addEventListener('submit',e=>{
     e.preventDefault();filter(true);
-    if(found.length){$('traffic').focus();$('traffic').scrollIntoView();}
+    if(found.length){$('traffic').focus({preventScroll:true});($('airport-list').hidden?$('traffic'):$('airport-list')).scrollIntoView();}
     else status.focus();
   });
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});

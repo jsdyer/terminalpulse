@@ -59,3 +59,7 @@
 header .pulse-brand{display:inline-flex;align-items:center;gap:.45rem}
 header .pulse-brand img{border-radius:.5rem}
 header{border-bottom:3px solid #22786d;flex-wrap:wrap}
+.airport-list{background:#e6eee6;padding:.65rem 1rem;margin:.9rem 0;border-radius:.55rem}
+.airport-list p{font-size:.93rem;margin:.1rem 0 .25rem;max-width:85ch}
+.airport-list label,.all-search{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:2.75rem}
+.airport-list input,.all-search input{flex:none;width:1.2rem;height:1.2rem;min-height:0;margin:0;accent-color:var(--accent)}

@@ -157,7 +157,9 @@ export function charts(cfg, historyFor, allGroups) {
     swap.hidden=!target;
     if(target){
       swap.textContent=(other.name===monthly?'Monthly screening':'Annual movements')+(otherRow?'':' at '+preferred);
-      swap.href='?'+new URLSearchParams({group:other.name,airport:target[7]})+'#traffic';
+      const next=new URLSearchParams({group:other.name,airport:target[7]});
+      if($('all-airports').checked)next.set('airports','all');
+      swap.href='?'+next+'#traffic';
     }
     const rank=cfg.rankings.find(r=>r.measure===row[1]);
     $('rank-link').href='results/'+rank.slug+'/';
@@ -185,7 +187,7 @@ export function charts(cfg, historyFor, allGroups) {
   }).observe($('graph'));
   let initial=true;
   return {
-    show(rows,subset,updateURL){
+    show(rows,subset,updateURL,keepPeriod=false){
       all=rows;matches=subset;
       panel.hidden=!matches.length;
       if(!matches.length){
@@ -204,7 +206,7 @@ export function charts(cfg, historyFor, allGroups) {
         matches.find(r=>r[0].endsWith('('+preferred+')')) || matches[0];
       fill(primary,matches,null,$('group').value==='');
       primary.value=picked[7];
-      load(initial?params.get('against'):second.value,initial?params.get('period'):null,updateURL);
+      load(initial?params.get('against'):second.value,initial?params.get('period'):keepPeriod?axis[pinned]?.date:null,updateURL);
       initial=false;
     },
     open(row){

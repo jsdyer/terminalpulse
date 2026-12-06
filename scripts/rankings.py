@@ -29,6 +29,19 @@ def by_period(airports, histories):
     return dict(sorted(periods.items(), reverse=True))
 
 
+def annual_shortlist(records, histories, rule):
+    """Use one common calendar window, even when an airport stopped reporting."""
+    minimum, window, required = (rule[k] for k in ('minimumMovements', 'windowYears', 'positiveYears'))
+    if not all(type(n) is int and n > 0 for n in (minimum, window, required)) or required > window:
+        raise ValueError('Invalid annualShortlist thresholds')
+    counts = {r[7]: {int(year): n for year, n, *_ in histories[r[7]] if n is not None} for r in records}
+    end = max(year for series in counts.values() for year in series)
+    start = end - window + 1
+    keys = [key for key, series in counts.items() if series.get(end, 0) >= minimum
+            and sum(series.get(y, 0) > 0 for y in range(start, end + 1)) >= required]
+    return dict(keys=keys, start=start, end=end, total=len(records), **rule)
+
+
 def publish_rankings(dist, web, records, config, base, render, checked_at):
     folder = dist / 'rankings'
     folder.mkdir()
@@ -90,4 +103,5 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
                            "Search the Canadian airport ranking, compare years and chart an airport’s traffic.")
         render(path, page_title, description, body)
         links.append('<li><a href="'+base+path+'">'+escape(title)+'</a></li>')
-    return ''.join(links)
+    shortlist = annual_shortlist([r for r in records if r[1] == annual['name']], histories, config['annualShortlist'])
+    return ''.join(links), shortlist
