@@ -1,5 +1,6 @@
 """Render searchable inputs, edition summaries and canonical result pages offline."""
 import yvr
+import rent
 from decimal import Decimal
 from html import escape
 import json
@@ -64,7 +65,7 @@ def build(root=ROOT):
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=4','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=5','ICON':prefix+'pulse.svg','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
@@ -74,11 +75,14 @@ def build(root=ROOT):
                      'creator':{'@type':'Organization','name':c['creator']},'license':c['license'],
                      'isBasedOn':[url for _,url in c['sources']]}
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
+        if route==rent.ROUTE:
+            shell=shell.replace('</head>','<link rel="stylesheet" href="../../rent.css"></head>').replace('Sources and coverage','Passenger data sources and coverage')
         if route==yvr.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../yvr.css"></head>')
         (target/'index.html').write_text(shell)
+    render(rent.ROUTE,rent.TITLE,rent.DESC,rent.page(web,allrows))
     render(yvr.ROUTE,yvr.TITLE,yvr.DESCRIPTION,yvr.page(web,allrows))
-    fee_link=link(base+yvr.ROUTE,yvr.TITLE)
+    fee_link=link(base+yvr.ROUTE,yvr.TITLE)+" · "+link(base+rent.ROUTE,rent.TITLE)
     ranking_links = publish_rankings(dist,web,allrows,c,base,render,snap["checked_at"])
     def links():
         return '<ul class="pages">'+''.join('<li>'+link(base+'results/'+p['slug']+'/',p['title'])+'</li>' for p in c['pages'])+ranking_links+'</ul>'
@@ -100,7 +104,7 @@ def build(root=ROOT):
         if p.get('related'):
             further = '<aside><h2>Halifax Stanfield occurrence records</h2><p>Read the airport’s incident reports alongside the traffic history. An occurrence report and a passenger movement measure different things.</p><ul>'
             further += ''.join('<li>'+link(url,label)+'</li>' for label,url in p['related'])+'</ul></aside>'
-        if p.get('q')=='YVR':
+        if p.get('q') in ('YVR','YHZ','YYZ'):
             further += '<aside><h2>Airport finances</h2><p>'+fee_link+'</p></aside>'
         charts = ''.join(history_chart(web, row, "../../") for row in selected[:2])
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p>'+charts+'<p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+further+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
@@ -112,7 +116,7 @@ def build(root=ROOT):
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
     render('',c['searchTitle'],c['description'],body)
-    for name in ['page.html','search.html','yvr.html']:(dist/name).unlink()
+    for name in ['page.html','search.html','yvr.html','rent.html']:(dist/name).unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

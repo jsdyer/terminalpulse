@@ -1,0 +1,32 @@
+<p class="eyeline">Airport finances · Canadian dollars</p>
+<h1>How much rent do airports pay Ottawa?</h1>
+<p class="intro">Toronto Pearson recorded <strong>$236.079 million</strong> in ground rent expense in 2025. The federal formula uses airport revenue. An airport can owe rent even in a year when it loses money.</p>
+<nav class="switch"><a href="#calculator">Try the rent bands ↓</a><a href="#accounts">Compare three airports ↓</a><a href="../yvr-airline-fees/">What do airlines pay the airport?</a></nav>
+{{REVIEW}}
+<section id="calculator"><h2>Run an airport for a year</h2>
+<p>Imagine $300 million of annual revenue that counts under the lease. Applying 12% to it all would give $36 million. The six bands give <strong>$27.8 million</strong>. Only the last $50 million reaches the top rate.</p>
+<div id="controls" hidden><label for="income">Revenue under the lease (millions of dollars)</label>
+<input type="number" id="income" min="0" max="5000" step=".01" value="300">
+<label for="slide" class="sr-only">Change revenue in millions by sliding</label><input id="slide" type="range" min="0" max="5000" step=".01" value="300">
+<div class="try"><button data-m="5">$5M</button><button data-m="99">$99M</button><button data-m="250">$250M</button><button data-m="300">$300M</button><button data-m="2000">$2B</button><button id="add">Add $1M</button></div></div>
+<div id="totals" hidden aria-live="polite" aria-atomic="true"></div>
+<h3>Where the rent comes from</h3>
+<p>Each row takes just the revenue inside its band. The bars compare how many dollars each band contributes to rent.</p>
+<div class="scroll"><table id="bands"><caption>Example at $300 million</caption><thead><tr><th>Revenue band</th><th>Rate</th><th>Rent</th></tr></thead><tbody>
+<tr><th scope="row">First $5M</th><td>0%</td><td>$0</td></tr>
+<tr><th scope="row">$5M to $10M</th><td>1%</td><td>$50,000</td></tr>
+<tr><th scope="row">$10M to $25M</th><td>5%</td><td>$750,000</td></tr>
+<tr><th scope="row">$25M to $100M</th><td>8%</td><td>$6,000,000</td></tr>
+<tr><th scope="row">$100M to $250M</th><td>10%</td><td>$15,000,000</td></tr>
+<tr><th scope="row">Over $250M</th><td>12%</td><td>$6,000,000</td></tr>
+</tbody></table></div><a id="share" hidden>Link to this revenue example</a>
+<p>Try $99 million and add $1 million twice. The first click adds $80,000 in rent. The second adds $100,000. The earlier dollars keep their old rates.</p>
+<p>Use revenue as defined in the ground lease. A consolidated revenue total may include different items. This example assumes the standard bands with no special adjustments, relief or deferrals. Individual leases and airports can differ.</p></section>
+<section id="accounts"><h2>What did airport authorities actually report?</h2>
+<p>The bars compare annual ground rent expense on the same scale. Follow the movement counts to see the airport’s traffic history.</p>
+<div class="ports">{{CARDS}}</div>
+<p>For scale, divide each expense by Statistics Canada’s annual count of passengers boarding or arriving. A return traveller can count twice. This ratio is an accounting comparison. It does not tell you what appeared on anyone’s ticket.</p>
+<p>Cash payments can fall in other years. Accounting adjustments matter too. For example, Toronto’s 2025 statement includes about $700,000 of amortized land acquisition costs in ground rent expense.</p>
+<h3>How to check the figures</h3>
+<p>Reviewed 6 December 2026. See the 2025 statements of operations linked above for both years, in thousands of dollars. Toronto’s notes describe the bands and land costs. The <a href="https://www.canada.ca/en/news/archive/2005/05/government-canada-cuts-airport-rents.html">federal announcement</a> sets out the original schedule. The passenger series below refreshes separately from these accounts.</p></section>
+<script type="module" src="../../rent.mjs"></script>

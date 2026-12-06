@@ -55,3 +55,7 @@
 .ranking .rank-count::before{content:'Passengers · ';font-size:.85rem}
 .ranking .rank-count{padding-bottom:.4rem}
 }
+
+header .pulse-brand{display:inline-flex;align-items:center;gap:.45rem}
+header .pulse-brand img{border-radius:.5rem}
+header{border-bottom:3px solid #22786d;flex-wrap:wrap}

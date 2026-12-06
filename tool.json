@@ -1,7 +1,7 @@
 {
   "id": "terminalpulse",
   "title": "Terminal Pulse",
-  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Calculate airline fees at Vancouver airport.",
+  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Explore federal ground rent and airline fees at Vancouver airport.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -18,7 +18,8 @@
     "screening",
     "landing fees",
     "airport revenue",
-    "airline charges"
+    "airline charges",
+    "airport ground rent"
   ],
   "url": "/terminalpulse/",
   "source": "https://github.com/jsdyer/terminalpulse",
@@ -26,7 +27,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes separate fee schedules and annual accounts."
+    "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes fee schedules. Separate dated accounts cover ground rent at Toronto, Vancouver and Halifax."
   },
   "result_directory": {
     "path": "results/",
@@ -37,6 +38,7 @@
     "section": "sources"
   },
   "use_cases": [
+    {"path":"results/airport-ground-rent/","title":"How much rent do Canadian airports pay Ottawa?"},
     {
       "path": "results/yvr-airline-fees/",
       "title": "How much do airlines pay to land at Vancouver airport?"

@@ -74,7 +74,7 @@ def accounts(web, cfg, rows):
     d = data[last]
     return f'''<section id="accounts"><p class="code">Vancouver Airport Authority · Annual accounts</p>
 <h2>How much does YVR make, and who collects rent?</h2>
-<p>In {last} the authority recorded <strong>${d["landing"]:,} million in landing fees</strong>. Its own ground lease expense under the agreement with the Government of Canada was <strong>${d["lease"]:,} million</strong>. Rent depends on revenue under a graduated formula. The expense can differ from cash paid that year.</p>
+<p>In {last} the authority recorded <strong>${d["landing"]:,} million in landing fees</strong>. Its own ground lease expense under the agreement with the Government of Canada was <strong>${d["lease"]:,} million</strong>. <a href="../airport-ground-rent/">Try the six federal rent bands and compare Toronto and Halifax</a>. The expense can differ from cash paid that year.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Vancouver airport annual comparison"><table><caption>Calendar years · Money in millions of Canadian dollars</caption>
 <thead><tr><th scope="col">Measure</th>{headings}</tr></thead><tbody><tr><th scope="row">Passenger movements (count)</th>{counts}</tr>{body}</tbody></table></div>
 <p>The authority collects main terminal improvement fees for eligible capital projects. The main terminal revenue figure excludes the South Terminal facility charge. Collections and construction spending can fall in different years. Selected rows overlap with the consolidated totals, so do not add them together. A negative result means expenses exceeded revenue.</p>

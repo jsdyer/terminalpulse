@@ -1,0 +1,23 @@
+[hidden]{display:none!important}
+.eyeline{font:700 .9rem system-ui;color:#075f57}
+#calculator,#accounts{margin-top:1.5rem;padding:clamp(.8rem,3vw,2rem);background:white;border:1px solid #b7d2ce;border-radius:1rem}
+#calculator h2,#accounts h2{margin-top:0}
+#income{width:10rem;max-width:100%;display:block}
+#slide{width:100%;padding:0;accent-color:#116263}
+.try{display:flex;flex-wrap:wrap;gap:.4rem}
+.try button{min-height:44px;background:#e3f6ed;color:#133a44;border:1px solid #276166}
+#add{background:#ffcf76}
+#totals,.ports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#totals{background:#153b47;color:#effdf8;margin:1rem 0;padding:1.2rem;border-radius:.7rem;font-variant-numeric:tabular-nums}
+#totals strong{display:block;color:#ffcf76;font-size:clamp(1.55rem,4vw,2.6rem);overflow-wrap:anywhere}
+.ports{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ports article{padding:1rem;border:1px solid #c0d3d2;border-top:5px solid #185568;border-radius:.6rem;background:#f8fbfb}
+.rail{display:block;height:.68rem;margin:.35rem 0;background:#e0e9e8;border-radius:.18rem;overflow:hidden}
+.rail i{display:block;height:100%;background:#11665f}
+.ports p:first-of-type i{background:#617f92}
+#bands{width:100%;min-width:0;table-layout:fixed}
+#bands td,#bands th{white-space:normal;overflow-wrap:anywhere;padding:.45rem;text-align:left}
+#bands th:nth-child(2){width:19%}
+#bands caption{text-align:left;padding:.5rem 0}
+#share{display:inline-block;margin-top:.8rem}
+@media(max-width:740px){.ports,#totals{grid-template-columns:minmax(0,1fr)}#bands td,#bands th{padding:.35rem .2rem;font-size:.86rem}}

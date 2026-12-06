@@ -1,0 +1,22 @@
+from playwright.sync_api import expect
+
+def check_rent(page,base):
+    page.goto(base)
+    page.locator('a[href="results/airport-ground-rent/"]').click()
+    expect(page.locator('#controls')).to_be_visible()
+    totals=page.locator('#totals strong')
+    expect(totals).to_have_text(['$27,800,000','12¢'])
+    page.locator('[data-m="99"]').click()
+    expect(totals.last).to_have_text('8¢')
+    page.locator('#add').click()
+    expect(totals.last).to_have_text('10¢')
+    page.goto(page.locator('#share').evaluate('a=>a.href'))
+    page.reload()
+    expect(totals).to_have_text(['$6,800,000','10¢'])
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#income').fill('')
+    expect(page.locator('#bands')).to_be_hidden()
+    expect(page.locator('#share')).to_be_hidden()
+    expect(page.locator('.ports article')).to_have_count(3)
+    page.locator('.ports a[href*="period=2025"]').first.click()
+    expect(page.locator('#when')).to_have_text('2025')

@@ -81,7 +81,7 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
                 '<p id="rank-match" role="status"></p>'
                 f'<div class="scroll"><table class="ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>'
                 f'<th scope="col">Province or territory</th><th scope="col">Passengers</th><th scope="col" id="rank-change" hidden>Change</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
-                f'<p><a href="../">Browse all saved airport results</a> · <a href="../yvr-airline-fees/">What do airlines pay to use YVR?</a></p>'
+                f'<p><a href="../">Browse all saved airport results</a> · <a href="../yvr-airline-fees/">What do airlines pay to use YVR?</a> · <a href="../airport-ground-rent/">Compare federal airport rent</a></p>'
                 f'<script type="module" src="../../rankings.mjs?v=4" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
         page_title, description = title, subtitle + ' ' + lead
         if spec['key'] == 'annual':
