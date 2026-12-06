@@ -42,3 +42,16 @@
 .switch{margin:1rem 0;gap:.5rem 1.2rem;font-weight:650}
 #form{scroll-margin:1rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#period-control:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;background:#e6eee6;padding:1rem;border-radius:.6rem}
+.ranking td:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:42rem){
+.ranking,.ranking tbody{display:block}
+.ranking thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ranking tr{display:grid;grid-template-columns:3.4rem minmax(0,1fr);border-bottom:1px solid var(--line);padding:.55rem 0}
+.ranking tbody th{grid-column:1;grid-row:1/5;align-self:start;text-align:center;padding:.5rem .15rem}
+.ranking tbody td{grid-column:2;text-align:left;padding:.15rem .65rem;border:none}
+.ranking tbody td:nth-child(2){font-weight:bold}
+.ranking .rank-count::before{content:'Passengers · ';font-size:.85rem}
+.ranking .rank-count{padding-bottom:.4rem}
+}
