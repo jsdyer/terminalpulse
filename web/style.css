@@ -63,3 +63,10 @@ header{border-bottom:3px solid #22786d;flex-wrap:wrap}
 .airport-list p{font-size:.93rem;margin:.1rem 0 .25rem;max-width:85ch}
 .airport-list label,.all-search{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:2.75rem}
 .airport-list input,.all-search input{flex:none;width:1.2rem;height:1.2rem;min-height:0;margin:0;accent-color:var(--accent)}
+
+#leaders { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.5rem }
+#leaders a { background:#163e3a; color:white; border-radius:.4rem; padding:.6rem .9rem; text-underline-offset:.2em }
+#leaders b { display:block; color:#ffe394; font-size:1.25rem; font-variant-numeric:tabular-nums }
+#rank-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1rem }
+#top-ten[aria-pressed=true] { background:#163e3a; color:white; outline:2px solid #16705c; outline-offset:2px }
+.ranking small { display:block; color:#37554f }

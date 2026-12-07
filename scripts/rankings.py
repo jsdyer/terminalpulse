@@ -83,24 +83,35 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
         subtitle = f'{len(values):,} airports reported a value for {latest}.'
         sources = f'<a href="{escape(spec["source"])}">Statistics Canada source table</a>'
         lead_name, lead_count = values[0][1], values[0][3]
-        lead = f'{lead_name} ranked first with {lead_count:,} passengers in {latest}. Bars show each count relative to the busiest reporting airport.'
-        body = (f'<h1>{escape(title)}</h1><p class="intro">{escape(spec["definition"])}</p>'
+        unit = 'passenger movements' if spec['key'] == 'annual' else 'screened passengers'
+        leaders = [row for row in values if row[0] <= 3]
+        first = f'{lead_name} ranked first with {lead_count:,} {unit} in {latest}.'
+        podium = ''.join(f'<a href="{escape(history_url(name, province))}"><b>#{rank} · {count:,}</b>{escape(name)}</a>'
+                         for rank, name, province, count in leaders)
+        total = sum(row[3] for row in values)
+        share = 100 * sum(row[3] for row in leaders) / total if total else None
+        lead = (f'These {len(leaders)} airports accounted for {share:.1f}% of the reported total.' if share is not None and len(leaders)>1 else '')
+        definition = spec['definition'] + (' One person can count more than once on a trip.' if spec['key'] == 'annual' else '')
+        body = (f'<h1>{escape(title)} <span id="rank-year">· {latest}</span></h1>'
+                f'<p id="rank-first">{escape(first)}</p><div id="leaders">{podium}</div>'
+                f'<p id="rank-share">{lead}</p><p>{escape(definition)}</p>'
                 '<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>'
                 f'<p>{sources}. Equal counts share a rank. Airports without a value for the selected period are omitted.</p>'
                 f'<div id="period-control" hidden><label>Reporting period <select id="rank-period" aria-label="Reporting period">{options}</select></label>'
-                '<label>Compare rank with<select id="rank-against"></select></label>'
+                '<label>Compare traffic and rank with<select id="rank-against"></select></label>'
                 '<label>Find an airport or province<input type="search" id="rank-find" placeholder="Try YVR or Alberta"></label></div>'
-                f'<h2 id="rank-heading">{escape(measure)} in {latest}</h2><p id="rank-summary" role="status">{escape(subtitle+" "+lead)}</p>'
+                f'<h2 id="rank-heading">{escape(measure)} in {latest}</h2><p id="rank-summary" role="status">{escape(subtitle+" Bars use the busiest airport as their scale.")}</p>'
+                '<div id="rank-actions" hidden><button type="button" id="top-ten" aria-pressed="false">Top 10 only</button> '
+                '<a id="share-period">Link to these periods</a></div>'
                 '<p id="rank-match" role="status"></p>'
                 f'<div class="scroll"><table class="ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>'
-                f'<th scope="col">Province or territory</th><th scope="col">Passengers</th><th scope="col" id="rank-change" hidden>Change</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
+                f'<th scope="col">Province or territory</th><th scope="col">{escape(unit.capitalize())}</th><th scope="col" id="rank-change" hidden>Change</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
                 f'<p><a href="../">Browse all saved airport results</a> · <a href="../yvr-airline-fees/">What do airlines pay to use YVR?</a> · <a href="../airport-ground-rent/">Compare federal airport rent</a></p>'
-                f'<script type="module" src="../../rankings.mjs?v=4" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}"></script>')
-        page_title, description = title, subtitle + ' ' + lead
+                f'<script type="module" src="../../rankings.mjs?v=5" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}" data-unit="{unit}"></script>')
+        page_title, description = title, first + ' ' + subtitle
         if spec['key'] == 'annual':
-            page_title = f"Canada’s busiest airports in {latest} by passenger count"
-            description = (f"{lead_name} led {len(values):,} reporting airports with {lead_count:,} passenger movements in {latest}. "
-                           "Search the Canadian airport ranking, compare years and chart an airport’s traffic.")
+            page_title = f"Busiest airports in Canada in {latest} by passenger traffic"
+            description = first + f" See the top 10, search all {len(values):,} reporting airports and compare yearly totals and ranks."
         render(path, page_title, description, body)
         links.append('<li><a href="'+base+path+'">'+escape(title)+'</a></li>')
     shortlist = annual_shortlist([r for r in records if r[1] == annual['name']], histories, config['annualShortlist'])

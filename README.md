@@ -57,6 +57,8 @@ python3 -m http.server 8000 --directory dist
 
 Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `23 8 * * 3` UTC. A failed fetch or validation stops publication. No API key is required.
 
+The first three ranks include ties. Their share uses the sum of all reported counts for that period and stays national when you filter the table. The top-ten switch includes everyone tied at rank ten. Period links omit typed search terms.
+
 Annual and monthly rankings compare each airport with the same named airport and province in an earlier reporting period. A missing earlier rank stays unknown. Reporting coverage can change. Search filters preserve national positions. The address retains both periods, and each airport link opens its chart at the selected observation.
 
 
