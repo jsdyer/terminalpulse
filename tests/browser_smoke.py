@@ -18,6 +18,10 @@ try:
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
         base='http://127.0.0.1:'+str(server.server_port)+'/'
+        expect(page.locator('#plane-links a')).to_have_attribute('href','https://coolcode.ca/planehere/airport-traffic/?a=169&b=161')
+        page.select_option('#against','annual-Calgary International, Alberta')
+        expect(page.locator('#plane-links a')).to_have_attribute('href','https://coolcode.ca/planehere/airport-traffic/?a=169&b=13')
+        page.select_option('#against','')
         limits=page.locator('#airport-list').evaluate('e=>JSON.parse(e.dataset.shortlist)')
         expect(page.locator('#airport option')).to_have_count(len(limits['keys']))
         expect(page.locator('#against option')).to_have_count(len(limits['keys']))

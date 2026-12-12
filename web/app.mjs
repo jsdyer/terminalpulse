@@ -1,5 +1,5 @@
 import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
-import {charts} from './chart.mjs?v=4';
+import {charts} from './chart.mjs?v=5';
 let chart;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);

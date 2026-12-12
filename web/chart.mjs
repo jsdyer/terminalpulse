@@ -150,6 +150,14 @@ export function charts(cfg, historyFor, allGroups) {
     if(row[1]!==monthly)month.value='';
     $('chart-status').textContent='Loading passenger history…';
     $('chart-source').href=sourceLink(row[8]);
+    const matched=airports.filter(r=>cfg.planeHere?.[r[7].replace(/^(annual|monthly)-/,'')]);
+    const link=document.createElement('a');
+    const query=new URLSearchParams();
+    matched.forEach((r,i)=>query.set(i?'b':'a',cfg.planeHere[r[7].replace(/^(annual|monthly)-/,'')]));
+    if(query.get('a')==='169' && !query.has('b'))query.set('b','161');
+    link.href='https://coolcode.ca/planehere/airport-traffic/'+(matched.length?'?'+query:'');
+    link.textContent='Explore aircraft movements'+(matched.length?' at '+matched.map(r=>r[0]).join(' and '):' in Canada')+' in Plane Here';
+    $('plane-links').replaceChildren(link,'. A training circuit can add aircraft movements even when nobody boards.');
     const other=cfg.series.find(s=>s.name!==row[1]);
     const otherRow=allGroups.find(r=>r[1]===other.name&&r[0]===row[0]&&r[2]===row[2]);
     const target=otherRow || allGroups.find(r=>r[1]===other.name&&r[0].endsWith('('+preferred+')'));

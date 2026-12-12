@@ -27,6 +27,11 @@ The annual comparison joins Statistics Canada movements by calendar year to the 
 
 ## Expand or customize
 
+The passenger chart links to [Plane Here](https://coolcode.ca/planehere/airport-traffic/) for monthly aircraft movements. One boarding or arrival counts as one passenger movement. One aircraft can carry many passengers, and training movements can occur with none. The two tables cover different activity and periods, so we do not divide the totals to estimate loads.
+
+To extend the link, verify the full airport name and province in Statistics Canada tables 23-10-0253-01 and 23-10-0296-01. Add the annual airport name including province as a key under `planeHere` in `web/config.json` and the aircraft table’s airport ID as its string value. Add the reverse entry to Plane Here’s `web/airport-traffic/config.json`. The links keep both selected airports when matched. Unmatched airports still have their full passenger records.
+
+
 The annual chart, comparison menu and unfiltered results start with airports recording at least 50,000 passenger movements in the latest published year and positive totals in at least four of the five years ending then. This browsing choice allows one gap. It uses the same calendar years for every airport. A zero stays visible as a reported value in each history. Monthly screening and the full statistical rankings keep all reporting airports.
 
 Use [all annual airports](https://coolcode.ca/terminalpulse/?airports=all#traffic) to compare smaller airports or browse incomplete histories. A name, code or province search checks the full archive for the main airport. An older direct link to a comparison outside the shortlist automatically opens the full list. For example, try [Baie-Comeau](https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=Baie-Comeau&period=2025#traffic) or [Berens River](https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=Berens+River&period=2018#traffic).

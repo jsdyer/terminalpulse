@@ -19,6 +19,7 @@
 </div>
 <p class="hint">Point to preview a count. Tap a date to keep it, or use the slider. <span id="gap"></span></p>
 <div class="scrub"><button type="button" id="earlier" aria-label="Previous period">←</button><input id="period" aria-label="Inspect a year or month" type="range" min="0"><button type="button" id="later" aria-label="Next period">→</button></div>
+<p id="plane-links" class="hint"></p>
 <p><a id="share">Link to this chart and period</a> · <a id="rank-link">Rank airports by period</a> · <a id="chart-source">Statistics Canada table</a> · <small id="checked"></small></p>
 </div>
 </section>
@@ -28,4 +29,4 @@
 <nav class="examples" aria-label="Try a passenger chart">{{EXAMPLES}}</nav>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
 <h2>Matching records</h2><p>Open a passenger history for the complete table.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=4"></script>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=5"></script>
