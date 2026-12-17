@@ -1,3 +1,4 @@
+from noise_browser import check_noise
 from rent_browser import check_rent
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -166,6 +167,7 @@ try:
             page.locator('#accounts a[href*="period=2025"]').click()
             expect(page.locator('#when')).to_have_text('2025')
             check_rent(page,'http://127.0.0.1:'+str(server.server_port)+'/')
+            check_noise(page,base,ROOT/"browser-checks"/f"noise-{width}.png")
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

@@ -1,7 +1,7 @@
 {
   "id": "terminalpulse",
   "title": "Terminal Pulse",
-  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Explore federal ground rent and airline fees at Vancouver airport.",
+  "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Explore federal ground rent, Vancouver airline fees and YVR’s annual noise diary.",
   "category": "places",
   "icon": "map",
   "tags": [
@@ -19,7 +19,9 @@
     "landing fees",
     "airport revenue",
     "airline charges",
-    "airport ground rent"
+    "airport ground rent",
+    "YVR airport noise",
+    "aircraft movements"
   ],
   "url": "/terminalpulse/",
   "source": "https://github.com/jsdyer/terminalpulse",
@@ -27,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes fee schedules. Separate dated accounts cover ground rent at Toronto, Vancouver and Halifax."
+    "detail": "Statistics Canada passenger and screening data, YVR fee schedules and annual noise reports, plus airport accounts for Toronto, Vancouver and Halifax."
   },
   "result_directory": {
     "path": "results/",
@@ -38,6 +40,7 @@
     "section": "sources"
   },
   "use_cases": [
+    {"path":"results/yvr-airport-noise/","title":"Did aircraft movements and noise concerns change together at YVR?"},
     {"path":"results/airport-ground-rent/","title":"How much rent do Canadian airports pay Ottawa?"},
     {
       "path": "results/yvr-airline-fees/",

@@ -1,0 +1,25 @@
+#choices { background:#f1f5ef; grid-template-columns:1fr 1.3fr 1.5fr; }
+#choices label { min-width:0; }
+#choices select { font-weight:400; background:white; }
+#takeaway { padding:.7rem 1rem; background:#e2eee8; border-left:4px solid var(--accent); font-size:1.05rem; color:var(--ink); }
+#signals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; font-variant-numeric:tabular-nums; }
+#signals article { border-top:4px solid var(--accent); }
+#signals article:nth-child(2) { border-top-color:#99521c; }
+#signals h3 { margin:0; }
+#signals strong { font:600 clamp(1.35rem,3vw,2rem) Georgia,serif; display:block; color:var(--ink); margin:.4rem 0 .75rem; }
+#signals p { font-size:.95rem; margin:.55rem 0 0; }
+.reading { display:grid; align-items:center; grid-template-columns:3rem minmax(0,1fr) 6rem; gap:.4rem; margin:.3rem 0; }
+.reading b { text-align:right; }
+.volume, .sound { position:relative; background:#dce6df; height:.8rem; }
+.volume span { display:block; background:var(--accent); height:100%; }
+.sound { height:.3rem; margin-inline:.35rem; background:#dbd1c6; }
+.sound span { position:absolute; top:50%; transform:translate(-50%,-50%); width:.9rem; height:.9rem; border-radius:50%; background:#99521c; }
+#annual th,#annual td { font-variant-numeric:tabular-nums; }
+#annual td { text-align:right; }
+#annual thead th:not(:first-child) { text-align:right; }
+#annual h2,#reports h2 { scroll-margin:.75rem; }
+@media(max-width:46rem) {
+  #choices,#signals { grid-template-columns:minmax(0,1fr); }
+  #signals article { padding:.9rem; }
+  .reading { grid-template-columns:2.6rem minmax(0,1fr) 5.6rem; }
+}

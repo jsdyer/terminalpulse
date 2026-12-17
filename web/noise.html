@@ -1,0 +1,49 @@
+<p class="code">Terminal Pulse · Vancouver International Airport · 2023–2025</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">From 2024 to 2025, aircraft movements rose about 3% and noise concerns rose about 30%. Yet 22 fewer people filed them. A person can report noise more than once.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<nav class="switch" aria-label="Vancouver airport"><a href="#annual">See annual figures</a><a href="#reports">Check YVR reports</a><a href="../vancouver-airport-passenger-traffic/">Passenger charts</a><a href="../yvr-airline-fees/">Airport fees</a></nav>
+<section id="compare-noise" aria-labelledby="comparison" hidden>
+<h2 id="comparison">Compare two calendar years</h2>
+<form id="choices">
+  <label>Compare<select id="period"></select></label>
+  <label>Aircraft activity<select id="activity">
+    <option value="movements">All movements</option>
+    <option value="runway">Runway only</option>
+    <option value="night">Overnight runway only</option>
+  </select></label>
+  <label>Sound monitor<select id="monitor"></select></label>
+</form>
+<p id="notice" role="status" hidden>That saved comparison is unavailable. Showing the latest two years and first monitor.</p>
+<p id="takeaway" aria-live="polite"></p>
+<div id="signals"></div>
+<p>Switch aircraft activity to overnight to isolate runway operations from midnight to 6 am local time. The other three charts cover the full day. None of these comparisons establishes cause.</p>
+<div class="buttons"><a id="share">Link to this comparison</a><a id="passengers">Passenger chart</a></div>
+<p><small>All comparisons run in your browser. Shared links contain the years, aircraft category and public monitor number.</small></p>
+</section>
+<section id="annual">
+<h2>What do these figures count?</h2>
+<p>Each takeoff or landing counts as a movement. Totals include operations away from the runways, such as floatplanes and helicopters. Overnight runway activity is part of the runway total. Select a linked year to see passenger volumes separately. <a href="https://coolcode.ca/planehere/airport-traffic/?a={{AIRPORT}}">Follow YVR movements by month in Plane Here</a> using the separate Statistics Canada series.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Aircraft activity and reporting by calendar year"><table>
+<thead><tr><th>Year</th><th>All movements</th><th>Runway</th><th>Overnight runway</th><th>Noise concerns</th><th>People reporting</th></tr></thead>
+<tbody>{{ANNUAL}}</tbody></table></div>
+<p>YVR counts individuals who submitted concerns. These counts cannot tell us how many households heard an aircraft or how loud it was.</p>
+<h2>What did the monitors hear?</h2>
+<p>Each monitor measures sound from <strong>all sources</strong>, including traffic, aircraft and nearby activity. Leq is the steady sound level with the same energy over the measurement period. A-weighted decibels (dBA) use a logarithmic scale, so the chart shows changes in dBA.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Annual all-source sound in A-weighted decibels"><table>
+<thead><tr><th>Selected monitors · NMT number</th>{{YEARS}}</tr></thead>
+<tbody>{{SOUND}}</tbody></table></div>
+<p>Each NMT is a noise monitoring terminal. These examples follow the same published monitor numbers. YVR reports site removals for monitors 6 and 13. Both are excluded. This selection cannot describe every neighbourhood or sound at a particular home.</p>
+</section>
+<section id="reports">
+<h2>Find the original measurements</h2>
+<p>Vancouver Airport Authority · Aeronautical Noise Management Reports · Manually reviewed {{REVIEW}}. The comparison uses annual aggregates. Individual reports and locations of people making them stay out of the tool.</p>
+<p>{{REPORTS}}</p>
+<ul>
+<li>The 2025 report gives aircraft totals in Table 1, concerns on page 20 and sound levels in Table 2. See Figure 15 for monitor locations.</li>
+<li>For overnight runway activity, see printed page 8 in 2023, page 9 in 2024 and page 12 in 2025. Figure 8 in 2024 separates concerns from people. Figure 14 identifies monitor sites.</li>
+</ul>
+<p>Heard something recently? <a href="https://www.yvr.ca/en/about-yvr/noise-management/noise-monitoring-and-flight-tracking" referrerpolicy="no-referrer">Open YVR’s monitoring guide and WebTrak</a> for flight replay and coverage limits. YVR reports a ten-minute delay and up to 90 days of history. Some flights are excluded. <a href="https://www.yvr.ca/en/about-yvr/noise-management/reports" referrerpolicy="no-referrer">Check for a newer report</a>.</p>
+</section>
+<script type="application/json" id="facts">{{SIGNALS}}</script>
+<script type="module" src="../../noise.mjs"></script>

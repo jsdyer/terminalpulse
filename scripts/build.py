@@ -1,5 +1,6 @@
 """Render searchable inputs, edition summaries and canonical result pages offline."""
 import yvr
+import noise
 import rent
 from decimal import Decimal
 from html import escape
@@ -77,11 +78,15 @@ def build(root=ROOT):
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
         if route==rent.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../rent.css"></head>').replace('Sources and coverage','Passenger data sources and coverage')
+        if route==noise.ROUTE:
+            shell=shell.replace('</head>','<link rel="stylesheet" href="../../noise.css"></head>').replace('Sources and coverage','Passenger data sources and coverage')
         if route==yvr.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../yvr.css"></head>')
         (target/'index.html').write_text(shell)
     render(rent.ROUTE,rent.TITLE,rent.DESC,rent.page(web,allrows))
     render(yvr.ROUTE,yvr.TITLE,yvr.DESCRIPTION,yvr.page(web,allrows))
+    render(noise.ROUTE,noise.TITLE,noise.DESC,noise.page(web,allrows))
+    diary='<h2>Vancouver airport noise</h2><p>'+link(base+noise.ROUTE,noise.TITLE)+'</p>'
     fee_link=link(base+yvr.ROUTE,yvr.TITLE)+" · "+link(base+rent.ROUTE,rent.TITLE)
     ranking_links, shortlist = publish_rankings(dist,web,allrows,c,base,render,snap["checked_at"])
     def links():
@@ -106,17 +111,19 @@ def build(root=ROOT):
             further += ''.join('<li>'+link(url,label)+'</li>' for label,url in p['related'])+'</ul></aside>'
         if p.get('q') in ('YVR','YHZ','YYZ'):
             further += '<aside><h2>Airport finances</h2><p>'+fee_link+'</p></aside>'
+        if p.get('q')=='YVR':
+            further += '<aside>'+diary+'</aside>'
         charts = ''.join(history_chart(web, row, "../../") for row in selected[:2])
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p>'+charts+'<p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+further+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
-    render('results/',c['directoryTitle'],c['description'],directory+'<h2>Airport finances</h2><p>'+fee_link+'</p><h2>Rank airports for one period</h2><ul>'+ranking_links+'</ul>')
+    render('results/',c['directoryTitle'],c['description'],directory+diary+'<h2>Airport finances</h2><p>'+fee_link+'</p><h2>Rank airports for one period</h2><ul>'+ranking_links+'</ul>')
     body=(web/'search.html').read_text().replace('{{SHORTLIST}}', esc(json.dumps(shortlist, ensure_ascii=False)))
     for token,value in {'EXAMPLES':shortcuts(c,base),'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
     render('',c['searchTitle'],c['description'],body)
-    for name in ['page.html','search.html','yvr.html','rent.html']:(dist/name).unlink()
+    for name in ['page.html','search.html','yvr.html','rent.html','noise.html']:(dist/name).unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

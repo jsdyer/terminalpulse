@@ -1,0 +1,28 @@
+from playwright.sync_api import expect
+
+
+def check_noise(page,base,output):
+    page.goto(base)
+    page.locator('a[href="results/yvr-airport-noise/"]').click()
+    expect(page.locator('#signals article')).to_have_count(4)
+    deltas=page.locator('#signals strong')
+    expect(deltas).to_have_text(['+7,955 (+2.7%)','+0.6 dBA','+325 (+29.6%)','−22 (−11.2%)'])
+    page.select_option('#activity','night')
+    page.select_option('#period','2023-2025')
+    page.select_option('#monitor','11')
+    expect(deltas.first).to_have_text('+1,762 (+18.3%)')
+    expect(deltas.nth(1)).to_have_text('−1.6 dBA')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.screenshot(path=str(output),full_page=True)
+    link=page.locator('#share').evaluate('a=>a.href')
+    page.goto(link)
+    page.reload()
+    expect(page.locator('#monitor')).to_have_value('11')
+    expect(page.locator('#activity')).to_have_value('night')
+    expect(page.locator('#period')).to_have_value('2023-2025')
+    page.select_option('#period','2023-2024')
+    page.click('#passengers')
+    expect(page.locator('#when')).to_have_text('2024')
+    page.goto(base+'results/yvr-airport-noise/?monitor=6')
+    expect(page.locator('#notice')).to_be_visible()
+    expect(page.locator('#monitor')).to_have_value('10')
