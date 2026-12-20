@@ -1,7 +1,7 @@
 import {calendar, difference, passengerCount, sourceLink, tickStep} from './model.mjs?v=3';
 
 const $ = id => document.getElementById(id);
-const ink = ['#00675b','#ac4918'];
+const ink = ['#105b9f','#aa4012'];
 const short = new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:2});
 const monthName = n => new Date(2020,n-1,1).toLocaleString('en-CA',{month:'long'});
 const period = d => d.length===4 ? d : monthName(+d.slice(5))+' '+d.slice(0,4);
@@ -24,7 +24,7 @@ function plot(rows, names, select) {
   graph.setAttribute('viewBox',`0 0 ${w} ${height}`);
   graph.setAttribute('aria-label',names.join(' and ')+' · '+period(rows[0].date)+' to '+period(rows.at(-1).date)+'. Use the period control for exact passenger counts.');
   for(let n=0;n<=ceiling;n+=step){
-    svg('line',{x1:left,x2:right,y1:y(n),y2:y(n),stroke:n?'#d9e2db':'#81938a'},graph);
+    svg('line',{x1:left,x2:right,y1:y(n),y2:y(n),stroke:n?'#d7e2eb':'#81938a'},graph);
     svg('text',{x:left-7,y:y(n)+4,'text-anchor':'end'},graph,short.format(n));
   }
   const monthly=rows[0].date.length>4&&!$('month').value;
@@ -39,7 +39,7 @@ function plot(rows, names, select) {
     function finish(){
       if(!segment.length)return;
       const points=segment.join(' ');
-      if(names.length===1)svg('polygon',{points:points+' '+segment.at(-1).split(',')[0]+','+bottom+' '+segment[0].split(',')[0]+','+bottom,fill:'#d9eee6'},graph);
+      if(names.length===1)svg('polygon',{points:points+' '+segment.at(-1).split(',')[0]+','+bottom+' '+segment[0].split(',')[0]+','+bottom,fill:'#dbedf9'},graph);
       svg('polyline',{points,fill:'none',stroke:ink[s],'stroke-width':2.6,'stroke-linejoin':'round','stroke-dasharray':s?'6 4':'none'},graph);
       if(segment.length===1||rows.length<35)for(const p of segment){
         const [cx,cy]=p.split(',');
@@ -82,6 +82,30 @@ export function charts(cfg, historyFor, allGroups) {
   if(['1','2','3','4'].includes(params.get('sector')))sector.value=params.get('sector');
   if([...month.options].some(o=>o.value===params.get('month')))month.value=params.get('month');
 
+  // Use the same peers as the full comparison selector. The available codes
+  // change with the chosen measure, province and shortlist.
+  function shortcuts(peers) {
+    const list=$('peers');
+    const focused=list.contains(document.activeElement) && document.activeElement.dataset.airport;
+    list.replaceChildren();
+    for(const code of Object.values(cfg.airportCodes||{})) {
+      const row=peers.find(r=>r[0].endsWith('('+code+')'));
+      if(!row) continue;
+      const button=text('button',code);
+      button.type='button';
+      button.dataset.airport=row[7];
+      button.title=row[0];
+      button.setAttribute('aria-label','Compare with '+row[0]);
+      button.setAttribute('aria-pressed',String(second.value===row[7]));
+      button.onclick=()=>{
+        second.value=second.value===row[7]?'':row[7];
+        second.dispatchEvent(new Event('change',{bubbles:true}));
+      };
+      list.append(button);
+      if(focused===row[7])button.focus({preventScroll:true});
+    }
+    $('quick').hidden=!list.childElementCount;
+  }
   function url(){
     const u=new URL(location.href);
     for(const [k,v] of Object.entries({airport:primary.value,against:second.value,sector:sector.value==='1'?'':sector.value,month:month.value,period:axis[pos]?.date})){
@@ -102,7 +126,9 @@ export function charts(cfg, historyFor, allGroups) {
     airports.forEach((r,s)=>{
       const box=text('div',''), n=counts[s], name=text('strong',r[0]);
       name.className='key key'+s;
-      box.append(name,text('b',passengerCount(n)));
+      const count=text('b',passengerCount(n));
+      if(Number.isSafeInteger(n)) count.className='digits';
+      box.append(name,count);
       const previous=String(+date.slice(0,4)-1)+date.slice(4), base='2019'+date.slice(4);
       const notes=[...new Set([previous,base])].filter(d=>d!==date).map(d=>{
         const ref=data[s].find(row=>row[0]===d)?.[+sector.value];
@@ -145,6 +171,9 @@ export function charts(cfg, historyFor, allGroups) {
     const peers=all.filter(r=>r[1]===row[1]&&r[7]!==row[7]);
     fill(second,peers,'One airport');
     if(peers.some(r=>r[7]===compare))second.value=compare;
+    primary.title=primary.selectedOptions[0].text;
+    second.title=second.selectedOptions[0].text;
+    shortcuts(peers);
     airports=[row,...peers.filter(r=>r[7]===second.value)];
     $('month-label').hidden=row[1]!==monthly;
     if(row[1]!==monthly)month.value='';

@@ -20,6 +20,18 @@ try:
         expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
         base='http://127.0.0.1:'+str(server.server_port)+'/'
         expect(page.locator('#plane-links a')).to_have_attribute('href','https://coolcode.ca/planehere/airport-traffic/?a=169&b=161')
+        # A quick comparison shares the full selector's state and saved URL.
+        halifax=page.locator('#peers button').filter(has_text='YHZ')
+        halifax.click()
+        expect(halifax).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#totals b')).to_have_count(2)
+        assert 'Halifax' in page.locator('#against option:checked').inner_text()
+        shared=page.locator('#share').evaluate('a=>a.href')
+        page.goto(shared)
+        expect(halifax).to_have_attribute('aria-pressed','true')
+        halifax.click()
+        expect(page.locator('#against')).to_have_value('')
+        expect(page.locator('#totals b')).to_have_count(1)
         page.select_option('#against','annual-Calgary International, Alberta')
         expect(page.locator('#plane-links a')).to_have_attribute('href','https://coolcode.ca/planehere/airport-traffic/?a=169&b=13')
         page.select_option('#against','')

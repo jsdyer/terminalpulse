@@ -1,0 +1,168 @@
+/* Landing-page wayfinding. The research reports keep their own layouts. */
+:root {
+  --ink:#101d31;
+  --accent:#135796;
+  --muted:#42556a;
+  --line:#bfceda;
+  --sign:#ffce49;
+  --paper:#f1f5f8;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:system-ui,sans-serif;
+}
+header,main,footer{max-width:80rem;padding-inline:clamp(.85rem,3vw,2.5rem)}
+header{padding-block:.58rem;border:0;font-size:.9rem;gap:.4rem}
+header nav{gap:.45rem 1.5rem}
+header .pulse-brand{text-decoration:none}
+header .pulse-brand img{width:1.8rem;height:1.8rem}
+main{padding-top:0}
+a,summary{color:var(--accent)}
+a:hover,summary:hover{color:#9f3f13}
+h2{font:750 clamp(1.4rem,3vw,2rem)/1.15 system-ui;letter-spacing:-.036em}
+.terminal{
+  background-color:#101d31;
+  background-image:linear-gradient(90deg,#101d31 24%,#101d31de 41%,transparent 57%),url('./departure.svg');
+  background-position:right bottom;
+  background-size:auto,auto 100%;
+  background-repeat:no-repeat;
+  padding:clamp(1rem,2vw,1.6rem) clamp(1rem,2.5vw,2rem);
+  color:white;
+}
+.sign{
+  margin:0;display:flex;align-items:center;gap:.55rem;color:var(--sign);
+  font:700 .78rem/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+}
+.sign svg{width:1.68rem}
+.terminal h1{
+  font:800 clamp(2.7rem,5.05vw,4.4rem)/1.04 Arial,sans-serif;
+  letter-spacing:-.055em;color:white;margin:.35rem 0 .55rem;
+}
+.terminal .intro{font-size:clamp(.97rem,1.36vw,1.1rem);line-height:1.4;max-width:min(28rem,43%);color:#e2edfa;margin:0}
+.switch{
+  margin:0;gap:0;display:flex;align-items:stretch;
+  background:#172234;border-bottom:3px solid var(--sign);
+}
+.switch a{
+  flex:auto;display:flex;justify-content:center;align-items:center;
+  padding:.76rem .48rem;line-height:1.3;border-right:1px solid #455166;
+  color:#fff;text-decoration:none;font-size:.9rem;text-align:center;
+}
+.switch a:first-child{color:var(--ink);background:var(--sign)}
+.switch a:nth-child(2){color:var(--sign)}
+.switch a:is(:hover,:focus-visible){background:white;color:var(--ink);text-decoration:underline}
+.switch a:focus-visible{outline-offset:-4px}
+.airport-list{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.15rem 1rem;margin:.55rem 0 .38rem;background:none;padding:0;font-size:.91rem}
+.airport-list summary{padding:.5rem 0}
+.airport-list details{margin:0}
+.airport-list details[open]{flex:100%;padding:0 .9rem .4rem;background:#fff;border-left:4px solid var(--accent)}
+.airport-list label{font-weight:580}
+.controls{display:grid;grid-template-columns:1fr 1fr .8fr;gap:.75rem}
+.controls:has(#month-label:not([hidden])){grid-template-columns:1.2fr 1.2fr 1fr .88fr;margin-top:1.1rem}
+.controls label,form label{color:#3a5066;font-size:.86rem;font-weight:700}
+.controls select,form :is(input,select){
+  font-size:1rem;color:var(--ink);background-color:white;border:1px solid #8fa1b2;
+  font-weight:550;min-height:2.9rem;border-radius:.25rem;
+}
+.controls select{cursor:pointer;text-overflow:ellipsis}
+.controls select:hover{border-color:var(--accent)}
+.quick,#peers{display:flex;align-items:center;flex-wrap:wrap}
+.quick{gap:.25rem .95rem;margin-top:.75rem;font-size:.875rem;font-weight:650;color:#475c70}
+#peers{gap:.34rem}
+#peers button{
+  min-height:2.15rem;padding:.25rem .7rem;font:700 .92rem ui-monospace,monospace;
+  border-radius:.2rem;letter-spacing:.04em;color:var(--accent);background:white;border-color:#afc2d2;
+}
+#peers button:is(:hover,:focus-visible){border-color:#125490;background:#e2eef7}
+#peers button[aria-pressed=true]{color:white;background:#a23d16;border-color:#6f2506;text-decoration:underline;text-underline-offset:.24em}
+#chart-status{margin:.68rem 0 .85rem;font-size:.9rem;line-height:1.42;color:var(--muted)}
+.plate{border:1px solid var(--line);border-radius:.32rem;padding:clamp(.5rem,1.35vw,1rem)}
+.passenger-board{display:grid;grid-template-columns:23% 1fr;align-items:center;gap:1.6rem;padding:.25rem .35rem 1rem;border-bottom:1px solid #dae4ec}
+.period-heading{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-right:.8rem;border-right:1px solid var(--line)}
+#measure{font-size:.9rem;line-height:1.32;max-width:24ch}
+#when{font:750 clamp(1.65rem,3vw,2.2rem)/1.12 system-ui;letter-spacing:-.04em;margin:0;font-variant-numeric:tabular-nums}
+#totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem}
+#totals .key{display:block;font-size:.96rem;line-height:1.32}
+.key0{color:#105b9f}
+.key1{color:#9f380d}
+#totals small{font-size:.86rem;line-height:1.4}
+#totals b{font-size:1.5rem;margin:.32rem 0 .38rem}
+#totals .digits{
+  width:fit-content;
+  font:700 clamp(1.25rem,2.05vw,1.74rem)/1.35 ui-monospace,monospace;
+  padding:.075em 0 .075em .12em;letter-spacing:.16em;
+  color:#ffda68;background-color:#1a2737;
+  background-image:linear-gradient(to bottom,transparent 49%,#08101e50 49% 52%,transparent 52%),
+    repeating-linear-gradient(to right,#2d3a4b,#2d3a4b calc(1ch + .16em - 2px),#0d1320 calc(1ch + .16em - 2px),#0d1320 calc(1ch + .16em));
+  background-position:0 0,.04em 0;
+  border-radius:.16em;white-space:nowrap
+}
+#graph{margin-top:.8rem}
+#graph text{fill:#394e64}
+.scrub button{background:var(--ink);color:var(--sign);font-weight:750}
+.scrub button:hover:enabled,button:not(.secondary):hover:enabled{background:var(--accent)}
+.guide{margin:1.6rem 0;border-top:1px solid var(--line);padding:.75rem 0 0}
+.guide p{margin:0}
+#form{border-top:4px solid var(--sign)}
+.examples a{background:#dfebf5;border-radius:.23rem}
+#status{font-weight:650}
+.results li{border-color:var(--line);border-left-color:var(--accent)}
+button.secondary:hover:enabled{background:#e5eff8}
+th{background:#e8eff5}
+@media(max-width:68rem){
+  .switch{display:grid;grid-template-columns:repeat(3,1fr)}
+  .switch a{border-bottom:1px solid #455166;padding:.55rem}
+  .controls:has(#month-label:not([hidden])){grid-template-columns:1fr 1fr}
+  .passenger-board{grid-template-columns:1fr;gap:.75rem}
+  .period-heading{flex-direction:row-reverse;justify-content:start;align-items:center;gap:1rem;padding:0;border:0}
+  #measure{margin:0;max-width:none}
+}
+@media(max-width:55rem){
+  .terminal .intro{max-width:48%;font-size:.94rem}
+  .controls{grid-template-columns:1fr 1fr}
+  #when{font-size:1.55rem;flex-shrink:0}
+}
+@media(max-width:42rem){
+  .terminal{background-position:right bottom,calc(100% + 20px) bottom}
+  .terminal .intro{font-size:.89rem;max-width:44%}
+  .terminal h1{font-size:2rem}
+  .sign{font-size:.67rem;letter-spacing:.06em}
+  .sign svg{width:1.25rem}
+  .controls,.controls:has(#month-label:not([hidden])){grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .controls:has(#month-label:not([hidden])){margin-top:.85rem}
+  .controls label{gap:.18rem}
+  .controls select{min-height:2.65rem}
+  .switch a{font-size:.8rem;padding:.55rem .2rem}
+  .airport-list{font-size:.83rem;gap:0;margin:.4rem 0 .5rem}
+  .airport-list summary{padding:.1rem 0 .35rem}
+  .airport-list label{min-height:2.3rem}
+  .quick{display:block;margin-top:.7rem}
+  #peers{margin-top:.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(2rem,1fr));gap:.27rem}
+  #peers button{padding:.2rem;font-size:.85rem;min-height:2.42rem}
+  #chart-status{font-size:.84rem}
+  .period-heading{flex-wrap:wrap;gap:.25rem .8rem;justify-content:space-between}
+  #measure{font-size:.78rem;flex:1 0 10rem}
+  #totals small{min-height:0}
+  .passenger-board{padding:.2rem 0 .8rem}
+}
+@media(max-width:33rem){
+  header{font-size:.8rem;padding-block:.56rem}
+  header nav{gap:.6rem}
+  header .pulse-brand img{width:1.4rem;height:1.4rem}
+  .terminal{
+    padding:.85rem .85rem 0;
+    background-size:auto,min(122%,28rem) auto;
+    background-position:right top;
+    background-image:linear-gradient(90deg,#101d31 14%,#101d3199 34%,transparent 50%),url('./departure.svg');
+  }
+  .terminal h1{font-size:clamp(1.5rem,6vw,2rem);max-width:5em;line-height:1}
+  .sign{font-size:.62rem;max-width:13em}
+  .sign svg{flex:none}
+  .terminal .intro{background:#101d31;padding:.5rem .85rem .75rem;margin:1rem -.85rem 0;max-width:none;font-size:.875rem}
+  .switch a{font-size:.78rem}
+}
+@media(max-width:23rem){
+  .terminal{background-position:right top,calc(100% + 17px) top}
+  .sign svg,header .pulse-brand img{display:none}
+  header{font-size:.77rem}
+  #peers button{font-size:.8rem;letter-spacing:0}
+}
