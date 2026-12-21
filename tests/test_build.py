@@ -48,6 +48,47 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('period=2019-01#traffic',html)
         self.assertIn('class="rank-count"',(ROOT/'dist/results/busiest-canadian-airports/index.html').read_text())
 
+    def test_recovery_profiles_publish_each_year_and_separate_screenings(self):
+        cfg = json.loads((ROOT/'web/config.json').read_text())
+        annual = json.loads((ROOT/'dist/airport-years.json').read_text())['airports']
+        directory = (ROOT/'dist/results/index.html').read_text()
+        profiles = {p['q']:p for p in cfg['pages'] if p.get('compareWith')}
+        self.assertTrue({'YYC','YEG','YOW','YWG'} <= profiles.keys())
+        for code, spec in profiles.items():
+            self.assertIn(spec['slug']+'/', directory)
+            page = (ROOT/'dist/results'/spec['slug']/'index.html').read_text()
+            self.assertEqual(page.count('tool-metrics.js'), 1)
+            self.assertIn('rel="icon" href="../../pulse.svg"', page)
+            self.assertIn(f"Compare {code} with {spec['compareWith']}", page)
+            self.assertIn('sector=3', page)
+            self.assertIn('2019 baseline', page)
+            self.assertIn('Table 23-10-0253-01', page)
+            self.assertIn('Table 23-10-0312-01', page)
+            annual_html, monthly_html = page.split('id="screenings"')
+            self.assertIn('period=2019-01#traffic', monthly_html)
+            self.assertNotIn('period=2019-01#traffic', annual_html)
+            table = annual_html.split('<table class="history">')[1].split('</table>')[0]
+            years = annual[code]['years']
+            self.assertEqual(table.count('<th scope="row">'), len(years))
+            for year, value in years.items():
+                self.assertIn(f'period={year}#traffic">{year}</a></th><td>{value:,}</td>', table)
+            trough = min((y for y in years if y > '2019'), key=years.get)
+            self.assertIn(f'Post-2019 low · {trough}</dt><dd>{years[trough]:,}', annual_html)
+
+    def test_recovery_handles_gaps_zero_counts_and_reaching_baseline(self):
+        from profiles import annual_summary, percent
+        counts = {'2018':1, '2019':50, '2020':0, '2021':35}
+        self.assertEqual(annual_summary(counts)[2], '2020')
+        self.assertIn('fell short', annual_summary(counts)[3])
+        counts['2022'] = 50
+        self.assertIn('2022 was the first year', annual_summary(counts)[3])
+        self.assertEqual(percent(0, 50), '-100.0%')
+        self.assertEqual(percent(50, 0), '—')
+        self.assertEqual(percent(50, None), '—')
+        del counts['2021']
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            annual_summary(counts)
+
     def test_shards_cover_the_capture_and_are_nonempty(self):
         data=ROOT/'web/data'; index=json.loads((data/'index.json').read_text())
         self.assertEqual(index['count'],sum(g['count'] for g in index['groups']))

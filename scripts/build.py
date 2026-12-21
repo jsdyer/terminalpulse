@@ -1,4 +1,5 @@
 """Render searchable inputs, edition summaries and canonical result pages offline."""
+import profiles
 import yvr
 import noise
 import rent
@@ -76,6 +77,8 @@ def build(root=ROOT):
                      'creator':{'@type':'Organization','name':c['creator']},'license':c['license'],
                      'isBasedOn':[url for _,url in c['sources']]}
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
+        if route in profile_routes:
+            shell=shell.replace('</head>','<link rel="stylesheet" href="../../profiles.css"></head>')
         if route==rent.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../rent.css"></head>').replace('Sources and coverage','Passenger data sources and coverage')
         if route==noise.ROUTE:
@@ -83,6 +86,7 @@ def build(root=ROOT):
         if route==yvr.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../yvr.css"></head>')
         (target/'index.html').write_text(shell)
+    profile_routes={'results/'+p['slug']+'/' for p in c['pages'] if p.get('compareWith')}
     render(rent.ROUTE,rent.TITLE,rent.DESC,rent.page(web,allrows))
     render(yvr.ROUTE,yvr.TITLE,yvr.DESCRIPTION,yvr.page(web,allrows))
     render(noise.ROUTE,noise.TITLE,noise.DESC,noise.page(web,allrows))
@@ -95,6 +99,11 @@ def build(root=ROOT):
     for p in c['pages']:
         selected=[r for r in allrows if match(r,p,c)]
         if not selected:raise ValueError('Empty example: '+p['slug'])
+        if p.get('compareWith'):
+            title,intro,body=profiles.page(web,p,c,selected,allrows)
+            render('results/'+p['slug']+'/',title,intro,body)
+            listings.append((p,intro))
+            continue
         intro=highlights(selected,c)
         query={k:p[k] for k in ['group','facet','q'] if p.get(k)}
         if p.get('where'):query['extra']=p['where'][1]

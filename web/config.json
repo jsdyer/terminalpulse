@@ -76,6 +76,38 @@
       "group": "",
       "q": "YUL",
       "facet": ""
+    },
+    {
+      "slug": "calgary-airport-passenger-traffic",
+      "title": "Calgary airport passenger traffic (YYC)",
+      "group": "",
+      "q": "YYC",
+      "facet": "",
+      "compareWith": "YEG"
+    },
+    {
+      "slug": "edmonton-airport-passenger-traffic",
+      "title": "Edmonton airport passenger traffic (YEG)",
+      "group": "",
+      "q": "YEG",
+      "facet": "",
+      "compareWith": "YYC"
+    },
+    {
+      "slug": "ottawa-airport-passenger-traffic",
+      "title": "Ottawa airport passenger traffic (YOW)",
+      "group": "",
+      "q": "YOW",
+      "facet": "",
+      "compareWith": "YWG"
+    },
+    {
+      "slug": "winnipeg-airport-passenger-traffic",
+      "title": "Winnipeg airport passenger traffic (YWG)",
+      "group": "",
+      "q": "YWG",
+      "facet": "",
+      "compareWith": "YOW"
     }
   ],
   "related": [

@@ -155,7 +155,16 @@ try:
             assert 'period=' in page.url
         for width in (320,1200):
             page.set_viewport_size({'width':width,'height':850})
-            page.goto('http://127.0.0.1:'+str(server.server_port))
+            page.goto(base+'results/calgary-airport-passenger-traffic/')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.locator('.airport-profile a[href*="against="]').click()
+            expect(page.locator('#airport option:checked')).to_contain_text('YYC')
+            expect(page.locator('#against option:checked')).to_contain_text('YEG')
+            page.goto(base+'results/ottawa-airport-passenger-traffic/')
+            page.locator('#movements a[href*="period=2019"]').click()
+            expect(page.locator('#when')).to_have_text('2019')
+            expect(page.locator('#totals b')).to_have_text('4,971,789')
+            page.goto(base)
             page.locator('a[href="results/yvr-airline-fees/"]').click()
             page.locator('#schedule').select_option('2026')
             expect(page.locator('#amount')).to_have_text('$1,758.50')

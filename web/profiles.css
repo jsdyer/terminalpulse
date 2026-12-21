@@ -1,0 +1,31 @@
+.airport-profile { font-variant-numeric:tabular-nums }
+.airport-profile h1 { font-size:clamp(2rem,5vw,3.65rem) }
+.airport-profile nav { gap:.5rem 1.25rem; font-weight:600 }
+.milestones { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 2rem; margin-block:1rem }
+.milestones dd { font-size:clamp(1.35rem,3vw,1.9rem); font-weight:700; line-height:1.2 }
+.milestones > div:last-child dd { color:var(--accent) }
+.timeline .bars { position:relative; gap:clamp(2px,.65vw,8px) }
+.timeline .bars::after {
+  content:""; position:absolute; inset-inline:0; bottom:var(--level);
+  border-top:2px dashed #883510; box-shadow:0 1px white; pointer-events:none;
+}
+.timeline .ends { height:1.6em }
+.timeline .bars a[href$="period=2019#traffic"] { position:relative }
+.timeline .bars a[href$="period=2019#traffic"]::after {
+  content:"2019"; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  color:#883510; font-weight:600; white-space:nowrap;
+}
+.timeline .bars span { background:#537974; border-radius:3px 3px 0 0 }
+.timeline .bars a:last-child span { background:var(--accent) }
+.timeline .bars a:is(:hover,:focus) span { background:#a64718 }
+.airport-profile :is(td,th):not(:first-child) { text-align:right }
+.airport-profile .history tbody tr:first-child { font-weight:700; color:var(--accent) }
+.airport-profile .history a { display:block; white-space:nowrap }
+@media(max-width:34rem) {
+  .airport-profile :is(td,th) { padding:.55rem .22rem; font-size:clamp(.77rem,3.6vw,.95rem) }
+  .airport-profile .sectors th { overflow-wrap:anywhere }
+  .milestones { display:block }
+  .milestones div { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; margin-bottom:.3rem }
+  .milestones dt { font-size:.9rem }
+  .milestones dd { font-size:1.15rem }
+}
