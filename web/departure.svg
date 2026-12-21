@@ -18,18 +18,17 @@
     <pattern id="lamps" width="49" height="6" patternUnits="userSpaceOnUse">
       <circle cx="3" cy="3" r="1.6" fill="#ffe98b"/><circle cx="12" cy="3" r=".95" fill="#ffb568"/>
     </pattern>
-    <pattern id="portholes" width="6" height="5" patternUnits="userSpaceOnUse">
-      <rect x="1" y=".25" width="2.8" height="3.8" rx="1.1" fill="#0c2038"/>
-    </pattern>
     <g id="lamppost">
       <path d="M0 0V-35m-6 0H6" stroke="#101b2d" stroke-width="2"/>
       <path d="M-7-34h4m6 0h4" stroke="#fff8c9" stroke-width="2"/>
     </g>
-    <g id="engine">
-      <path d="M-21 0L-4-5H20Q25 4 21 10H-4L-21 7Z" fill="url(#hull)" stroke="#414e5b"/>
-      <ellipse cx="21" cy="2.4" rx="3.8" ry="7.7" fill="#12203a" stroke="#ffdfa4" stroke-width="1.4"/>
-      <path d="M-22 1v5" stroke="#132b42" stroke-width="3"/>
-    </g>
+    <linearGradient id="airfoil" x2="0" y2="1">
+      <stop stop-color="#c2dbe6"/><stop offset=".23" stop-color="#7092b2"/>
+      <stop offset="1" stop-color="#203951"/>
+    </linearGradient>
+    <pattern id="windows" width="6" height="18" patternUnits="userSpaceOnUse" y="-10.5">
+      <rect x="1" y="5" width="2.9" height="3.9" rx="1.25" fill="#172f48"/>
+    </pattern>
   </defs>
   <path fill="url(#dusk)" d="M0 0H790V244H0Z"/>
   <circle cx="639" cy="142" r="75" fill="#ffdb8c"/>
@@ -65,25 +64,32 @@
   <path d="M659 183L790 169" stroke="#122139" stroke-width="8"/>
   <path d="M658 180L790 165" stroke="#c07848" stroke-width="2"/>
   <path d="M0 0H371V244H0Z" fill="url(#fade)"/>
-  <!-- Twin jet on the climb out. -->
-  <g transform="translate(538 83) rotate(-15)">
-    <path d="M-34 3L-110-47L-100-47L6-7L25 1Z" fill="#243e5b" stroke="#aac2d0" stroke-width="1.3"/>
-    <path d="M-40 -12H-8L-18 -20H-36Z" fill="#273b5c"/>
-    <use href="#engine" transform="translate(-20 -19) scale(.83)"/>
-    <path d="M-115 5L-141-42L-129-41Q-122-39-115-31L-82 3Z" fill="#fa8c32"/>
-    <path d="M-131-24L-115-28L-96-9L-123-6Z" fill="#fecc57"/>
-    <path d="M-142 2L-126-2L-101-6L93-11Q110-11 120-6L131 2C138 7 130 11 115 13L48 16H-59Q-87 16-106 11Z" fill="url(#hull)" stroke="#17314b"/>
-    <path d="M-140 3L-101-6H-80L-100 5L-75 12L-112 9Z" fill="#f5a73e"/>
-    <path d="M-140 5L-159 15L-148 16L-100 7L-106 4Z" fill="#336282" stroke="#d5e6eb"/>
-    <path d="M108-5H120L127 0H107Z" fill="#183552"/>
-    <path d="M114-5L115 0" stroke="#fff6c4"/>
-    <path d="M-79 -3H91V3H-79Z" fill="url(#portholes)" transform="rotate(-1.2)"/>
-    <path d="M-84 -3V5M96-6V4" stroke="#567084" stroke-width="2.4"/>
-    <path d="M-8 9L-21 23H10L18 14Z" fill="#28405c"/>
-    <use href="#engine" transform="translate(5 24) scale(1.11)"/>
-    <path d="M-32 7L-129 45L-119 47L17 7Z" fill="#467595" stroke="#cadee3" stroke-width="1.4"/>
-    <path d="M-130 45L-138 36L-132 35L-119 45Z" fill="#ffb747"/>
-    <path d="M10 7L-105 43" stroke="#fff1b9" stroke-width="1.7"/>
-    <circle cx="-138" cy="36" r="2.5" fill="#ffc75c"/>
+  <!-- Broadside view. The wings and engines align along the line of sight. -->
+  <g transform="translate(538 82) rotate(-13)" stroke-linejoin="round">
+    <!-- Fin and swept tailplane -->
+    <path d="M-118 0L-139-50H-129Q-124-50-120-45L-91-15Q-87-11-78-9L-79 0Z" fill="#f87b31" stroke="#1c3955"/>
+    <path d="M-130-31L-114-37L-108-31L-127-24Z" fill="#ffd265"/>
+    <path d="M-143-3Q-116-12-84-12H97Q113-12 123-4L131 1C144 8 127 13 101 14H-69Q-93 14-115 7L-143 0Z" fill="url(#hull)" stroke="#19334d" stroke-width="1.2"/>
+    <path d="M-142-3Q-116-11-86-11L-101 0L-92 9L-141 0Z" fill="#f89434"/>
+    <path d="M-106 0L-150-12H-139L-92-2Z" fill="#4e708e" stroke="#e4e7d7" stroke-width="1.2"/>
+    <!-- One row of cabin windows, two doors and a divided windscreen -->
+    <path d="M-78-6H90V1H-78Z" fill="url(#windows)"/>
+    <g stroke="#566e83" stroke-width="1.1">
+      <rect x="-87" y="-7" width="5" height="13" rx="1.5"/>
+      <rect x="94" y="-7" width="5" height="13" rx="1.5"/>
+    </g>
+    <path d="M107-7H112L114-2H107ZM114-7H118L125-2H116Z" fill="#17334f"/>
+    <!-- Pylon from the wing to the nacelle. The exhaust faces aft. -->
+    <path d="M-13 10H13L24 21L6 25Z" fill="#213b56"/>
+    <path d="M3 10H11L22 21H16Z" fill="#668ca5"/>
+    <path d="M-10 25L8 21V34L-10 31Z" fill="#12243b"/>
+    <path d="M-4 23C8 19 19 18 33 18C39 18 39 38 33 38Q11 38-4 33Z" fill="url(#hull)" stroke="#162e48" stroke-width="1.2"/>
+    <path d="M9 20V36" stroke="#375572" stroke-width="1.2"/>
+    <ellipse cx="34" cy="28" rx="3.6" ry="9.5" fill="#14283f" stroke="#ffc567" stroke-width="1.8"/>
+    <!-- Near wing rises slightly outboard, ending in an orange winglet. -->
+    <path d="M-67-1.5L12 6Q24 8 19 10L-25 12L-69 1Z" fill="url(#airfoil)" stroke="#18334e" stroke-width="1.1"/>
+    <path d="M-67-1.5L12 6Q20 7 20 9" stroke="#ffe7aa" stroke-width="1.5"/>
+    <path d="M-69 1L-79-18H-74L-62-1.5L-57 3.5Z" fill="#ff9b3c" stroke="#223c54" stroke-width=".8"/>
+    <circle cx="-78" cy="-18" r="1.65" fill="#ffdd81"/>
   </g>
 </svg>

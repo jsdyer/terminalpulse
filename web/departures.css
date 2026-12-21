@@ -21,7 +21,7 @@ a:hover,summary:hover{color:#9f3f13}
 h2{font:750 clamp(1.4rem,3vw,2rem)/1.15 system-ui;letter-spacing:-.036em}
 .terminal{
   background-color:#101d31;
-  background-image:linear-gradient(90deg,#101d31 24%,#101d31de 41%,transparent 57%),url('./departure.svg');
+  background-image:linear-gradient(90deg,#101d31 24%,#101d31de 41%,transparent 57%),url('./departure.svg?v=2');
   background-position:right bottom;
   background-size:auto,auto 100%;
   background-repeat:no-repeat;
@@ -152,7 +152,7 @@ th{background:#e8eff5}
     padding:.85rem .85rem 0;
     background-size:auto,min(122%,28rem) auto;
     background-position:right top;
-    background-image:linear-gradient(90deg,#101d31 14%,#101d3199 34%,transparent 50%),url('./departure.svg');
+    background-image:linear-gradient(90deg,#101d31 14%,#101d3199 34%,transparent 50%),url('./departure.svg?v=2');
   }
   .terminal h1{font-size:clamp(1.5rem,6vw,2rem);max-width:5em;line-height:1}
   .sign{font-size:.62rem;max-width:13em}
@@ -160,8 +160,10 @@ th{background:#e8eff5}
   .terminal .intro{background:#101d31;padding:.5rem .85rem .75rem;margin:1rem -.85rem 0;max-width:none;font-size:.875rem}
   .switch a{font-size:.78rem}
 }
-@media(max-width:23rem){
+@media(max-width:27rem){
   .terminal{background-position:right top,calc(100% + 17px) top}
+}
+@media(max-width:23rem){
   .sign svg,header .pulse-brand img{display:none}
   header{font-size:.77rem}
   #peers button{font-size:.8rem;letter-spacing:0}
