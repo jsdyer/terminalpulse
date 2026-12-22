@@ -1,170 +1,143 @@
-/* Landing-page wayfinding. The research reports keep their own layouts. */
-:root {
-  --ink:#101d31;
-  --accent:#135796;
-  --muted:#42556a;
-  --line:#bfceda;
-  --sign:#ffce49;
-  --paper:#f1f5f8;
-  color:var(--ink);
-  background:var(--paper);
-  font-family:system-ui,sans-serif;
-}
-header,main,footer{max-width:80rem;padding-inline:clamp(.85rem,3vw,2.5rem)}
-header{padding-block:.58rem;border:0;font-size:.9rem;gap:.4rem}
-header nav{gap:.45rem 1.5rem}
-header .pulse-brand{text-decoration:none}
-header .pulse-brand img{width:1.8rem;height:1.8rem}
-main{padding-top:0}
-a,summary{color:var(--accent)}
-a:hover,summary:hover{color:#9f3f13}
-h2{font:750 clamp(1.4rem,3vw,2rem)/1.15 system-ui;letter-spacing:-.036em}
-.terminal{
-  background-color:#101d31;
-  background-image:linear-gradient(90deg,#101d31 24%,#101d31de 41%,transparent 57%),url('./departure.svg?v=2');
-  background-position:right bottom;
-  background-size:auto,auto 100%;
-  background-repeat:no-repeat;
-  padding:clamp(1rem,2vw,1.6rem) clamp(1rem,2.5vw,2rem);
-  color:white;
-}
-.sign{
-  margin:0;display:flex;align-items:center;gap:.55rem;color:var(--sign);
-  font:700 .78rem/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
-}
-.sign svg{width:1.68rem}
-.terminal h1{
-  font:800 clamp(2.7rem,5.05vw,4.4rem)/1.04 Arial,sans-serif;
-  letter-spacing:-.055em;color:white;margin:.35rem 0 .55rem;
-}
-.terminal .intro{font-size:clamp(.97rem,1.36vw,1.1rem);line-height:1.4;max-width:min(28rem,43%);color:#e2edfa;margin:0}
-.switch{
-  margin:0;gap:0;display:flex;align-items:stretch;
-  background:#172234;border-bottom:3px solid var(--sign);
-}
-.switch a{
-  flex:auto;display:flex;justify-content:center;align-items:center;
-  padding:.76rem .48rem;line-height:1.3;border-right:1px solid #455166;
-  color:#fff;text-decoration:none;font-size:.9rem;text-align:center;
-}
-.switch a:first-child{color:var(--ink);background:var(--sign)}
-.switch a:nth-child(2){color:var(--sign)}
-.switch a:is(:hover,:focus-visible){background:white;color:var(--ink);text-decoration:underline}
-.switch a:focus-visible{outline-offset:-4px}
-.airport-list{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.15rem 1rem;margin:.55rem 0 .38rem;background:none;padding:0;font-size:.91rem}
-.airport-list summary{padding:.5rem 0}
+/* Canadian airport board */
+.landing{--gutter:clamp(1rem,2vw,1.7rem)}
+.landing main{padding-top:1.1rem}
+.landing cc-finder:not([hidden]) ~ header{display:none}
+.terminal{background:linear-gradient(90deg,#071c37 20%,#071c37ec 34%,transparent 55%),#071c37 url(airfield.webp) right center/auto 100% no-repeat;border-radius:1rem 1rem 0 0;padding:clamp(1.6rem,2.4vw,2.2rem) clamp(1.25rem,2.6vw,2.2rem);color:white}
+.sign{display:flex;align-items:center;gap:.6rem;font:700 .78rem/1.4 var(--mono);letter-spacing:.115em;color:var(--sign);text-transform:uppercase;margin:0}
+.sign svg{width:1.65rem}
+.terminal h1{font:700 clamp(3.25rem,5.9vw,5rem)/1.03 var(--display);color:white;letter-spacing:-.065em;margin:.4rem 0 .58rem}
+.terminal .intro{margin:0;max-width:min(46%,29rem);color:#f2f7ff;line-height:1.42;font-size:clamp(1rem,1.45vw,1.16rem);text-wrap:pretty}
+.terminal .guide{margin-top:.95rem;display:flex;gap:.2rem .9rem;align-items:center;flex-wrap:wrap}
+.terminal .guide p,.terminal .guide a,.terminal .guide small{color:#d8e7fb;font-size:.8rem;margin:0}
+.terminal .guide cc-notice{margin:0!important;max-width:100%}
+.switch{display:grid;margin:0;grid-template-columns:repeat(5,minmax(0,1fr));background:#0b1b36;border-top:1px solid #6480a777;gap:0;overflow:hidden;border-radius:0 0 .9rem .9rem}
+.switch a{padding:.96rem .6rem;font-size:.92rem;line-height:1.25;text-align:center;align-content:center;color:white;font-weight:700;text-decoration:none}
+.switch a+a{border-left:1px solid #6887af66}
+.switch a:first-child{color:var(--sign)}
+.switch a:hover,.switch a:focus-visible{background:#193758;color:var(--sign);text-decoration:underline;outline-offset:-4px}
+.deck,.archive,.landing #destinations{background:white;border-radius:1rem;padding:var(--gutter);margin-top:1.15rem;border:1px solid #cfdeeb;box-shadow:0 4px 14px #102e5506}
+.deck-head,.matches,.airport-list,.quick,#peers,.archive .results li .buttons{display:flex;align-items:center;flex-wrap:wrap;gap:.56rem}
+.deck-head,.matches,.airport-list{justify-content:space-between}
+.deck-head{margin-bottom:.96rem}
+#modes{display:flex;align-items:stretch;padding:.25rem;background:#e9f1fa;border-radius:.7rem;font-weight:700;font-size:.95rem;gap:.16rem}
+#modes.monthly{flex-direction:row-reverse}
+#modes>*{padding:.61rem 1.12rem;border-radius:.52rem;line-height:1.32;display:flex;align-items:center;justify-content:center;text-align:center}
+#active-mode{background:#112b4b;color:white;box-shadow:0 2px 3px #14365524}
+#swap{color:#254c74;text-decoration:none}
+#swap:hover{background:#f8fbff;color:var(--accent)}
+#open-finder{display:inline-flex;align-items:center;gap:.52rem;background:#005cc0;color:white;border:0;border-radius:.6rem;padding:.64rem 1rem;font-size:.92rem}
+#open-finder svg{width:1.25rem}
+#open-finder:hover{background:#004997}
+.controls{display:grid;grid-template-columns:1fr 1fr minmax(13rem,.6fr);gap:.9rem}
+#traffic.monthly .controls{grid-template-columns:1fr 1fr minmax(13rem,.65fr) minmax(11rem,.5fr)}
+.controls label,.archive label, #finder label{font-weight:700;line-height:1.4;font-size:.88rem;gap:.36rem;min-width:0}
+.landing :is(.controls,.archive,#finder) :is(select,input:not([type=checkbox])){color:var(--ink);border:1px solid #aabed2;border-radius:.52rem;background:white;font:400 1rem var(--sans);padding:.56rem .72rem;height:2.86rem;min-width:0;text-overflow:ellipsis;width:100%}
+#traffic .controls select{font-size:.96rem}
+.quick{gap:.6rem 1.1rem;margin:.96rem 0 .5rem}
+.quick>span{font-size:.89rem;font-weight:700;color:var(--ink)}
+#peers{gap:.42rem}
+#peers button{padding:.4rem .83rem;min-height:2.35rem;background:#f5f9fe;border:1px solid #cadbee;border-radius:.45rem;color:#0057ac;font:700 .92rem var(--mono)}
+#peers button:is(:hover,[aria-pressed=true]){background:#005cc0;color:white;border-color:var(--accent)}
+#peers button[aria-pressed=true]{background:#ae401d;border-color:#ae401d}
+.airport-list{gap:0 .8rem;padding:0;border-radius:0;margin:.48rem 0 0;font-size:.87rem;justify-content:flex-start;background:transparent}
+.airport-list input,.all-search input{width:1.06rem;height:1.06rem}
+.airport-list label{min-height:2.26rem;font-weight:400}
 .airport-list details{margin:0}
-.airport-list details[open]{flex:100%;padding:0 .9rem .4rem;background:#fff;border-left:4px solid var(--accent)}
-.airport-list label{font-weight:580}
-.controls{display:grid;grid-template-columns:1fr 1fr .8fr;gap:.75rem}
-.controls:has(#month-label:not([hidden])){grid-template-columns:1.2fr 1.2fr 1fr .88fr;margin-top:1.1rem}
-.controls label,form label{color:#3a5066;font-size:.86rem;font-weight:700}
-.controls select,form :is(input,select){
-  font-size:1rem;color:var(--ink);background-color:white;border:1px solid #8fa1b2;
-  font-weight:550;min-height:2.9rem;border-radius:.25rem;
+.airport-list details[open]{flex-basis:100%;padding:.78rem 1.1rem;background:#f5f8fc;border-radius:.7rem}
+#chart-status{border-top:1px solid #dbe4ef;padding-top:.86rem}
+.archive h2,#destinations h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:.25rem 0 .6rem}
+.archive form{padding:0;border:0;grid-template-columns:1.25fr 1fr 1fr auto;margin:1.2rem 0 .6rem}
+#form{scroll-margin-top:4rem}
+.archive button,#finder button{border:1px solid #b7c9df;border-radius:.5rem;font:700 .9rem var(--sans);min-height:2.85rem;padding:.55rem .95rem}
+.archive button:not(:disabled):hover,#finder button:not(:disabled):hover{background:#e2eefc;color:#123b6f}
+.archive .examples a{font-size:.86rem;background:#ecf4ff;padding:.5rem .75rem;border-radius:.5rem}
+.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.results li{border:1px solid var(--line);border-radius:.8rem;padding:1.1rem}
+.results li:has(details[open]){grid-column:1/-1}
+.results li h3{font:700 1.1rem/1.38 var(--sans);letter-spacing:-.01em;overflow-wrap:anywhere}
+.results dl{font-size:.91rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.34rem .7rem;border-block:1px dashed var(--line);padding-block:.86rem}
+.results dd{font-weight:700;text-align:right}
+.results li>a{font-size:.89rem}
+.archive #status{scroll-margin-top:1.5rem}
+.matches{padding-top:1rem;border-top:1px solid var(--line);margin-top:1rem}
+.matches label{display:flex;align-items:center;gap:.7rem;white-space:nowrap}
+.landing .pages{padding:0;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .9rem}
+.pages a{display:block;padding:.85rem 1rem;background:var(--paper);border-radius:.6rem;font-weight:700;font-size:.92rem;height:100%}
+body:has(#finder[open]){overflow:hidden}
+#finder{width:min(42rem,94%);border:none;max-height:90dvh;background:white;color:var(--ink);padding:var(--gutter);border-radius:1rem;box-shadow:0 16px 58px #0b1b3633}
+#finder[open]{display:flex;flex-direction:column}
+#finder::backdrop{background:#06162dc2}
+#finder header{margin:0;padding:0;border:0;gap:1rem}
+#finder h2{margin:0;font-size:1.55rem}
+#finder #close-finder{background:var(--paper);color:var(--ink);font-size:1.6rem;line-height:1;min-height:2.4rem;padding:.35rem .75rem}
+#finder p{font-size:.88rem;color:var(--muted);margin:.75rem 0}
+#find-term{margin-top:.25rem}
+#picks{list-style:none;overflow:auto;padding:0 .4rem;margin:0 -.4rem 0;overscroll-behavior:contain}
+#picks li{display:flex;align-items:center;gap:.56rem;padding:.78rem .2rem;border-top:1px solid #dce5ec}
+#picks li>div{flex:1}
+#picks span{display:block;color:var(--muted);font-size:.84rem}
+#finder #picks button{padding:.55rem .85rem}
+#picks button+button{background:#eaf3ff;color:#004c9e}
+#finder #more-picks{margin-top:.45rem}
+@media(max-width:1060px){
+ .terminal{background-size:100% 100%,82% auto;background-position:center,right bottom}
+ .terminal .intro{max-width:49%}
+ .terminal .guide{max-width:51%}
+ .switch a{font-size:.85rem}
+ .archive form,#traffic.monthly .controls{grid-template-columns:1fr 1fr}
+ .controls{grid-template-columns:1fr 1fr}
+ .controls label:nth-child(3){grid-column:1/-1}
+ .monthly .controls label:nth-child(3){grid-column:auto}
 }
-.controls select{cursor:pointer;text-overflow:ellipsis}
-.controls select:hover{border-color:var(--accent)}
-.quick,#peers{display:flex;align-items:center;flex-wrap:wrap}
-.quick{gap:.25rem .95rem;margin-top:.75rem;font-size:.875rem;font-weight:650;color:#475c70}
-#peers{gap:.34rem}
-#peers button{
-  min-height:2.15rem;padding:.25rem .7rem;font:700 .92rem ui-monospace,monospace;
-  border-radius:.2rem;letter-spacing:.04em;color:var(--accent);background:white;border-color:#afc2d2;
+@media(max-width:800px){
+ .results{grid-template-columns:minmax(0,1fr)}
+ .switch a{font-size:.81rem}
+ .terminal{background-size:100% 100%,95% auto;background-image:linear-gradient(90deg,#071c37 19%,#071c37ec 40%,transparent 63%),url(airfield.webp)}
+ .terminal h1{font-size:clamp(2.45rem,6.9vw,3.6rem)}
+ #modes>*{padding:.65rem .7rem;font-size:.86rem}
+ .terminal .guide{max-width:47%}
 }
-#peers button:is(:hover,:focus-visible){border-color:#125490;background:#e2eef7}
-#peers button[aria-pressed=true]{color:white;background:#a23d16;border-color:#6f2506;text-decoration:underline;text-underline-offset:.24em}
-#chart-status{margin:.68rem 0 .85rem;font-size:.9rem;line-height:1.42;color:var(--muted)}
-.plate{border:1px solid var(--line);border-radius:.32rem;padding:clamp(.5rem,1.35vw,1rem)}
-.passenger-board{display:grid;grid-template-columns:23% 1fr;align-items:center;gap:1.6rem;padding:.25rem .35rem 1rem;border-bottom:1px solid #dae4ec}
-.period-heading{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-right:.8rem;border-right:1px solid var(--line)}
-#measure{font-size:.9rem;line-height:1.32;max-width:24ch}
-#when{font:750 clamp(1.65rem,3vw,2.2rem)/1.12 system-ui;letter-spacing:-.04em;margin:0;font-variant-numeric:tabular-nums}
-#totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem}
-#totals .key{display:block;font-size:.96rem;line-height:1.32}
-.key0{color:#105b9f}
-.key1{color:#9f380d}
-#totals small{font-size:.86rem;line-height:1.4}
-#totals b{font-size:1.5rem;margin:.32rem 0 .38rem}
-#totals .digits{
-  width:fit-content;
-  font:700 clamp(1.25rem,2.05vw,1.74rem)/1.35 ui-monospace,monospace;
-  padding:.075em 0 .075em .12em;letter-spacing:.16em;
-  color:#ffda68;background-color:#1a2737;
-  background-image:linear-gradient(to bottom,transparent 49%,#08101e50 49% 52%,transparent 52%),
-    repeating-linear-gradient(to right,#2d3a4b,#2d3a4b calc(1ch + .16em - 2px),#0d1320 calc(1ch + .16em - 2px),#0d1320 calc(1ch + .16em));
-  background-position:0 0,.04em 0;
-  border-radius:.16em;white-space:nowrap
+@media(max-width:665px){
+ .landing main{padding:.72rem 3%}
+ .terminal{padding:1.25rem 1.1rem clamp(8.5rem,44vw,18.3rem);background:linear-gradient(0deg,transparent 36vw,#071c37 51vw),#071c37 url(airfield.webp) right bottom/166% auto no-repeat}
+ .sign{font-size:.68rem}
+ .sign svg{width:1.32rem}
+ .terminal h1{font-size:clamp(2.5rem,10.65vw,3.45rem)}
+ .terminal .intro,.terminal .guide{max-width:none;font-size:.94rem}
+ .terminal .guide{margin-top:.62rem}
+ .terminal .guide small,.terminal .guide a{font-size:.73rem}
+ .switch{grid-template-columns:repeat(6,1fr);border-radius:0 0 .85rem .85rem}
+ .switch a{grid-column:span 2;padding:.68rem .18rem;font-size:.77rem}
+ .switch a:nth-child(n+4){grid-column:span 3;border-top:1px solid #455e7b}
+ .deck{margin-top:.8rem}
+ .deck-head{gap:.68rem}
+ #modes{flex:100%}
+ #modes>*{flex:1;padding:.52rem .42rem;font-size:.84rem}
+ #open-finder{justify-content:center;width:100%;min-height:2.6rem}
+ .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.68rem}
+ #traffic.monthly .controls label:nth-child(-n+2){grid-column:1/-1}
+ .quick{gap:.5rem;margin-top:.7rem}
+ #peers{gap:.32rem}
+ #peers button{padding:.43rem .56rem;font-size:.84rem}
+ .airport-list{gap:0 .72rem}
+ #form,.landing .pages{grid-template-columns:1fr}
+ #form .buttons button{flex:1}
+ .matches label{display:grid;width:100%}
+ #picks li{display:grid;grid-template-columns:1fr 1fr}
+ #picks li>div{grid-column:1/-1}
+ #finder p{font-size:.82rem}
+ #finder label{font-size:.84rem}
+ #finder #picks button{min-height:2.45rem}
 }
-#graph{margin-top:.8rem}
-#graph text{fill:#394e64}
-.scrub button{background:var(--ink);color:var(--sign);font-weight:750}
-.scrub button:hover:enabled,button:not(.secondary):hover:enabled{background:var(--accent)}
-.guide{margin:1.6rem 0;border-top:1px solid var(--line);padding:.75rem 0 0}
-.guide p{margin:0}
-#form{border-top:4px solid var(--sign)}
-.examples a{background:#dfebf5;border-radius:.23rem}
-#status{font-weight:650}
-.results li{border-color:var(--line);border-left-color:var(--accent)}
-button.secondary:hover:enabled{background:#e5eff8}
-th{background:#e8eff5}
-@media(max-width:68rem){
-  .switch{display:grid;grid-template-columns:repeat(3,1fr)}
-  .switch a{border-bottom:1px solid #455166;padding:.55rem}
-  .controls:has(#month-label:not([hidden])){grid-template-columns:1fr 1fr}
-  .passenger-board{grid-template-columns:1fr;gap:.75rem}
-  .period-heading{flex-direction:row-reverse;justify-content:start;align-items:center;gap:1rem;padding:0;border:0}
-  #measure{margin:0;max-width:none}
+@media(max-width:375px){
+ .landing{--gutter:.8rem}
+ .switch a{font-size:.74rem}
+ .terminal{padding-inline:.88rem}
+ #traffic.monthly .controls{grid-template-columns:1fr}
+ #modes>*{font-size:.78rem}
 }
-@media(max-width:55rem){
-  .terminal .intro{max-width:48%;font-size:.94rem}
-  .controls{grid-template-columns:1fr 1fr}
-  #when{font-size:1.55rem;flex-shrink:0}
-}
-@media(max-width:42rem){
-  .terminal{background-position:right bottom,calc(100% + 20px) bottom}
-  .terminal .intro{font-size:.89rem;max-width:44%}
-  .terminal h1{font-size:2rem}
-  .sign{font-size:.67rem;letter-spacing:.06em}
-  .sign svg{width:1.25rem}
-  .controls,.controls:has(#month-label:not([hidden])){grid-template-columns:minmax(0,1fr);gap:.5rem}
-  .controls:has(#month-label:not([hidden])){margin-top:.85rem}
-  .controls label{gap:.18rem}
-  .controls select{min-height:2.65rem}
-  .switch a{font-size:.8rem;padding:.55rem .2rem}
-  .airport-list{font-size:.83rem;gap:0;margin:.4rem 0 .5rem}
-  .airport-list summary{padding:.1rem 0 .35rem}
-  .airport-list label{min-height:2.3rem}
-  .quick{display:block;margin-top:.7rem}
-  #peers{margin-top:.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(2rem,1fr));gap:.27rem}
-  #peers button{padding:.2rem;font-size:.85rem;min-height:2.42rem}
-  #chart-status{font-size:.84rem}
-  .period-heading{flex-wrap:wrap;gap:.25rem .8rem;justify-content:space-between}
-  #measure{font-size:.78rem;flex:1 0 10rem}
-  #totals small{min-height:0}
-  .passenger-board{padding:.2rem 0 .8rem}
-}
-@media(max-width:33rem){
-  header{font-size:.8rem;padding-block:.56rem}
-  header nav{gap:.6rem}
-  header .pulse-brand img{width:1.4rem;height:1.4rem}
-  .terminal{
-    padding:.85rem .85rem 0;
-    background-size:auto,min(122%,28rem) auto;
-    background-position:right top;
-    background-image:linear-gradient(90deg,#101d31 14%,#101d3199 34%,transparent 50%),url('./departure.svg?v=2');
-  }
-  .terminal h1{font-size:clamp(1.5rem,6vw,2rem);max-width:5em;line-height:1}
-  .sign{font-size:.62rem;max-width:13em}
-  .sign svg{flex:none}
-  .terminal .intro{background:#101d31;padding:.5rem .85rem .75rem;margin:1rem -.85rem 0;max-width:none;font-size:.875rem}
-  .switch a{font-size:.78rem}
-}
-@media(max-width:27rem){
-  .terminal{background-position:right top,calc(100% + 17px) top}
-}
-@media(max-width:23rem){
-  .sign svg,header .pulse-brand img{display:none}
-  header{font-size:.77rem}
-  #peers button{font-size:.8rem;letter-spacing:0}
+@media print{
+ .landing header,.switch,.quick,.airport-list,.archive,#destinations,#open-finder,.terminal .guide{display:none}
+ .terminal{background:white;padding:0}.terminal h1,.terminal .intro{color:black}
+ .deck{padding:0;border:0}
 }

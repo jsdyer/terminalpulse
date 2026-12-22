@@ -1,4 +1,5 @@
-import {activityNames,comparisons,read,query,panel,takeaway} from "./noise-model.mjs";
+import {setTools} from './yvr-tools.mjs';
+import {activityNames,comparisons,read,query,panel,takeaway,stationTable,diaryRows} from "./noise-model.mjs?v=2";
 const el=id=>document.getElementById(id);
 const data=JSON.parse(el("facts").textContent);
 const state=read(data,new URLSearchParams(location.search));
@@ -56,7 +57,9 @@ function draw(choice) {
   );
   const url=query(choice);
   el("share").href=url;
-  history.replaceState(null,"",url);
+  history.replaceState(null,"",url+location.hash);
+  showStations(choice,from,to);
+  setTools("yvr-noise-"+period+"-monitor-"+station.id,diaryRows(data,choice));
   const link=el("annual").querySelector('a[href*="period='+to+'#"]');
   el("passengers").hidden=!link;
   if(link) {
@@ -73,3 +76,41 @@ el("choices").onchange=()=>{
 el("choices").onsubmit=e=>e.preventDefault();
 draw(state);
 el("compare-noise").hidden=false;
+
+function showStations(choice,from,to) {
+  el("sound-key").replaceChildren(
+    element("span",from,"first-year"),element("span",to,"second-year"),
+    element("span","All scales · 45–65 dBA")
+  );
+  const list=el("sound-list");
+  const focused=list.contains(document.activeElement);
+  const rows=stationTable(data,choice).map(station=>{
+    const button=element("button",null,"station");
+    button.type="button";
+    button.setAttribute("aria-pressed",String(station.selected));
+    const label=element("span",station.place);
+    label.append(element("small","Monitor "+station.id));
+    const track=element("span",null,"scale");
+    track.setAttribute("aria-hidden","true");
+    const [before,after]=station.marks;
+    const join=element("span",null,"connector");
+    join.style.left=Math.min(before.x,after.x)+"%";
+    join.style.width=Math.abs(after.x-before.x)+"%";
+    track.append(join);
+    for(const [i,mark] of station.marks.entries()){
+      const dot=element("i",null,i?"second-year":"first-year");
+      dot.style.left=mark.x+"%";
+      track.append(dot);
+    }
+    const readings=element("span",before.text+" → "+after.text,"exact-levels");
+    button.append(label,track,readings,element("b",station.delta));
+    button.onclick=()=>{
+      el("monitor").value=String(station.id);
+      el("choices").dispatchEvent(new Event("change"));
+    };
+    return button;
+  });
+  list.replaceChildren(...rows);
+  el("stations").hidden=false;
+  if(focused)list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+}

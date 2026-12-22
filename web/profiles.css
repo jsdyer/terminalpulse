@@ -29,3 +29,64 @@
   .milestones dt { font-size:.9rem }
   .milestones dd { font-size:1.15rem }
 }
+
+/* Airport code, record and period selector stay aligned with the underlying bars. */
+.station-head{background:linear-gradient(105deg,#0b1b36,#173973);border-radius:1rem;color:white;display:flex;align-items:stretch;overflow:hidden;position:relative}
+.profile-id{display:grid;min-width:11.2rem;padding:1.25rem 1rem;place-content:center;justify-items:center;gap:.34rem;border-right:1px dashed #5f7ca4;background:#102952;text-align:center}
+.profile-id span{font-size:.87rem;color:#d4e5ff}
+.profile-id span:first-child{font:700 .75rem/1.2 var(--mono);text-transform:uppercase;color:#87e5ff;letter-spacing:.12em}
+.profile-id strong{font:700 3.1rem/1.15 var(--mono);color:#ffd167}
+.profile-headline{padding:clamp(1.1rem,2.6vw,2rem);align-content:center}
+.station-head h1{font-size:clamp(1.65rem,3.4vw,2.65rem);color:white;margin:0 0 .62rem}
+.station-head .intro{font-size:1.04rem;color:#e4edfc}
+.airport-profile [data-coolcode-commitments]{margin:.48rem 0 1rem}
+.airport-profile .saved-chart{border:1px solid #cbd8e6;border-radius:.95rem;padding:clamp(.9rem,2.3vw,1.7rem)}
+.airport-profile .saved-chart h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+.airport-profile .milestones{gap:.5rem}
+.airport-profile .milestones>div{background:#eff4fb;padding:.72rem .95rem;border-radius:.6rem;flex:1}
+.airport-profile .milestones>div:last-child{background:#e6f2ff}
+.airport-profile .milestones dd{font:700 clamp(1.1rem,2.3vw,1.5rem)/1.35 var(--mono)}
+.airport-profile .bars{background:repeating-linear-gradient(#e7eef8 0,#e7eef8 1px,transparent 1px,transparent 25%);border-color:#6985a6;margin-top:1.2rem}
+.airport-profile .bars a span{background:#4384cb;border-radius:3px 3px 0 0}
+.airport-profile .bars a[aria-current] span{background:#c44723}
+.airport-profile .bars a:is(:focus,:hover) span{background:#0052ad}
+.airport-profile .bars a[aria-current]{box-shadow:0 3px #c44723}
+.timeline .bars::after{border-color:#943400}
+.airport-profile th{background:#e3edf8}
+.airport-profile tbody th{background:#f3f8ff}
+.airport-profile .history tbody tr:first-child{background:#e7f2ff}
+.date-reader{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin:1.1rem 0}
+.date-reader span,.date-reader label{font-size:.86rem;color:var(--muted);font-weight:700}
+.date-reader select{font-size:1rem;border-radius:.45rem;background:white;color:var(--ink);border:1px solid #a8bcce}
+.date-reader div{min-width:10rem}
+.date-reader strong,.date-reader b{display:block;font-size:1.16rem}
+.date-reader a{font-size:.94rem;font-weight:700}
+.date-reader .view-chart{background:#005cc0;color:white;text-decoration:none;border-radius:.5rem;padding:.61rem .85rem;margin-left:auto}
+.date-reader .view-chart:hover{text-decoration:underline}
+.more-airports{margin:1.5rem 0}
+.more-airports a{font:700 1rem/1.2 var(--mono);padding:.5rem .8rem;background:white;border:1px solid #cbd8e6;border-radius:.5rem;text-decoration:none}
+@media(max-width:950px){
+  .date-reader{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+  .date-reader .view-chart{margin-left:0;text-align:center}
+  .date-reader div{min-width:0}
+}
+@media(max-width:640px){
+  .station-head{display:block}
+  .profile-id{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.5rem;border-right:0;border-bottom:1px dashed #5f7ca4;padding:.75rem 1rem}
+  .profile-id span:first-child{display:none}
+  .profile-id strong{font-size:1.8rem}
+  .station-head .intro{font-size:.96rem}
+  .profile-headline{padding:.95rem 1rem}
+  .airport-profile nav{font-size:.89rem;gap:.45rem 1rem}
+  .airport-profile .milestones{display:block}
+  .airport-profile .milestones>div{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem;padding:.54rem .65rem;margin-bottom:.33rem}
+  .airport-profile .milestones dd{font-size:clamp(.9rem,3.7vw,1.09rem);margin:0}
+  .airport-profile .milestones dt{font-size:.83rem}
+  .airport-profile .bars{height:8rem}
+  .date-reader{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .date-reader label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .date-reader a,.date-reader span{font-size:.81rem}
+  .date-reader .view-chart{padding:.57rem .25rem}
+  .date-reader b,.date-reader strong{font-size:1rem}
+  .more-airports b{flex-basis:100%}
+}

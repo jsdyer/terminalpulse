@@ -1,8 +1,11 @@
+<div class="air-note">
+<svg viewBox="0 0 280 220" fill="none" aria-hidden="true"><g stroke="#70e1fa" opacity=".17"><path d="M24 20H280" /><path d="M24 50H280" /><path d="M24 80H280" /><path d="M24 110H280" /><path d="M24 140H280" /><path d="M24 170H280" /><path d="M24 200H280" /></g><g stroke="#70e1fa" stroke-width="3" stroke-linecap="round"><path d="M20 106v8"/><path d="M27 101v18"/><path d="M34 104v12"/><path d="M41 106v8"/><path d="M48 103v14"/><path d="M55 94v32"/><path d="M62 79v62"/><path d="M69 93v34"/><path d="M76 100v20"/><path d="M83 85v50"/><path d="M90 65v90"/><path d="M97 53v114"/><path d="M104 26v168"/><path d="M111 39v142"/><path d="M118 62v96"/><path d="M125 50v120"/><path d="M132 66v88"/><path d="M139 81v58"/><path d="M146 92v36"/><path d="M153 97v26"/><path d="M160 84v52"/><path d="M167 76v68"/><path d="M174 90v40"/><path d="M181 98v24"/><path d="M188 94v32"/><path d="M195 62v96"/><path d="M202 54v112"/><path d="M209 66v88"/><path d="M216 90v40"/><path d="M223 94v32"/><path d="M230 83v54"/><path d="M237 100v20"/><path d="M244 102v16"/><path d="M251 104v12"/><path d="M258 98v24"/><path d="M265 100v20"/><path d="M272 104v12"/><path d="M279 102v16"/></g><path stroke="#ffce73" stroke-width="4" d="M104 26v168"/><circle cx="104" cy="18" r="5" fill="#ffce73"/></svg>
 <p class="code">Terminal Pulse · Vancouver International Airport · 2023–2025</p>
 <h1>{{TITLE}}</h1>
 <p class="intro">From 2024 to 2025, aircraft movements rose about 3% and noise concerns rose about 30%. Yet 22 fewer people filed them. A person can report noise more than once.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<nav class="switch" aria-label="Vancouver airport"><a href="#annual">See annual figures</a><a href="#reports">Check YVR reports</a><a href="../vancouver-airport-passenger-traffic/">Passenger charts</a><a href="../yvr-airline-fees/">Airport fees</a></nav>
+</div>
+<nav class="switch" aria-label="Vancouver airport"><a href="#annual">Annual figures</a><a href="#reports">YVR reports</a><a href="../vancouver-airport-passenger-traffic/">Passenger charts</a><a href="../yvr-airline-fees/">Airport fees</a></nav>
 <section id="compare-noise" aria-labelledby="comparison" hidden>
 <h2 id="comparison">Compare two calendar years</h2>
 <form id="choices">
@@ -14,12 +17,21 @@
   </select></label>
   <label>Sound monitor<select id="monitor"></select></label>
 </form>
+<div id="jump-sites"><a href="#stations">Compare all monitors ↓</a><a href="#reports">Source reports ↓</a></div>
 <p id="notice" role="status" hidden>That saved comparison is unavailable. Showing the latest two years and first monitor.</p>
 <p id="takeaway" aria-live="polite"></p>
 <div id="signals"></div>
 <p>Switch aircraft activity to overnight to isolate runway operations from midnight to 6 am local time. The other three charts cover the full day. None of these comparisons establishes cause.</p>
+<div class="field-actions"><button type="button" id="save-view">Download CSV</button><button type="button" id="copy-view">Copy link</button></div>
 <div class="buttons"><a id="share">Link to this comparison</a><a id="passengers">Passenger chart</a></div>
 <p><small>All comparisons run in your browser. Shared links contain the years, aircraft category and public monitor number.</small></p>
+</section>
+<section id="stations" hidden aria-labelledby="sites">
+<h2 id="sites">How did sound change across monitors?</h2>
+<p>Compare annual sound from all sources. Choose a location to use it in the charts above.</p>
+<div id="sound-key"></div>
+<div id="sound-list"></div>
+<p><a href="#compare-noise">Back to the comparison ↑</a> · <a href="#monitor-table">Read every year</a></p>
 </section>
 <section id="annual">
 <h2>What do these figures count?</h2>
@@ -28,7 +40,7 @@
 <thead><tr><th>Year</th><th>All movements</th><th>Runway</th><th>Overnight runway</th><th>Noise concerns</th><th>People reporting</th></tr></thead>
 <tbody>{{ANNUAL}}</tbody></table></div>
 <p>YVR counts individuals who submitted concerns. These counts cannot tell us how many households heard an aircraft or how loud it was.</p>
-<h2>What did the monitors hear?</h2>
+<h2 id="monitor-table">What did the monitors hear?</h2>
 <p>Each monitor measures sound from <strong>all sources</strong>, including traffic, aircraft and nearby activity. Leq is the steady sound level with the same energy over the measurement period. A-weighted decibels (dBA) use a logarithmic scale, so the chart shows changes in dBA.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Annual all-source sound in A-weighted decibels"><table>
 <thead><tr><th>Selected monitors · NMT number</th>{{YEARS}}</tr></thead>
@@ -46,4 +58,4 @@
 <p>Heard something recently? <a href="https://www.yvr.ca/en/about-yvr/noise-management/noise-monitoring-and-flight-tracking" referrerpolicy="no-referrer">Open YVR’s monitoring guide and WebTrak</a> for flight replay and coverage limits. YVR reports a ten-minute delay and up to 90 days of history. Some flights are excluded. <a href="https://www.yvr.ca/en/about-yvr/noise-management/reports" referrerpolicy="no-referrer">Check for a newer report</a>.</p>
 </section>
 <script type="application/json" id="facts">{{SIGNALS}}</script>
-<script type="module" src="../../noise.mjs"></script>
+<script type="module" src="../../noise.mjs?v=2"></script>

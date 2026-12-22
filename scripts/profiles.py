@@ -1,6 +1,7 @@
 """Build full airport histories from the same two series as the interactive chart."""
 from calendar import month_name
 from html import escape
+from urllib.parse import urlencode
 
 from charts import chart_bars, history_values, period_url
 
@@ -88,7 +89,22 @@ def sector_table(row, series, last):
         'Other international includes routes between Canada and countries outside the US.</p>')
 
 
-def screening(web, row, code):
+def period_reader(row, code, counts, ranking):
+    latest = max(counts)
+    monthly = len(latest) == 7
+    name = 'month' if monthly else 'year'
+    units = 'Screened passengers' if monthly else 'Passenger movements'
+    options = ''.join(f'<option value="{date}" data-count="{counts[date]}">{date}</option>'
+                      for date in sorted(counts, reverse=True))
+    ranking_url = '../' + escape(ranking['slug']) + '/?' + escape(urlencode({'period': latest, 'code': code}))
+    return (
+        f'<div class="date-reader" hidden><label>Choose a {name}<select>{options}</select></label>'
+        f'<div aria-live="polite"><span>{units}</span><strong></strong></div>'
+        '<div><span>Year over year</span><b></b></div><a class="view-chart">Open chart →</a>'
+        f'<a class="view-rank" href="{ranking_url}">View {code} rank</a></div>')
+
+
+def screening(web, row, code, ranking):
     counts = {d: n for d, n, *_ in history_values(web, row) if n is not None}
     last = max(counts)
     year, month = last.split('-')
@@ -102,9 +118,11 @@ def screening(web, row, code):
         f'<p>In {label} {year}, <strong>{counts[last]:,}</strong> passengers went through screening.'
         f'{compare} This separate series counts people at security. Adding it to annual traffic '
         'would double-count travellers.</p>'
+        f'{period_reader(row, code, counts, ranking)}'
         f'{chart_bars(row, counts, BASE)}'
         f'<p class="hint">One bar per month, from zero to the peak of {max(counts.values()):,} screenings.</p>'
-        f'<a href="{url}">Compare {label} screening counts across years</a></section>')
+        f'<a href="{url}">Compare {label} screening counts across years</a> · '
+        f'<a href="{escape(row[8])}">Statistics Canada screening table</a></section>')
 
 
 def airport_row(rows, code, key):
@@ -115,7 +133,12 @@ def airport_row(rows, code, key):
 
 
 def page(web, spec, config, selected, allrows):
-    code, peer = spec['q'], spec['compareWith']
+    code = spec['q']
+    peers = [p for p in config['pages'] if p.get('q') in config['airportCodes'].values() and p['q'] != code]
+    peer = spec.get('compareWith') or peers[0]['q']
+    rankings = {item['key']: item for item in config['rankings']}
+    destinations = ''.join(f'<a href="../{escape(p["slug"])}/" title="{escape(p["title"])}">{escape(p["q"])}</a>'
+                           for p in peers)
     annual = airport_row(selected, code, 'annual')
     monthly = airport_row(selected, code, 'monthly')
     other = airport_row(allrows, peer, 'annual')
@@ -133,10 +156,13 @@ def page(web, spec, config, selected, allrows):
               f'{low} low to {last}.' if latest > counts[low] else
               f'The {last} total was the lowest since 2019.')
     body = f'''<article class="airport-profile">
-<h1>{escape(spec["title"])}</h1><p class="intro">{escape(intro)}</p>
+<section class="station-head">
+<div class="profile-id"><span>Airport</span><strong>{escape(code)}</strong><span>{escape(annual[2])}</span></div>
+<div class="profile-headline"><h1>{escape(spec["title"])}</h1><p class="intro">{escape(intro)}</p></div>
+</section>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 <nav aria-label="In this profile"><a href="#years">Full annual table</a><a href="#screenings">Monthly screening</a>
-<a href="{compare}">Compare {code} with {peer}</a></nav>
+<a href="{compare}">Compare {code} with {peer}</a><a href="../../?q={escape(code)}#traffic">Explore these records</a></nav>
 <section class="saved-chart" id="movements">
 <h2>Annual passenger movements, {first}–{last}</h2>
 <dl class="milestones">
@@ -144,14 +170,17 @@ def page(web, spec, config, selected, allrows):
 <div><dt>Post-2019 low · {low}</dt><dd>{counts[low]:,}</dd></div>
 <div><dt>Latest year · {last}</dt><dd>{latest:,}</dd></div>
 </dl>
+{period_reader(annual, code, counts, rankings['annual'])}
 <div class="timeline" style="--level:{baseline/max(counts.values()):.5%}">{chart_bars(annual, counts, BASE)}</div>
 <p class="hint">The dashed line marks 2019 traffic. Each bar opens one year. The scale starts at zero. The busiest year was {peak} with {counts[peak]:,} movements.</p>
-<p>{growth} {result}</p>
+<p>{growth} {result} <a href="{escape(annual[8])}">Statistics Canada annual table</a></p>
 </section>
 {sector_table(annual, series, last)}
 {annual_table(annual, counts)}
-{screening(web, monthly, code)}
+{screening(web, monthly, code, rankings['monthly'])}
+<nav class="more-airports" aria-label="Other airport profiles"><b>Airport profiles</b>{destinations}</nav>
 <nav aria-label="More airport histories"><a href="../{escape(related['slug'])}/">{escape(related['title'])}</a>
 <a href="../busiest-canadian-airports/">Annual airport rankings</a><a href="../">All airport histories</a></nav>
-</article>'''
+</article>
+<script type="module" src="../../groundside-profile.mjs"></script>'''
     return title, intro, body

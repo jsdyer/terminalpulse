@@ -1,25 +1,71 @@
-#choices { background:#f1f5ef; grid-template-columns:1fr 1.3fr 1.5fr; }
-#choices label { min-width:0; }
-#choices select { font-weight:400; background:white; }
-#takeaway { padding:.7rem 1rem; background:#e2eee8; border-left:4px solid var(--accent); font-size:1.05rem; color:var(--ink); }
-#signals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; font-variant-numeric:tabular-nums; }
-#signals article { border-top:4px solid var(--accent); }
-#signals article:nth-child(2) { border-top-color:#99521c; }
-#signals h3 { margin:0; }
-#signals strong { font:600 clamp(1.35rem,3vw,2rem) Georgia,serif; display:block; color:var(--ink); margin:.4rem 0 .75rem; }
-#signals p { font-size:.95rem; margin:.55rem 0 0; }
-.reading { display:grid; align-items:center; grid-template-columns:3rem minmax(0,1fr) 6rem; gap:.4rem; margin:.3rem 0; }
-.reading b { text-align:right; }
-.volume, .sound { position:relative; background:#dce6df; height:.8rem; }
-.volume span { display:block; background:var(--accent); height:100%; }
-.sound { height:.3rem; margin-inline:.35rem; background:#dbd1c6; }
-.sound span { position:absolute; top:50%; transform:translate(-50%,-50%); width:.9rem; height:.9rem; border-radius:50%; background:#99521c; }
-#annual th,#annual td { font-variant-numeric:tabular-nums; }
-#annual td { text-align:right; }
-#annual thead th:not(:first-child) { text-align:right; }
-#annual h2,#reports h2 { scroll-margin:.75rem; }
-@media(max-width:46rem) {
-  #choices,#signals { grid-template-columns:minmax(0,1fr); }
-  #signals article { padding:.9rem; }
-  .reading { grid-template-columns:2.6rem minmax(0,1fr) 5.6rem; }
+@import url("./yvr-shared.css?v=1");
+#choices{border:0;padding:0;grid-template-columns:1fr 1.3fr 1.6fr}
+#choices label{min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+#choices select{width:100%;text-overflow:ellipsis}
+#jump-sites{display:flex;gap:.5rem 1rem;flex-wrap:wrap;font-weight:700;font-size:.92rem;margin:.9rem 0}
+#signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;font-variant-numeric:tabular-nums}
+#signals article{padding:1.1rem;border-radius:.8rem;background:#f6f9fd;border:1px solid #d4dfeb;min-width:0;--line-color:#005cc0}
+#signals article:nth-child(2){--line-color:var(--orange);background:#fff8f3;border-color:#efdbcd}
+#signals article:nth-child(3){--line-color:#1d538b}
+#signals article:nth-child(4){--line-color:#08718c}
+#signals h3{margin:0;font-size:1.05rem;line-height:1.3}
+#signals strong{font:700 clamp(1.25rem,2.75vw,2rem)/1.25 var(--display,system-ui);display:block;letter-spacing:-.025em;color:var(--line-color);margin:.3rem 0 .7rem}
+#signals p{color:#455877;font-size:.93rem;margin:.6rem 0 0}
+.reading{display:grid;align-items:center;grid-template-columns:3rem minmax(0,1fr) 6rem;gap:.4rem;margin:.36rem 0}
+.reading b{text-align:right}
+.volume,.sound{position:relative;background:#dbe6f3;height:.67rem;border-radius:.22rem}
+.volume span{display:block;background:var(--line-color);height:100%;border-radius:inherit}
+.reading:first-of-type .volume span{background:#7898bb}
+.sound{height:.26rem;margin-inline:.35rem;background:#d6c8ba}
+.sound span{position:absolute;top:50%;transform:translate(-50%,-50%);width:.9rem;height:.9rem;border-radius:50%;background:var(--orange)}
+.reading:first-of-type .sound span{background:#fff;border:3px solid #005cc0}
+#takeaway{max-width:100%;padding:.9rem 1.05rem;background:#eaf2fd;border-left:.23rem solid var(--accent);border-radius:0 .6rem .6rem 0;font-size:1.03rem;color:var(--ink)}
+#notice{color:#833e05;background:#fff5df;border-radius:.5rem;padding:.6rem}
+#stations{padding:clamp(1rem,2.8vw,1.8rem);background:white;border:1px solid var(--line);border-radius:1rem;scroll-margin:1rem}
+#stations h2{margin-top:0}
+#stations p:last-child{margin-bottom:0}
+#sound-list{display:grid;gap:.4rem}
+#sound-key{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap;margin-block:.6rem .9rem;color:var(--muted);font-size:.92rem}
+#sound-key span{display:inline-flex;align-items:center;gap:.42rem}
+#sound-key span:not(:last-child)::before,.scale i{content:"";display:block;border-radius:50%;width:.88rem;height:.88rem}
+#sound-key .first-year::before,.scale .first-year{border:3px solid #005cc0;background:white}
+#sound-key .second-year::before,.scale .second-year{background:var(--orange)}
+#sound-key span:last-child{margin-left:auto}
+#sound-list .station{
+  min-width:0;display:grid;grid-template-columns:minmax(10rem,1.4fr) minmax(6rem,2fr) auto 6rem;
+  align-items:center;gap:.8rem 1.5rem;background:white;color:var(--ink);text-align:left;
+  border:1px solid var(--line);padding:.77rem 1rem;font-variant-numeric:tabular-nums
+}
+.station b{text-align:right}
+.station small{display:block;font-weight:500;color:var(--muted)}
+#sound-list .station[aria-pressed=true]{background:#eaf3ff;border-color:#005cc0;box-shadow:inset 3px 0 #005cc0}
+.station .exact-levels{font-weight:500;text-align:right}
+.scale{display:block;height:.22rem;background:#c4d2e4;position:relative}
+.scale i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.scale .first-year{width:1.21rem;height:1.21rem}
+.scale .second-year{width:.72rem;height:.72rem}
+.connector{position:absolute;top:0;background:#325373;height:100%}
+#annual th,#annual td{font-variant-numeric:tabular-nums}
+#annual td,#annual thead th:not(:first-child){text-align:right}
+#annual th:first-child{position:sticky;left:0;max-width:10rem}
+#annual h2,#reports h2{scroll-margin:.75rem}
+@media(max-width:50rem){
+  #choices{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  #choices label:last-of-type{grid-column:1/-1}
+  #sound-list .station{grid-template-columns:minmax(0,1fr) auto;gap:.65rem .5rem}
+  .scale{grid-area:2/1/3/-1;margin-inline:.4rem}
+  .station b{grid-area:1/2}
+  .station .exact-levels{grid-area:3/1/4/-1;text-align:left}
+  #signals article{padding:.9rem}
+  .reading{grid-template-columns:2.4rem minmax(0,1fr) 5.25rem;font-size:.94rem}
+}
+@media(max-width:40rem){
+  #signals{grid-template-columns:minmax(0,1fr)}
+  #sound-key span:last-child{margin-left:0}
+}
+@media(max-width:34rem){
+  #choices{grid-template-columns:minmax(0,1fr)}
+  #choices select{font-size:.94rem;padding-inline:.4rem}
+  #signals article{padding:.74rem}
+  #takeaway{font-size:.94rem;padding:.72rem}
 }

@@ -1,0 +1,32 @@
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --sans:"DM Sans",system-ui,sans-serif;--display:"Space Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+ --ink:#0b1b36;--accent:#005cc0;--muted:#48607a;--line:#cbd8e6;--sign:#ffd167;--paper:#eff4f9;
+ font:400 1rem/1.5 var(--sans);color:var(--ink);background:var(--paper)
+}
+header,main,footer{max-width:78rem;padding-inline:clamp(.9rem,3.5vw,2.5rem)}
+header{border:0;gap:.6rem;padding-block:.8rem}
+header nav{gap:.65rem 1.4rem}
+header a{font-size:.92rem}
+header .pulse-brand{text-decoration:none;color:var(--ink)}
+header .pulse-brand img{width:1.9rem;height:1.9rem}
+header .return{display:none}
+cc-finder:not([hidden]) ~ header .hub,cc-finder:not([hidden]) ~ header .pulse-brand{display:none}
+cc-finder:not([hidden]) ~ header .return{display:inline-flex;align-items:center;gap:.4rem;margin-right:auto}
+cc-finder:not([hidden]) ~ header nav{width:100%;justify-content:space-between}
+a,summary{color:var(--accent);text-underline-offset:.17em}
+a:hover,summary:hover{color:#a73619}
+h1,h2,h3{font-family:var(--display);color:var(--ink);line-height:1.14;letter-spacing:-.035em}
+input,select,button{font-family:var(--sans);accent-color:var(--accent)}
+button,summary,select{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #0069ce;outline-offset:3px}
+main>#sources,main>#sources+section{border-top:1px solid var(--line);padding-top:1.2rem;margin:2rem 0 1rem}
+main>#sources :is(p,ul),main>#sources+section p,footer{max-width:78rem;color:var(--muted);font-size:.94rem}
+main>#sources p{max-width:90ch}
+body.directory main>section:not(#sources){border:1px solid var(--line);background:white;border-radius:.8rem;padding:1rem;margin-block:.8rem}
+body.directory main>section h2{font-size:1.3rem;margin-top:0}
+@media(max-width:520px){header nav{gap:.55rem}header a{font-size:.84rem}header .pulse-brand img{display:none}}

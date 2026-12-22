@@ -1,13 +1,36 @@
-<link rel="stylesheet" href="./departures.css?v=2">
+<link rel="stylesheet" href="./departures.css?v=4">
+<link rel="stylesheet" href="./flight.css">
 <section class="terminal" aria-labelledby="terminal-title">
   <p class="sign"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 19h20v2H2ZM2 10l2-.65 3 2.5 4-1.3L6 4l2.2-.7 7.3 5.8 4.8-1.5c2.4-.75 3.3 2.2 1 3L5 16Z"/></svg> Canadian airport traffic</p>
   <h1 id="terminal-title">{{HEADING}}</h1>
-  <p class="intro">Compare Canadian airport traffic by year or track monthly security screenings.</p>
+  <p class="intro">Compare passenger traffic across Canada’s airports by year or explore monthly security screenings.</p>
+  <aside class="guide" aria-label="About this tool"><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</aside>
 </section>
-<nav id="view" class="switch" aria-label="Choose a view"><a href="#form">Find an airport ↓</a><a id="swap" hidden></a><a href="results/busiest-canadian-airports/">Airport rankings</a><a href="results/yvr-airport-noise/">YVR noise diary</a><a href="results/yvr-airline-fees/">YVR airline fees</a><a href="results/airport-ground-rent/">Federal ground rent</a></nav>
-<div id="airport-list" class="airport-list" hidden data-shortlist="{{SHORTLIST}}">
-<label><input type="checkbox" id="all-airports" aria-describedby="list-rule"> <span id="all-label">Show all airports</span></label>
-<details><summary>About the shortlist</summary><p id="list-rule"></p></details></div>
+<nav id="view" class="switch" aria-label="Explore airport data">
+  <a href="#form">Airport directory</a>
+  <a href="results/busiest-canadian-airports/">Rankings</a>
+  <a href="results/yvr-airport-noise/">YVR noise diary</a>
+  <a href="results/yvr-airline-fees/">YVR airline fees</a>
+  <a href="results/airport-ground-rent/">Federal ground rent</a>
+</nav>
+<div class="deck">
+<div class="deck-head">
+  <div id="modes" aria-label="Traffic measure" role="group"><span id="active-mode">Annual movements</span><a id="swap" hidden></a></div>
+  <button type="button" id="open-finder" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+    Find an airport
+  </button>
+</div>
+<dialog id="finder" aria-labelledby="pick-title">
+  <header><h2 id="pick-title">Find an airport</h2><button id="close-finder" type="button" aria-label="Close airport finder">×</button></header>
+  <p id="pick-scope"></p>
+  <label for="find-term">Airport, code or province</label>
+  <input type="search" id="find-term" placeholder="Try Halifax, YVR or Ontario" autocomplete="off" autofocus>
+  <p id="pick-count" role="status"></p>
+  <ul id="picks"></ul>
+  <button type="button" id="more-picks" hidden>Show more airports</button>
+</dialog>
 <section id="traffic" hidden tabindex="-1" aria-labelledby="chart-title">
 <h2 id="chart-title" class="sr-only">Passenger traffic over time</h2>
 <div class="controls">
@@ -20,27 +43,67 @@
 <span>Quick comparison</span>
 <div id="peers" role="group" aria-label="Select another airport by code"></div>
 </div>
+<div id="airport-list" class="airport-list" hidden data-shortlist="{{SHORTLIST}}">
+<label><input type="checkbox" id="all-airports" aria-describedby="list-rule"> <span id="all-label">Show all airports</span></label>
+<details><summary>About the shortlist</summary><p id="list-rule"></p></details></div>
 <p id="chart-status" role="status"></p>
 <div id="chart-body" hidden>
 <div class="plate">
-<div class="passenger-board">
-  <div class="period-heading"><p id="measure"></p><h3 id="when"></h3></div>
-  <div id="totals"></div>
+  <div class="passenger-board">
+    <div class="period-heading"><p id="measure"></p><h3 id="when"></h3></div>
+    <div id="totals"></div>
+  </div>
+  <svg id="graph" role="img" aria-describedby="flight-help"></svg>
+  <p id="flight-note"></p>
 </div>
-<svg id="graph" role="img"></svg>
+<div class="scrub">
+  <button type="button" id="earlier" aria-label="Previous period">←</button>
+  <input id="period" aria-label="Inspect a year or month" type="range" min="0">
+  <button type="button" id="later" aria-label="Next period">→</button>
 </div>
-<p class="hint">Point to preview a count. Tap a date to keep it, or use the slider. <span id="gap"></span></p>
-<div class="scrub"><button type="button" id="earlier" aria-label="Previous period">←</button><input id="period" aria-label="Inspect a year or month" type="range" min="0"><button type="button" id="later" aria-label="Next period">→</button></div>
+<div class="flight-tools">
+  <div class="flight-jumps" role="group" aria-label="Jump to a period">
+    <select id="flight-date" aria-label="Choose a period"></select>
+    <button type="button" id="flight-2019">2019</button>
+    <button type="button" id="flight-peak">Peak</button>
+    <button type="button" id="flight-latest">Latest</button>
+  </div>
+  <div class="flight-actions">
+    <button type="button" id="flight-copy">Copy chart link</button>
+    <button type="button" id="flight-export">Download CSV</button>
+    <a id="share">Chart link</a>
+  </div>
+</div>
+<p id="flight-help" class="hint">Point to preview, then tap or click to select. You can also use the slider. <span id="gap"></span></p>
+<details id="flight-table">
+  <summary>View exact counts and calculations</summary>
+  <p id="flight-rule"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Passenger counts">
+    <table><caption id="flight-caption"></caption>
+      <thead><tr id="flight-heading"></tr></thead>
+      <tbody id="flight-rows"></tbody>
+    </table>
+  </div>
+</details>
+<div class="flight-meta">
+  <a id="rank-link">Rank airports by period</a>
+  <a id="chart-source">Statistics Canada table</a>
+  <small id="checked"></small>
+</div>
 <p id="plane-links" class="hint"></p>
-<p><a id="share">Link to this chart and period</a> · <a id="rank-link">Rank airports by period</a> · <a id="chart-source">Statistics Canada table</a> · <small id="checked"></small></p>
 </div>
 </section>
-<aside class="guide" aria-label="About this tool"><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-</aside>
-<h2>Find an airport</h2><p>Search by name, code or province across the full archive, including smaller airports and short histories. The comparison menu follows your airport list setting. Select “Graph this history” beside any result to bring it into view.</p>
+<p id="no-chart" hidden>Choose another airport or <a href="#form">adjust your directory search</a> to see passenger counts.</p>
+</div>
+<section class="archive">
+<h2>Airport directory</h2>
+<p>Search all reporting airports, including those with short histories. Select a result to graph its traffic or open the complete table.</p>
 <form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Airport name or code<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
 <label class="all-search" hidden><input type="checkbox" id="all-results"> Include smaller airports and short histories when browsing</label>
 <nav class="examples" aria-label="Try a passenger chart">{{EXAMPLES}}</nav>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
-<h2>Matching records</h2><p>Open a passenger history for the complete table.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=departure"></script>
+<div class="matches"><h2>Matching records</h2>
+<label>Sort by<select id="record-order"><option value="name">Airport name</option><option value="latest">Last reported period</option><option value="count">Passengers in latest period</option></select></label></div>
+<p id="sort-note" hidden>Latest periods vary by airport. Use <a href="results/busiest-canadian-airports/">Rankings</a> to compare a single period.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
+</section>
+<section id="destinations"><h2>Airport profiles and rankings</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=gate4"></script>

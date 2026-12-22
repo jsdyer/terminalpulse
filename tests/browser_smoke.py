@@ -1,3 +1,7 @@
+from finder_browser import check_finder
+from flight_browser import check_flight
+from auxiliary_browser import check_auxiliary
+from groundside_browser import check_groundside
 from noise_browser import check_noise
 from rent_browser import check_rent
 from functools import partial
@@ -189,6 +193,10 @@ try:
             expect(page.locator('#when')).to_have_text('2025')
             check_rent(page,'http://127.0.0.1:'+str(server.server_port)+'/')
             check_noise(page,base,ROOT/"browser-checks"/f"noise-{width}.png")
+        check_groundside(page,base)
+        check_auxiliary(page,base)
+        check_flight(page,base)
+        check_finder(page,base)
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

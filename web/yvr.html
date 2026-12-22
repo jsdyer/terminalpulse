@@ -1,18 +1,26 @@
+<div class="air-note">
+<svg viewBox="0 0 280 220" fill="none" aria-hidden="true"><g stroke="#70e1fa" opacity=".18"><circle cx="167" cy="110" r="99"/><circle cx="167" cy="110" r="77"/><circle cx="167" cy="110" r="54"/><path d="M167 0v220M51 110h230"/></g><path d="M33 154Q94 -58 231 94" stroke="#ffce73" stroke-width="3" stroke-dasharray="6 6"/><path d="M33 154Q140 64 216 167M33 154Q80 235 148 180" stroke="#70e1fa" stroke-width="3"/><g fill="#70e1fa"><circle cx="216" cy="167" r="5"/><circle cx="148" cy="180" r="5"/></g><g fill="#ffce73"><circle cx="33" cy="154" r="7"/><circle cx="231" cy="94" r="7"/></g><circle cx="33" cy="154" r="14" stroke="#ffce73"/><circle cx="231" cy="94" r="14" stroke="#ffce73"/></svg>
 <p class="code">Terminal Pulse · YVR · Canadian dollars</p>
 <h1>{{TITLE}}</h1>
-<p class="intro">For a jet with a registered maximum takeoff weight of 79,000 kg, the published landing fee alone is {{LANDING}}. Now add a gate, parking and the passengers flying out.</p>
+<p class="intro">Landing alone costs {{LANDING}} for a jet with a registered maximum takeoff weight of 79,000 kg.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<nav class="switch"><a href="#calculator">Try a flight ↓</a><a href="#accounts">Airport revenue and rent ↓</a><a href="#terms">Assumptions and schedules ↓</a><a href="../vancouver-airport-passenger-traffic/">Vancouver passenger charts</a><a href="../yvr-airport-noise/">YVR noise diary</a></nav>
+</div>
+<nav class="switch"><a href="#calculator">Build a flight ↓</a><a href="#accounts">YVR accounts ↓</a><a href="#terms">Fee schedules ↓</a><a href="../vancouver-airport-passenger-traffic/">YVR passengers</a><a href="../yvr-airport-noise/">YVR noise diary</a></nav>
 {{CHECKS}}
 <noscript>Enable JavaScript to change a flight. The landing examples, airport accounts and source documents remain available.</noscript>
 <section id="calculator" hidden>
 <p class="code">One aircraft arrives, uses a gate and leaves</p>
 <h2>Build an airline’s airport bill</h2>
-<p>Try the same 737 flying out to Calgary and Seattle. Watch which fees change at the border. These are illustrative aircraft weights and loads for a signatory airline using the Main Terminal. All examples exclude tax.</p>
+<p>Compare a 737 flying to Calgary and Seattle. Examples use illustrative weights and loads for a signatory airline at the Main Terminal, before tax.</p>
 <div id="scenarios" role="group" aria-label="Example departures"></div>
 <p id="quick"><a href="#ticket" id="quick-total"></a></p>
 <p id="bad-link" class="fee-warning" hidden>This link has incomplete or invalid inputs. Showing the first example.</p>
 <p id="past" class="fee-warning" hidden>These are historical schedules. Check the airport’s site for newer rates.</p>
+<section id="routes" aria-labelledby="routes-title" hidden>
+<h3 id="routes-title">Same flight, different destination</h3>
+<p id="route-note"></p>
+<div id="route-options"></div>
+</section>
 <div class="turn-grid">
 <form id="turn">
 <label>Schedule from 1 January<select id="schedule">{{OPTIONS}}</select></label>
@@ -32,6 +40,7 @@
 <p>Selected charges only. Amounts cover all visits. Each calculation shows one visit.</p>
 <ul id="charges"></ul>
 <div id="comparison"></div>
+<div class="field-actions"><button type="button" id="save-view">Download CSV</button><button type="button" id="copy-view">Copy link</button></div>
 <a href="#calculator">Change inputs ↑</a> · <a id="share">Link to this example</a> · <a id="pdf"></a>
 </article></div>
 </section>
@@ -49,4 +58,4 @@
 </section>
 {{ACCOUNTS}}
 <script id="fee-data" type="application/json">{{DATA}}</script>
-<script type="module" src="../../yvr.mjs"></script>
+<script type="module" src="../../yvr.mjs?v=2"></script>

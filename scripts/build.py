@@ -67,7 +67,8 @@ def build(root=ROOT):
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=7','ICON':prefix+'pulse.svg','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=7',
+                            'AIR':prefix+'airside.css','VIEW':'landing' if not route else 'directory' if route=='results/' else 'record','ICON':prefix+'pulse.svg','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
@@ -77,6 +78,8 @@ def build(root=ROOT):
                      'creator':{'@type':'Organization','name':c['creator']},'license':c['license'],
                      'isBasedOn':[url for _,url in c['sources']]}
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
+        if route in ranking_routes:
+            shell=shell.replace('</head>','<link rel="stylesheet" href="../../groundside.css"></head>')
         if route in profile_routes:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../profiles.css"></head>')
         if route==rent.ROUTE:
@@ -86,7 +89,9 @@ def build(root=ROOT):
         if route==yvr.ROUTE:
             shell=shell.replace('</head>','<link rel="stylesheet" href="../../yvr.css"></head>')
         (target/'index.html').write_text(shell)
-    profile_routes={'results/'+p['slug']+'/' for p in c['pages'] if p.get('compareWith')}
+    ranking_routes={'results/'+p['slug']+'/' for p in c['rankings']}
+    profile_routes={'results/'+p['slug']+'/' for p in c['pages']
+                    if p.get('compareWith') or p.get('q') in c['airportCodes'].values()}
     render(rent.ROUTE,rent.TITLE,rent.DESC,rent.page(web,allrows))
     render(yvr.ROUTE,yvr.TITLE,yvr.DESCRIPTION,yvr.page(web,allrows))
     render(noise.ROUTE,noise.TITLE,noise.DESC,noise.page(web,allrows))
@@ -122,6 +127,11 @@ def build(root=ROOT):
             further += '<aside><h2>Airport finances</h2><p>'+fee_link+'</p></aside>'
         if p.get('q')=='YVR':
             further += '<aside>'+diary+'</aside>'
+        if 'results/'+p['slug']+'/' in profile_routes:
+            title,intro,body=profiles.page(web,p,c,selected,allrows)
+            render('results/'+p['slug']+'/',title,intro,body+further)
+            listings.append((p,intro))
+            continue
         charts = ''.join(history_chart(web, row, "../../") for row in selected[:2])
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p>'+charts+'<p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+further+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))

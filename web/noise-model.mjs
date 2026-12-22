@@ -51,3 +51,23 @@ export function takeaway(from,to,activity,site,flight,sound,reports,people) {
     " and the annual sound level at "+site+" "+sound.trend+". YVR received "+
     words(reports.diff,"concerns")+" from "+words(people.diff,"people")+".";
 }
+
+export function stationTable(data,choice) {
+  return data.stations.map(station=>({
+    id:station.id, place:station.place, selected:station.id===choice.station.id,
+    ...panel(data,{...choice,station},"leq")
+  }));
+}
+
+export function diaryRows(data,choice) {
+  const rows=[["Year","Selected activity","Selected movements","All movements","Runway movements",
+    "Overnight runway movements","Noise concerns","People reporting","Monitor ID","Place",
+    "Annual all-source Leq (dBA)","YVR annual report","Reviewed"]];
+  for(const year of choice.period.split('-')){
+    const r=data.years.find(y=>String(y.year)===year);
+    rows.push([r.year,activityNames.get(choice.activity),r[choice.activity],r.movements,r.runway,
+      r.night,r.concerns,r.individuals,choice.station.id,choice.station.place,
+      choice.station.leq[year].toFixed(1),r.report,data.reviewed]);
+  }
+  return rows;
+}

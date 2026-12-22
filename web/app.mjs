@@ -1,12 +1,13 @@
 import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
-import {charts} from './chart.mjs?v=departure';
+import {charts} from './chart.mjs?v=gate4';
+import {setupFinder, orderedRecords} from './airport-finder.mjs';
 let chart;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
 const params = new URLSearchParams(location.search);
 let rows = [], found = [], page = 0;
-const take = 20;
+let take;
 const cached = new Map();
 
 async function fetchJSON(path) {
@@ -86,6 +87,7 @@ async function main() {
     cached.set(g.file,records);
     return records;
   }));
+  take=cfg.recordBatch||20;
   chart=charts(cfg,historyFor,groups.flat());
   $('checked').textContent='Source checked '+index.checked_at.slice(0,10);
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
@@ -106,8 +108,8 @@ async function main() {
       filter(true,true);
     };
   }
-  $('all-label').textContent='Show all '+passengerCount(shortlist.total)+' airports in the annual records';
-  function filter(updateURL,keepPeriod=false) {
+  $('all-label').textContent='Show all '+passengerCount(shortlist.total)+' airports';
+  function filter(updateURL,keepPeriod=false,selection=null) {
     page=0;
     const extra = $('extra')?.value;
     const near = $('radius')?.value;
@@ -140,15 +142,26 @@ async function main() {
       if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
       history.replaceState(null,'',url);
     }
-    draw(cfg);
-    chart.show(peers,found,updateURL,keepPeriod);
+    $('no-chart').hidden=Boolean(found.length);
+    $('record-order').querySelector('[value="count"]').disabled=!group.value;
+    if(!group.value&&$('record-order').value==='count')$('record-order').value='name';
+    sortRecords();
+    chart.show(peers,found,updateURL,keepPeriod,selection);
   }
-  function load(selectedFacet='', updateURL=true) {
+  function sortRecords(){
+    page=0;
+    const order=$('record-order').value;
+    found=orderedRecords(found,order);
+    $('sort-note').hidden=order!=='count';
+    draw(cfg);
+  }
+  $('record-order').onchange=sortRecords;
+  function load(selectedFacet='', updateURL=true,selection=null) {
     rows=index.groups.filter(g=>!group.value||g.label===group.value).flatMap(g=>cached.get(g.file));
     const values=[...new Set(rows.map(r=>r[cfg.facetIndex]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
     options(facet,values,'All');
     facet.value=values.includes(selectedFacet)?selectedFacet:'';
-    filter(updateURL);
+    filter(updateURL,false,selection);
   }
   group.addEventListener('change',()=>load());
   $('extra')?.addEventListener('change',()=>filter(true));
@@ -160,6 +173,31 @@ async function main() {
   });
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
+  setupFinder(groups.flat(),cfg,(chosen,compare)=>{
+    const primary=$('airport').value,secondary=$('against').value;
+    const selection=compare?{airport:primary,against:chosen[7]}:
+      {airport:chosen[7],against:chosen[7]===secondary?primary:secondary};
+    if(groups.flat().some(row=>[selection.airport,selection.against].includes(row[7])&&!listed(row)))
+      for(const toggle of toggles)toggle.checked=true;
+    group.value=chosen[1];
+    query.value='';
+    load('',true,selection);
+    $('traffic').focus({preventScroll:true});
+    $('view').scrollIntoView({block:'start'});
+  });
   load(params.get('facet')||'',false);
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});
+
+// Keep the catalogue's update link with the data, clear of the illustrated heading.
+const introNotice=document.querySelector('.terminal .guide');
+function placeNotice(){
+  const stamp=introNotice.querySelector('cc-notice');
+  if(stamp){
+    noticeObserver.disconnect();
+    document.querySelector('#sources .edition').after(stamp);
+  }
+}
+const noticeObserver=new MutationObserver(placeNotice);
+noticeObserver.observe(introNotice,{childList:true});
+placeNotice();

@@ -66,6 +66,7 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
     airport_years = {'schema_version':1, 'source':annual['url'], 'checked_at':checked_at,
                      'measure':annual['name'], 'unit':'passengers', 'airports':airports}
     (dist / 'airport-years.json').write_text(json.dumps(airport_years, ensure_ascii=False, separators=(',', ':')) + '\n')
+    groups = json.loads((web / "data/index.json").read_text())["groups"]
     links = []
     for spec in config['rankings']:
         measure = spec['measure']
@@ -92,22 +93,48 @@ def publish_rankings(dist, web, records, config, base, render, checked_at):
         share = 100 * sum(row[3] for row in leaders) / total if total else None
         lead = (f'These {len(leaders)} airports accounted for {share:.1f}% of the reported total.' if share is not None and len(leaders)>1 else '')
         definition = spec['definition'] + (' One person can count more than once on a trip.' if spec['key'] == 'annual' else '')
-        body = (f'<h1>{escape(title)} <span id="rank-year">· {latest}</span></h1>'
-                f'<p id="rank-first">{escape(first)}</p><div id="leaders">{podium}</div>'
-                f'<p id="rank-share">{lead}</p><p>{escape(definition)}</p>'
-                '<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>'
-                f'<p>{sources}. Equal counts share a rank. Airports without a value for the selected period are omitted.</p>'
-                f'<div id="period-control" hidden><label>Reporting period <select id="rank-period" aria-label="Reporting period">{options}</select></label>'
-                '<label>Compare traffic and rank with<select id="rank-against"></select></label>'
-                '<label>Find an airport or province<input type="search" id="rank-find" placeholder="Try YVR or Alberta"></label></div>'
-                f'<h2 id="rank-heading">{escape(measure)} in {latest}</h2><p id="rank-summary" role="status">{escape(subtitle+" Bars use the busiest airport as their scale.")}</p>'
-                '<div id="rank-actions" hidden><button type="button" id="top-ten" aria-pressed="false">Top 10 only</button> '
-                '<a id="share-period">Link to these periods</a></div>'
-                '<p id="rank-match" role="status"></p>'
-                f'<div class="scroll"><table class="ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>'
-                f'<th scope="col">Province or territory</th><th scope="col">{escape(unit.capitalize())}</th><th scope="col" id="rank-change" hidden>Change</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>'
-                f'<p><a href="../">Browse all saved airport results</a> · <a href="../yvr-airline-fees/">What do airlines pay to use YVR?</a> · <a href="../airport-ground-rent/">Compare federal airport rent</a></p>'
-                f'<script type="module" src="../../rankings.mjs?v=5" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}" data-unit="{unit}"></script>')
+        group_file = next(g["file"] for g in groups if g["label"] == measure)
+        tabs = ''.join(
+            f'<a href="../{escape(item["slug"])}/"' +
+            (' aria-current="page"' if item == spec else '') + '>' +
+            ('Annual movements' if item["key"] == 'annual' else 'Monthly screening') + '</a>'
+            for item in config['rankings'])
+        body = f"""<article class="rank-page">
+<nav class="rank-tabs" aria-label="Ranking measure">{tabs}<a href="../../">Chart airports ↗</a></nav>
+<div class="rank-board">
+<div class="rank-label">National rankings<span>Source checked {escape(checked_at[:10])}</span></div>
+<h1>{escape(title)} <span id="rank-year">· {latest}</span></h1>
+<p id="rank-first">{escape(first)}</p>
+<a class="rank-jump" href="#rank-heading">Explore all ranks ↓</a>
+<div id="leaders">{podium}</div>
+<p id="rank-share">{lead}</p></div>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<h2 id="rank-heading">{escape(measure)} in {latest}</h2>
+<p class="rank-def">{escape(definition)} <a href="#rank-notes">How ranks work</a></p>
+<div id="period-control" hidden>
+<div class="rank-fields">
+<label>Reporting period <select id="rank-period" aria-label="Reporting period">{options}</select></label>
+<label>Compare with<select id="rank-against"></select></label>
+<label>Find an airport or province<input type="search" id="rank-find" placeholder="Try YVR or Alberta" autocomplete="off"></label>
+<label>Sort by<select id="rank-sort"><option value="position">National rank</option><option value="rise">Biggest traffic gain</option><option value="fall">Biggest traffic drop</option><option value="up">Most ranks gained</option><option value="down">Most ranks lost</option></select></label>
+</div>
+<div id="rank-actions" hidden><button type="button" id="top-ten" aria-pressed="false">Top 10 only</button>
+<button type="button" id="rank-baseline" hidden>Compare with 2019</button>
+<button type="button" id="rank-reset">Reset</button>
+<a id="share-period">Link to these periods</a>
+<button type="button" id="rank-export">Download CSV</button></div>
+</div>
+<p id="rank-summary">{escape(subtitle+" Bars use the busiest airport as their scale.")}</p>
+<p id="rank-match" role="status"></p>
+<div id="pair-tray" hidden><div id="pair-picks" aria-live="polite"></div><a id="pair-chart" hidden>Compare on chart →</a></div>
+<div class="scroll"><table class="ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Airport</th>
+<th scope="col">Province or territory</th><th scope="col">{escape(unit.capitalize())}</th><th scope="col" id="rank-change" hidden>Change</th><th id="pair-title" scope="col" hidden>Chart</th></tr></thead><tbody id="ranked">{rows}</tbody></table></div>
+<section id="rank-notes"><h2>How ranks work</h2>
+<p>{sources}. Equal counts share a rank. Airports without a value for the selected period are omitted. The top three ranks include ties. Their share is the sum of those counts divided by the total for all reporting airports.</p>
+<p>Rank changes use the same airport name and province in each period. Coverage can change. Traffic gains and drops use the difference in counts. Percentages use the earlier count as the denominator and are unavailable when that count is zero. Airports without an earlier value appear last when sorting by change.</p></section>
+<p><a href="../">Browse all saved airport results</a> · <a href="../yvr-airline-fees/">What do airlines pay to use YVR?</a> · <a href="../airport-ground-rent/">Compare federal airport rent</a></p>
+<script type="module" src="../../rankings.mjs?v=6" data-group="{escape(group_file)}" data-source="{escape(spec["key"])}" data-measure="{escape(measure)}" data-unit="{unit}" data-checked="{escape(checked_at[:10])}"></script>
+</article>"""
         page_title, description = title, first + ' ' + subtitle
         if spec['key'] == 'annual':
             page_title = f"Busiest airports in Canada in {latest} by passenger traffic"

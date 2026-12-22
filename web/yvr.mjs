@@ -1,4 +1,5 @@
-import {estimate,limits,valid} from './yvr-model.mjs';
+import {estimate,limits,valid,routeOptions,chargeRows} from './yvr-model.mjs?v=2';
+import {setTools} from './yvr-tools.mjs';
 const get=id=>document.getElementById(id);
 const cfg=JSON.parse(get('fee-data').textContent),form=get('turn'),years=Object.keys(cfg.schedulesCents);
 const money=n=>(n/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
@@ -9,11 +10,31 @@ const defaultYear=years.filter(y=>y<=yearNow).at(-1)||years[0];
 if(yearNow>years.at(-1))get('past').hidden=false;
 const keys=['engine','size','route',...Object.keys(limits)];
 const parse=(k,v)=>k in limits?(v==null||v.trim()===''?NaN:Number(v)):v;
+function updateRoutes(input,year,selected){
+ const labels={canada:'Canada',us:'US preclearance',abroad:'Other international'};
+ get('route-note').textContent=year+' fees in CAD for '+count(input.visits)+' visit'+(input.visits===1?'':'s')+' before tax. Choose a destination to update the bill.';
+ const box=get('route-options');
+ for(const {route,total} of routeOptions(cfg,year,input)){
+  let button=box.querySelector('[data-route="'+route+'"]');
+  if(!button) {
+   button=el('button','');
+   button.dataset.route=route;
+   button.type='button';
+   button.onclick=()=>{get('route').value=route;refresh()};
+   box.append(button);
+  }
+  button.setAttribute('aria-pressed',String(route===input.route));
+  const diff=total-selected;
+  const delta=diff?money(Math.abs(diff))+(diff>0?' more':' less'):'Same fees';
+  button.replaceChildren(el('span',labels[route]),el('strong',money(total)),
+    el('small',route===input.route?'Selected':delta));
+ }
+}
 function refresh(){
  const input=Object.fromEntries(keys.map(k=>[k,parse(k,get(k).value)])),year=get('schedule').value;
  for(const [i,b] of [...get('scenarios').children].entries())b.setAttribute('aria-pressed',String(keys.every(k=>cfg.examples[i][k]===input[k])));
  const ok=valid(input)&&form.checkValidity();
- get('quick').hidden=!ok;get('ticket').hidden=!ok;get('invalid').hidden=ok;
+ get('routes').hidden=!ok;get('quick').hidden=!ok;get('ticket').hidden=!ok;get('invalid').hidden=ok;
  if(!ok)return;
  const {lines,turn,total}=estimate(cfg,year,input);
  get('quick-total').textContent=year+' selected fees · '+money(total)+' CAD for '+count(input.visits)+' visit'+(input.visits===1?'':'s')+' · See breakdown ↓';
@@ -35,6 +56,8 @@ function refresh(){
  get('pdf').href=cfg.schedulesCents[year].url+'#page=2';
  get('pdf').textContent='Check the '+year+' rates on pages 2–5 (PDF)';
  get('share').href='#'+new URLSearchParams({year,...input});
+ updateRoutes(input,year,total);
+ setTools('yvr-fees-'+year+'-'+input.route,chargeRows(cfg,year,input));
  if(location.hash.startsWith('#year='))history.replaceState(null,'',get('share').href);
 }
 function apply(input,year){

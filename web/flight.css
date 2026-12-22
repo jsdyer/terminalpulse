@@ -1,0 +1,141 @@
+/* The period readout and plot use one scale and a shared airport key. */
+#chart-body {
+  --runway:#0b1b36;
+  --first:#005cc0;
+  --second:#b83f1c;
+  --minor:#465f78;
+  --divider:#cbdbe9;
+  --pale:#f1f6fc;
+  color:var(--runway);
+  font-family:var(--sans,system-ui);
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  container-type:inline-size;
+}
+#chart-status {margin:.68rem 0 .95rem;color:#465f78;font-size:.9rem;line-height:1.44}
+#chart-body [hidden] {display:none}
+#chart-body .plate {padding:0;border:0;border-radius:0}
+#chart-body .passenger-board {
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,3fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  background:var(--pale);
+  border:1px solid #d8e6f6;
+  border-radius:.86rem;
+  overflow:hidden;
+}
+#chart-body .period-heading{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:.4rem;padding:1.12rem 1.3rem;border:0;
+  background:var(--runway);color:#fff;
+}
+#chart-body #measure {margin:0;color:#b5e7ff;max-width:none;font-weight:600;font-size:.86rem;line-height:1.38}
+#chart-body #when {margin:0;color:white;font:700 clamp(1.5rem,3.5cqw,2.65rem)/1.08 var(--display,system-ui);letter-spacing:-.032em}
+#chart-body #totals {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+#chart-body #totals>div {display:grid;grid-template-rows:auto auto auto;align-content:center;padding:1rem 1.35rem;gap:.3rem;min-width:0}
+#chart-body #totals>div+div {border-left:1px dashed #afc6dd}
+@container (min-width: 31.01rem) {
+  #chart-body #totals:has(>div+div){grid-template-rows:auto auto auto;align-content:center}
+  #chart-body #totals:has(>div+div)>div{grid-row:1/4;grid-template-rows:subgrid}
+  #chart-body #totals:has(>div+div) .key {align-self:end}
+  #chart-body #totals:has(>div+div) small {display:grid;align-content:start;min-height:2.8em}
+}
+#chart-body #totals .key {display:flex;gap:.48rem;align-items:center;line-height:1.24;font-size:1rem;font-weight:700}
+#chart-body .key0 {color:#004f9e}
+#chart-body .key1 {color:var(--second)}
+#chart-body .key::before {content:"";width:1.5rem;flex:none;border-top:3px solid}
+#chart-body .key1::before {border-top-style:dashed}
+#chart-body #totals b {
+  display:block;color:var(--runway);padding:0;line-height:1;margin:.1rem 0 .22rem;
+  background:none;border:0;
+  font:700 clamp(1.6rem,3.65cqw,2.65rem)/1.05 var(--sans,system-ui);
+  font-variant-numeric:tabular-nums;letter-spacing:-.04em;
+}
+#chart-body #totals b:not(.digits){font-size:1.5rem;color:var(--minor)}
+#chart-body #totals small {display:flex;flex-wrap:wrap;gap:.12rem 1.2rem;min-height:0;font-size:.83rem;color:var(--minor);line-height:1.4}
+#chart-body #totals small em {font-style:normal;font-weight:700;color:var(--runway)}
+#chart-body #graph {display:block;width:100%;height:auto;margin:1rem 0 .72rem;cursor:crosshair;touch-action:pan-y pinch-zoom}
+#chart-body #graph text {font:500 12px var(--mono,monospace);fill:#415e78;font-variant-numeric:tabular-nums}
+#chart-body #graph .flight-pin {fill:#fff;font-weight:700}
+#flight-note {margin:.35rem 0 0;max-width:none;text-align:center;font-weight:700;font-size:.96rem;line-height:1.35;text-wrap:pretty}
+#chart-body .scrub {display:flex;align-items:center;gap:.88rem;margin:.68rem 0}
+#chart-body button,#chart-body select {
+  cursor:pointer;min-height:2.62rem;line-height:1.2;border:1px solid #b8ccdf;
+  color:#094e94;background:white;font-family:inherit;font-weight:700;font-size:.88rem;
+  padding:.52rem .88rem;border-radius:.52rem;
+}
+#chart-body button:disabled {cursor:default}
+#chart-body button[aria-pressed=true] {background:#e3f0ff;border-color:#86b2e3}
+#chart-body select {color:var(--runway);padding-inline:.55rem}
+#chart-body .scrub button {min-width:2.8rem;padding:.27rem;font-size:1.35rem}
+#chart-body #period {flex:1;min-width:0;min-height:2.4rem;margin:0;accent-color:var(--first)}
+#chart-body #flight-copy {color:white;background:var(--first);border-color:var(--first)}
+#chart-body button:hover:enabled,#chart-body #flight-copy:hover {background:var(--runway);border-color:var(--runway);color:#fff}
+#chart-body :is(button,a,input,select,summary):focus-visible {outline:3px solid #0066c9;outline-offset:2px}
+#chart-body :is(.flight-tools,.flight-actions,.flight-jumps,.flight-meta) {
+  display:flex;gap:.46rem;align-items:center;flex-wrap:wrap;
+}
+#chart-body .flight-tools {justify-content:space-between;gap:.8rem .6rem}
+#chart-body .flight-actions {margin-left:auto}
+#chart-body .hint,#chart-body .flight-meta,#flight-rule {
+  margin:.9rem 0 0;line-height:1.45;font-size:.88rem;color:var(--minor);max-width:none;
+}
+#chart-body .flight-meta {border-top:1px solid var(--divider);padding-top:1rem;gap:.45rem 1.3rem;font-weight:700}
+#chart-body #checked {font-size:.85rem;font-weight:400;margin-left:auto;color:var(--minor)}
+#chart-body #plane-links {margin-top:.5rem}
+#flight-table {font-size:.9rem;margin:.35rem 0 0}
+#flight-table summary {padding:.38rem 0;font-weight:700}
+#flight-rule {margin-top:.25rem}
+#flight-table .scroll {margin-top:.6rem;max-height:21rem;border-radius:.56rem;border:1px solid var(--divider);overscroll-behavior:contain}
+#flight-table table {border-collapse:separate;border-spacing:0;margin:0;line-height:1.45}
+#flight-table caption {padding:.58rem;color:var(--minor);text-align:left;background:#fff}
+#flight-table th,#flight-table td {padding:.52rem .8rem;vertical-align:middle;background:white}
+#flight-table td,#flight-table th:not(:first-child) {text-align:right}
+#flight-table thead th {background:var(--pale);position:sticky;top:0}
+#flight-table tbody th {white-space:nowrap}
+#flight-table tr[aria-current]>* {font-weight:700;background:#fff3c9}
+#flight-table tbody tr:hover>* {background:#eaf4ff}
+@container (max-width: 54rem) {
+  #chart-body .passenger-board {grid-template-columns:minmax(0,1fr)}
+  #chart-body .period-heading {flex-direction:row-reverse;flex-wrap:nowrap;gap:1rem;align-items:center;justify-content:space-between;padding:.92rem 1rem}
+  #chart-body #when {font-size:1.52rem}
+  #chart-body #measure {text-align:right;font-size:.82rem;flex:0 1 auto}
+  #chart-body #totals>div {padding:.92rem 1rem}
+}
+@container (max-width: 41rem) {
+  #chart-body .flight-tools {display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem}
+  #chart-body .flight-actions,#chart-body .flight-jumps {margin:0}
+  #chart-body .flight-jumps select,#chart-body .flight-actions button {flex:1 1 auto}
+  #chart-body #checked {margin-left:0}
+  #chart-body #totals small {display:grid;gap:.2rem}
+}
+@container (max-width: 31rem) {
+  #chart-body #totals {grid-auto-flow:row;grid-auto-columns:minmax(0,1fr)}
+  #chart-body #totals>div {padding:.7rem .9rem;gap:.22rem;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:.7rem}
+  #chart-body #totals>div+div {border-left:0;border-top:1px dashed #afc6dd}
+  #chart-body #totals .key {font-size:.87rem}
+  #chart-body #totals b {font-size:1.32rem;margin:0}
+  #chart-body #totals b:not(.digits) {font-size:1.05rem}
+  #chart-body #totals small {font-size:.78rem;grid-column:1/-1;display:flex;gap:.04rem .7rem;line-height:1.35}
+  #chart-body #measure {font-size:.78rem;flex:0 1 auto}
+  #chart-body .period-heading {padding:.65rem .9rem}
+  #chart-body #when {font-size:1.32rem;flex-shrink:1}
+  #chart-body .scrub {gap:.55rem}
+  #chart-body #graph {margin:.55rem 0}
+  #flight-note {font-size:.9rem}
+  #chart-body .flight-jumps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #flight-date {grid-column:1/-1;min-width:0}
+  #chart-body button {padding:.42rem .55rem;font-size:.84rem}
+  #chart-body .flight-meta {display:grid}
+  #chart-body #graph text {font-size:11px}
+  #flight-table th,#flight-table td {padding:.48rem .45rem}
+}
+@container (max-width: 21rem) {
+  #chart-body #totals>div {grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,auto)}
+  #chart-body .period-heading {align-items:flex-start;flex-direction:column-reverse;gap:.3rem}
+  #chart-body #measure {text-align:left}
+  #chart-body #totals small {display:grid}
+  #chart-body #totals b {font-size:1.44rem}
+}

@@ -26,3 +26,20 @@ export function estimate(config,year,input){
  const turn=lines.reduce((sum,row)=>sum+row.amount,0);
  return {lines,turn,total:turn*visits};
 }
+
+export function routeOptions(config,year,input) {
+ return choices.route
+  .map(route=>({route,total:estimate(config,year,{...input,route}).total}));
+}
+
+export function chargeRows(config,year,input) {
+ const {lines}=estimate(config,year,input);
+ const source=config.schedulesCents[year].url;
+ return [
+  ['YVR charge before tax','Fee per visit CAD','Visits','Total CAD','Schedule year',
+   'Route','Engine','Gate category','Max takeoff kg','Minutes','Starting passengers',
+   'Connecting passengers','YVR schedule','Rates reviewed'],
+  ...lines.map(r=>[r.label,(r.amount/100).toFixed(2),input.visits,(r.amount*input.visits/100).toFixed(2),year,
+   input.route,input.engine,input.size,input.kg,input.minutes,input.origin,input.transfer,source,config.reviewed])
+ ];
+}

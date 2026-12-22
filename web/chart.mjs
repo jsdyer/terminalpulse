@@ -1,9 +1,12 @@
-import {calendar, difference, passengerCount, sourceLink, tickStep} from './model.mjs?v=3';
+import {calendar, passengerCount, sourceLink, tickStep} from './model.mjs?v=3';
+
+import {anchors, brief, comparisons, flightCsv} from './flight.mjs';
 
 const $ = id => document.getElementById(id);
-const ink = ['#105b9f','#aa4012'];
+const ink = ['#005cc0','#bf451e'];
 const short = new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:2});
-const monthName = n => new Date(2020,n-1,1).toLocaleString('en-CA',{month:'long'});
+const months = Array.from({length:12},(_,i)=>new Date(2020,i,1).toLocaleString('en-CA',{month:'long'}));
+const monthName = n => months[n-1];
 const period = d => d.length===4 ? d : monthName(+d.slice(5))+' '+d.slice(0,4);
 const text = (tag, value) => Object.assign(document.createElement(tag), {textContent:value});
 function svg(tag,attrs,parent,label) {
@@ -14,8 +17,8 @@ function svg(tag,attrs,parent,label) {
   return e;
 }
 function plot(rows, names, select) {
-  const graph=$('graph'), w=Math.max(190,graph.clientWidth), left=w<360?44:60, right=w-24;
-  const top=18, bottom=w<480?190:232, height=bottom+34;
+  const graph=$('graph'), w=Math.max(190,graph.clientWidth), left=w<360?48:62, right=w-19;
+  const top=16, bottom=w<480?180:224, height=bottom+36;
   const max=Math.max(0,...rows.flatMap(r=>r.counts));
   const step=tickStep(max), ceiling=step*Math.max(1,Math.ceil(max/step));
   const x=i=>rows.length===1?(left+right)/2:left+(right-left)*i/(rows.length-1);
@@ -23,34 +26,39 @@ function plot(rows, names, select) {
   graph.replaceChildren();
   graph.setAttribute('viewBox',`0 0 ${w} ${height}`);
   graph.setAttribute('aria-label',names.join(' and ')+' · '+period(rows[0].date)+' to '+period(rows.at(-1).date)+'. Use the period control for exact passenger counts.');
+  const gradient=svg('linearGradient',{id:'flight-fade',x1:0,y1:0,x2:0,y2:1},svg('defs',{},graph));
+  svg('stop',{offset:0,'stop-color':'#1b8dfa','stop-opacity':.24},gradient);
+  svg('stop',{offset:1,'stop-color':'#1b8dfa','stop-opacity':.025},gradient);
   for(let n=0;n<=ceiling;n+=step){
-    svg('line',{x1:left,x2:right,y1:y(n),y2:y(n),stroke:n?'#d7e2eb':'#81938a'},graph);
+    svg('line',{x1:left,x2:right,y1:y(n),y2:y(n),stroke:n?'#dae4ef':'#869bb4','stroke-dasharray':n?'3 4':'none'},graph);
     svg('text',{x:left-7,y:y(n)+4,'text-anchor':'end'},graph,short.format(n));
   }
   const monthly=rows[0].date.length>4&&!$('month').value;
-  const labels=Math.min(rows.length,Math.max(2,Math.floor((right-left)/(monthly?84:61))));
+  const labels=Math.min(rows.length,Math.max(2,1+Math.floor((right-left)/(monthly?103:51))));
+  const ticks=[];
   for(let i=0;i<labels;i++){
     const j=Math.round(i*(rows.length-1)/Math.max(1,labels-1)), d=rows[j].date;
-    svg('text',{x:x(j),y:bottom+22,'text-anchor':monthly&&i===labels-1?'end':'middle'},graph,
-      monthly ? monthName(+d.slice(5)).slice(0,3)+' '+d.slice(0,4) : d.slice(0,4));
+    ticks.push(svg('text',{x:x(j),y:bottom+23,'text-anchor':monthly&&i===labels-1?'end':'middle'},graph,
+      monthly ? monthName(+d.slice(5)).slice(0,3)+' '+d.slice(0,4) : d.slice(0,4)));
   }
   names.forEach((_,s)=>{
     let segment=[];
     function finish(){
       if(!segment.length)return;
       const points=segment.join(' ');
-      if(names.length===1)svg('polygon',{points:points+' '+segment.at(-1).split(',')[0]+','+bottom+' '+segment[0].split(',')[0]+','+bottom,fill:'#dbedf9'},graph);
-      svg('polyline',{points,fill:'none',stroke:ink[s],'stroke-width':2.6,'stroke-linejoin':'round','stroke-dasharray':s?'6 4':'none'},graph);
+      if(names.length===1)svg('polygon',{points:points+' '+segment.at(-1).split(',')[0]+','+bottom+' '+segment[0].split(',')[0]+','+bottom,fill:'url(#flight-fade)'},graph);
+      svg('polyline',{points,fill:'none',stroke:ink[s],'stroke-width':2.8,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s?'6 5':'none'},graph);
       if(segment.length===1||rows.length<35)for(const p of segment){
         const [cx,cy]=p.split(',');
-        svg('circle',{cx,cy,r:3,fill:ink[s]},graph);
+        svg('circle',{cx,cy,r:3.4,fill:'#fff',stroke:ink[s],'stroke-width':1.9},graph);
       }
       segment=[];
     }
     rows.forEach((r,i)=>r.counts[s]==null ? finish() : segment.push(x(i)+','+y(r.counts[s])));
     finish();
   });
-  const cursor=svg('g',{},graph);
+  const cursor=svg('g',{'pointer-events':'none'},graph);
+  const labelWidths=ticks.map(t=>[t.getBBox().x,t.getBBox().x+t.getBBox().width]);
   function inspect(e,save) {
     const px=e.clientX-graph.getBoundingClientRect().left;
     select(Math.max(0,Math.min(rows.length-1,Math.round((px-left)/(right-left)*(rows.length-1)))),save);
@@ -59,9 +67,21 @@ function plot(rows, names, select) {
   graph.onclick=e=>inspect(e,true);
   return i=>{
     cursor.replaceChildren();
-    svg('line',{x1:x(i),x2:x(i),y1:top,y2:bottom,stroke:'#263d36','stroke-dasharray':'3 3'},cursor);
+    const d=rows[i].date;
+    const label=monthly ? monthName(+d.slice(5)).slice(0,3)+' '+d.slice(0,4) : d.slice(0,4);
+    const width=monthly?82:52;
+    const at=Math.max(width/2,Math.min(x(i),w-width/2));
+    ticks.forEach((t,j)=>{
+      const [a,b]=labelWidths[j];
+      t.style.visibility=a<at+width/2+6&&b>at-width/2-6?'hidden':'';
+    });
+    svg('line',{x1:x(i),x2:x(i),y1:top,y2:bottom+7,stroke:'#203956','stroke-dasharray':'3 3'},cursor);
+    svg('rect',{x:at-width/2,y:bottom+6,width,height:27,rx:6,fill:'#0b1b36'},cursor);
+    svg('text',{x:at,y:bottom+24,'text-anchor':'middle',class:'flight-pin'},cursor,label);
     rows[i].counts.forEach((n,s)=>{
-      if(n!=null)svg('circle',{cx:x(i),cy:y(n),r:6,fill:ink[s],stroke:'#fff','stroke-width':2},cursor);
+      if(n==null)return;
+      svg('circle',{cx:x(i),cy:y(n),r:10,fill:ink[s],opacity:.16},cursor);
+      svg('circle',{cx:x(i),cy:y(n),r:6,fill:ink[s],stroke:'#fff','stroke-width':2},cursor);
     });
   };
 }
@@ -72,6 +92,7 @@ export function charts(cfg, historyFor, allGroups) {
   const monthly=cfg.series.find(s=>s.key==='monthly').name;
   const preferred=cfg.chartAirport;
   let all=[], matches=[], serial=0, data=[], airports=[], axis=[], cursor, pos=0, pinned=0;
+  let points, rankPath;
   const airportLabel=r=>r[0]+' · '+r[2];
   function fill(select,rows,empty,measure=false){
     select.replaceChildren();
@@ -114,7 +135,55 @@ export function charts(cfg, historyFor, allGroups) {
     u.hash='traffic';
     return u;
   }
+  function shareLink(date) {
+    // Share the chart selection without unrelated search terms or form entries.
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set('group',airports[0][1]);
+    if($('all-airports').checked)link.searchParams.set('airports','all');
+    for(const [key,value] of Object.entries({airport:primary.value,against:second.value,
+        sector:sector.value==='1'?'':sector.value,month:month.value,period:date})){
+      if(value)link.searchParams.set(key,value);
+    }
+    link.hash='traffic';
+    return link;
+  }
+
+  function table(){
+    const title=$('flight-heading');
+    title.replaceChildren();
+    for(const label of ['Period',...airports.map(r=>r[0])]){
+      const th=text('th',label);th.scope='col';title.append(th);
+    }
+    $('flight-caption').textContent=$('measure').textContent;
+    const rows=document.createDocumentFragment();
+    for(const {date,counts} of axis.slice().reverse()){
+      const row=text('tr',''),head=text('th',''),a=text('a',period(date));
+      head.scope='row';a.href=shareLink(date);head.append(a);row.append(head);
+      for(const n of counts)row.append(text('td',passengerCount(n)));
+      rows.append(row);
+    }
+    $('flight-rows').replaceChildren(rows);
+    $('flight-rule').textContent='Change is the difference divided by the earlier count for the same traffic category, using the same month for screening. The earlier count must be above zero. Peak and latest use published counts at '+airports[0][0]+' in the displayed series. Peak uses the most recent tie.';
+  }
+
+  function jumps(index){
+    const base='2019'+axis[index].date.slice(4);
+    const baseline=axis.findIndex(row=>row.date===base && row.counts[0]!=null);
+    for(const [id,at] of [['2019',baseline],['peak',points.high],['latest',points.latest]]){
+      const button=$('flight-'+id);
+      button.disabled=at<0;
+      button.title=at<0?'No published count for this selection':period(axis[at].date)+' · '+airports[0][0];
+      button.dataset.index=at;
+      button.setAttribute('aria-pressed',String(index===at));
+    }
+  }
+
+  function inspect(i,save){
+    if(i!==pos || save)select(i,save);
+  }
+
   function select(i,save){
+    if(!axis[i])return;
     pos=i;
     const {date,counts}=axis[i];
     slider.value=i;
@@ -122,6 +191,9 @@ export function charts(cfg, historyFor, allGroups) {
     $('earlier').disabled=i===0;
     $('later').disabled=i===axis.length-1;
     $('when').textContent=period(date);
+    $('flight-date').value=date;
+    $('flight-note').textContent=brief(axis,i,points.high,airports.map(r=>r[0]),period);
+    jumps(i);
     $('totals').replaceChildren();
     airports.forEach((r,s)=>{
       const box=text('div',''), n=counts[s], name=text('strong',r[0]);
@@ -129,17 +201,31 @@ export function charts(cfg, historyFor, allGroups) {
       const count=text('b',passengerCount(n));
       if(Number.isSafeInteger(n)) count.className='digits';
       box.append(name,count);
-      const previous=String(+date.slice(0,4)-1)+date.slice(4), base='2019'+date.slice(4);
-      const notes=[...new Set([previous,base])].filter(d=>d!==date).map(d=>{
-        const ref=data[s].find(row=>row[0]===d)?.[+sector.value];
-        const change=difference(n,ref);
-        return change ? change+(change==='unchanged'?' from ':' than ')+period(d)+' ('+passengerCount(ref)+')' : '';
-      }).filter(Boolean);
-      box.append(text('small',notes.length?notes.join(' · '):n==null?'No published value here.':'No comparable percentage for this period.'));
+      const refs=comparisons(axis,i,s);
+      const notes=text('small','');
+      for(const {base,ref,change} of refs) {
+        const note=text('span',''),delta=text('em',change);
+        note.append(delta,' vs '+period(base)+' ('+passengerCount(ref)+')');
+        notes.append(note);
+      }
+      if(!refs.length)notes.textContent=n==null?'No published count here.':'No comparable percentage.';
+      box.append(notes);
       $('totals').append(box);
     });
     cursor(i);
-    $('share').href=url();
+    const link=shareLink(date);
+    if($('share').href!==link.href) {
+      $('flight-copy').textContent='Copy chart link';
+      $('share').hidden=true;
+    }
+    $('share').href=link;
+    $('rank-link').href=rankPath+'?period='+date;
+    $('rank-link').textContent='Rank airports · '+period(date)+' · All traffic';
+    if(save || i===pinned){
+      const list=$('flight-rows');
+      list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      list.children[axis.length-1-i]?.setAttribute('aria-current','true');
+    }
     if(save){
       pinned=i;
       const current=url();
@@ -149,6 +235,13 @@ export function charts(cfg, historyFor, allGroups) {
   }
   function paint(date,save){
     axis=calendar(data,+sector.value,month.value);
+    const swap=$('swap');
+    if(!swap.hidden){
+      const target=new URL(swap.href);
+      if(sector.value==='1')target.searchParams.delete('sector');
+      else target.searchParams.set('sector',sector.value);
+      swap.href=target;
+    }
     $('chart-body').hidden=!axis.length;
     if(!axis.length){$('chart-status').textContent='No dates for this month. Choose another month.';return;}
     const names=airports.map(r=>r[0]), isMonth=airports[0][1]===monthly;
@@ -157,9 +250,14 @@ export function charts(cfg, historyFor, allGroups) {
     $('chart-status').textContent=isMonth?'Counts people screened at security each month.':'Counts passengers boarding and leaving aircraft each year. One person can count more than once.';
     $('gap').textContent=axis.every(r=>r.counts.every(n=>n==null))?'No counts were published for this selection. Try all traffic.':'Gaps mean no published count. A point at zero is a reported zero.';
     slider.max=axis.length-1;
-    cursor=plot(axis,names,select);
+    points=anchors(axis);
+    const dates=$('flight-date');
+    dates.replaceChildren();
+    for(const {date} of axis.slice().reverse())dates.add(new Option(period(date),date));
+    table();
+    cursor=plot(axis,names,inspect);
     const i=axis.findIndex(r=>r.date===date);
-    const last=axis.findLastIndex(r=>r.counts[0]!=null);
+    const last=points.latest;
     pinned=i>=0?i:last>=0?last:axis.length-1;
     select(pinned,save);
   }
@@ -191,15 +289,22 @@ export function charts(cfg, historyFor, allGroups) {
     const otherRow=allGroups.find(r=>r[1]===other.name&&r[0]===row[0]&&r[2]===row[2]);
     const target=otherRow || allGroups.find(r=>r[1]===other.name&&r[0].endsWith('('+preferred+')'));
     const swap=$('swap');
+    $('active-mode').textContent=row[1]===monthly?'Monthly screening':'Annual movements';
+    $('modes').classList.toggle('monthly',row[1]===monthly);
+    $('traffic').classList.toggle('monthly',row[1]===monthly);
     swap.hidden=!target;
     if(target){
       swap.textContent=(other.name===monthly?'Monthly screening':'Annual movements')+(otherRow?'':' at '+preferred);
       const next=new URLSearchParams({group:other.name,airport:target[7]});
+      const otherPeer=otherRow&&airports[1]&&allGroups.find(
+        r=>r[1]===other.name&&r[0]===airports[1][0]&&r[2]===airports[1][2]);
+      if(otherPeer)next.set('against',otherPeer[7]);
+      if(sector.value!=='1')next.set('sector',sector.value);
       if($('all-airports').checked)next.set('airports','all');
       swap.href='?'+next+'#traffic';
     }
     const rank=cfg.rankings.find(r=>r.measure===row[1]);
-    $('rank-link').href='results/'+rank.slug+'/';
+    rankPath='results/'+rank.slug+'/';
     try{
       const series=await Promise.all(airports.map(historyFor));
       if(version!==serial)return;
@@ -210,21 +315,48 @@ export function charts(cfg, historyFor, allGroups) {
       if(version===serial)$('chart-status').textContent='This history could not load. Choose an airport again or reopen the page.';
     }
   }
-  $('graph').onpointerleave=()=>{if(!$('chart-body').hidden)select(pinned,false);};
+  $('graph').onpointerleave=()=>{if(!$('chart-body').hidden)inspect(pinned,false);};
   primary.onchange=()=>load(second.value,null,true);
   second.onchange=()=>load(second.value,axis[pos]?.date,true);
   sector.onchange=month.onchange=()=>{
     if(data.length && (!$('chart-body').hidden || !axis.length))paint(axis[pos]?.date,true);
   };
+  for(const name of ['2019','peak','latest']){
+    const button=$('flight-'+name);
+    button.onclick=()=>select(+button.dataset.index,true);
+  }
+  $('flight-date').onchange=e=>select(axis.findIndex(r=>r.date===e.target.value),true);
+  $('flight-copy').onclick=async()=>{
+    const link=$('share'), address=link.href;
+    try{
+      await navigator.clipboard.writeText(address);
+      if(link.href===address)$('flight-copy').textContent='Copied ✓';
+    }catch{
+      link.hidden=false;
+      link.focus();
+    }
+  };
+  $('flight-export').onclick=()=>{
+    const csv=flightCsv({airports,axis,sector:sector.selectedOptions[0].text,selected:axis[pinned].date,
+      checked:$('checked').textContent.replace('Source checked ','')});
+    const file=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'});
+    const a=text('a','Download traffic history');
+    a.download='airport-traffic-'+axis[pinned].date+'.csv';
+    a.href=URL.createObjectURL(file);a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
   slider.oninput=()=>select(+slider.value,true);
   $('earlier').onclick=()=>select(pos-1,true);
   $('later').onclick=()=>select(pos+1,true);
   new ResizeObserver(()=>{
-    if(!panel.hidden&&!$('chart-body').hidden&&axis.length)paint(axis[pinned].date,false);
+    if(!panel.hidden&&!$('chart-body').hidden&&axis.length){
+      cursor=plot(axis,airports.map(r=>r[0]),inspect);
+      cursor(pos);
+    }
   }).observe($('graph'));
   let initial=true;
   return {
-    show(rows,subset,updateURL,keepPeriod=false){
+    show(rows,subset,updateURL,keepPeriod=false,selection=null){
       all=rows;matches=subset;
       panel.hidden=!matches.length;
       if(!matches.length){
@@ -238,12 +370,12 @@ export function charts(cfg, historyFor, allGroups) {
         return;
       }
       const prior=airports[0];
-      const picked=matches.find(r=>r[7]===(initial?params.get('airport'):primary.value)) ||
+      const picked=matches.find(r=>r[7]===(selection?.airport??(initial?params.get('airport'):primary.value))) ||
         matches.find(r=>r[0]===prior?.[0]) ||
         matches.find(r=>r[0].endsWith('('+preferred+')')) || matches[0];
       fill(primary,matches,null,$('group').value==='');
       primary.value=picked[7];
-      load(initial?params.get('against'):second.value,initial?params.get('period'):keepPeriod?axis[pinned]?.date:null,updateURL);
+      load(selection?.against??(initial?params.get('against'):second.value),initial?params.get('period'):(keepPeriod||selection?.airport===prior?.[7])?axis[pinned]?.date:null,updateURL);
       initial=false;
     },
     open(row){

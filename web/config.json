@@ -38,6 +38,8 @@
   ],
   "defaultGroup": "Annual passenger movements",
   "allowAll": true,
+  "airportBatch": 12,
+  "recordBatch": 12,
   "pages": [
     {
       "slug": "vancouver-airport-passenger-traffic",
