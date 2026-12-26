@@ -1,3 +1,4 @@
+from gates_browser import check_gates
 from finder_browser import check_finder
 from flight_browser import check_flight
 from auxiliary_browser import check_auxiliary
@@ -197,6 +198,7 @@ try:
         check_auxiliary(page,base)
         check_flight(page,base)
         check_finder(page,base)
+        check_gates(page,base)
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

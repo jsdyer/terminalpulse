@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="./departures.css?v=4">
 <link rel="stylesheet" href="./flight.css">
+<link rel="stylesheet" href="./gates.css">
 <section class="terminal" aria-labelledby="terminal-title">
   <p class="sign"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 19h20v2H2ZM2 10l2-.65 3 2.5 4-1.3L6 4l2.2-.7 7.3 5.8 4.8-1.5c2.4-.75 3.3 2.2 1 3L5 16Z"/></svg> Canadian airport traffic</p>
   <h1 id="terminal-title">{{HEADING}}</h1>
@@ -14,6 +15,56 @@
   <a href="results/yvr-airline-fees/">YVR airline fees</a>
   <a href="results/airport-ground-rent/">Federal ground rent</a>
 </nav>
+<details id="gate-tour">
+  <summary><span>Try a close call</span> <b id="gate-teaser">Which airport had more pre-board screenings?</b></summary>
+  <section id="gates" aria-labelledby="gate-heading" tabindex="-1">
+    <p id="gate-loading" role="status">Opening the screening records…</p>
+    <div id="gate-board" hidden>
+      <div class="gate-head">
+        <p>Pre-board screening · <span id="gate-date"></span></p>
+        <a id="gate-link">Link to this step</a>
+      </div>
+      <h2 id="gate-heading">Which airport had more pre-board screenings?</h2>
+      <div id="gate-examples" role="group" aria-label="Try another month and pair"></div>
+      <div id="gate-stages" role="group" aria-label="Add groups to the comparison">
+        <button data-step="1" type="button">Domestic</button>
+        <button data-step="2" type="button">+ Canada–US</button>
+        <button data-step="3" type="button">+ Other international</button>
+        <button data-step="4" type="button">+ Non-passengers</button>
+      </div>
+      <div id="gate-lanes"></div>
+      <div class="gate-notice">
+        <div aria-live="polite" aria-atomic="true"><strong id="gate-lead"></strong><p id="gate-note"></p></div>
+        <button type="button" id="gate-step"></button>
+      </div>
+      <p class="gate-floor" id="gate-axis"></p>
+      <div class="gate-foot">
+        <details id="gate-pick">
+          <summary>Pick two airports and a month</summary>
+          <div>
+            <label>First airport<select id="gate-first"></select></label>
+            <label>Second airport<select id="gate-second"></select></label>
+            <label>Screening month<select id="gate-month"></select></label>
+          </div>
+        </details>
+        <details id="gate-records">
+          <summary>Check the counts and sources</summary>
+          <p id="gate-names"></p>
+          <table>
+            <caption id="gate-caption"></caption>
+            <thead><tr><th scope="col">Screened traffic</th><th scope="col" id="gate-label-a"></th><th scope="col" id="gate-label-b"></th></tr></thead>
+            <tbody id="gate-rows"></tbody>
+          </table>
+          <p>Start with domestic passengers. Add transborder passengers, then those on other international services. Compare the published passenger total with all screenings at the same pre-board checkpoints. The lead is the difference between the counts. These steps group a whole month of records in an illustrative order.</p>
+          <p>Statistics Canada includes non-passengers such as crews and staff helping travellers here. It excludes checks at separate non-passenger checkpoints. A traveller may be screened more than once. Counts may have gaps caused by data capture issues.</p>
+          <p>Open <a id="gate-table">Statistics Canada table 23-10-0312-01</a> or the <a id="gate-source">full CSV download</a>. In 23100312.csv, filter REF_DATE and GEO as shown above. Use VALUE for each Screened traffic row. See notes 1, 3 and 4 in the metadata.</p>
+          <p><a id="gate-history">Compare these passengers over time</a> · <a href="./data/checkpoints.json">Saved counts</a></p>
+        </details>
+      </div>
+      <p class="gate-floor" id="gate-checked"></p>
+    </div>
+  </section>
+</details>
 <div class="deck">
 <div class="deck-head">
   <div id="modes" aria-label="Traffic measure" role="group"><span id="active-mode">Annual movements</span><a id="swap" hidden></a></div>
@@ -106,4 +157,4 @@
 <label>Sort by<select id="record-order"><option value="name">Airport name</option><option value="latest">Last reported period</option><option value="count">Passengers in latest period</option></select></label></div>
 <p id="sort-note" hidden>Latest periods vary by airport. Use <a href="results/busiest-canadian-airports/">Rankings</a> to compare a single period.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
 </section>
-<section id="destinations"><h2>Airport profiles and rankings</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=gate4"></script>
+<section id="destinations"><h2>Airport profiles and rankings</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=gate5"></script>

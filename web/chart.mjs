@@ -1,3 +1,4 @@
+import {city} from './gate-model.mjs';
 import {calendar, passengerCount, sourceLink, tickStep} from './model.mjs?v=3';
 
 import {anchors, brief, comparisons, flightCsv} from './flight.mjs';
@@ -112,7 +113,7 @@ export function charts(cfg, historyFor, allGroups) {
     for(const code of Object.values(cfg.airportCodes||{})) {
       const row=peers.find(r=>r[0].endsWith('('+code+')'));
       if(!row) continue;
-      const button=text('button',code);
+      const button=text('button',city(row[0])+' · '+code);
       button.type='button';
       button.dataset.airport=row[7];
       button.title=row[0];
@@ -316,7 +317,9 @@ export function charts(cfg, historyFor, allGroups) {
     }
   }
   $('graph').onpointerleave=()=>{if(!$('chart-body').hidden)inspect(pinned,false);};
-  primary.onchange=()=>load(second.value,null,true);
+  // Keep the chosen month or year when changing the primary airport,
+  // so comparisons don't silently switch to each airport's latest count.
+  primary.onchange=()=>load(second.value,axis[pinned]?.date,true);
   second.onchange=()=>load(second.value,axis[pos]?.date,true);
   sector.onchange=month.onchange=()=>{
     if(data.length && (!$('chart-body').hidden || !axis.length))paint(axis[pos]?.date,true);

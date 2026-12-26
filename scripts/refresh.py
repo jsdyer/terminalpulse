@@ -1,5 +1,6 @@
 """Separate annual passenger movements from monthly security-screened passengers."""
 from collections import defaultdict
+from checkpoints import checkpoints
 from yvr import check_documents
 from store_data import histories, publish, table
 
@@ -12,7 +13,10 @@ def collect(source,config,stage):
     codes=config['airportCodes']
     for series in config['series']:
         airports=defaultdict(dict)
-        with table(source.get(series['file'], config['inputs'][series['key']])) as rows:
+        path = source.get(series['file'], config['inputs'][series['key']])
+        if series['key'] == 'monthly':
+            checkpoints(path, config, stage)
+        with table(path) as rows:
             for r in rows:
                 geo=r['GEO']; measure=r[series['field']]
                 if ', ' not in geo or geo.startswith('Total of eight') or measure not in series['measures']: continue

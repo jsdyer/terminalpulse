@@ -1,5 +1,5 @@
 import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
-import {charts} from './chart.mjs?v=gate4';
+import {charts} from './chart.mjs?v=gate5';
 import {setupFinder, orderedRecords} from './airport-finder.mjs';
 let chart;
 const base = new URL('./', import.meta.url);
@@ -186,6 +186,12 @@ async function main() {
     $('view').scrollIntoView({block:'start'});
   });
   load(params.get('facet')||'',false);
+  Promise.all([import('./gates.mjs'),fetchJSON('data/checkpoints.json')])
+    .then(([module,data])=>module.board(cfg,data))
+    .catch(()=>{
+      $('gate-loading').textContent='The screening comparison could not load. The main airport charts use separate files.';
+      if(location.hash==='#gates')$('gate-tour').open=true;
+    });
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});
 

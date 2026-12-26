@@ -1,0 +1,103 @@
+/* A small departures board. Every group keeps its own colour on the common scale. */
+#gate-tour {
+  margin-top:.95rem;border-radius:.85rem;background:#fff8e2;
+  color:#122741;border:1px solid #dbc88e;
+}
+#gate-tour > summary {
+  padding:.82rem 1rem;font-size:1rem;color:#142946;font-weight:700;
+}
+#gate-tour > summary span {
+  margin-right:.6rem;font:700 .8rem var(--mono);text-transform:uppercase;color:#8f410a;
+}
+#gates {
+  --sky:#6dd5ff;--sun:#ffd167;--mint:#52e3bc;--peach:#ff9c7b;
+  background:linear-gradient(145deg,#0d2748,#08172b);color:white;
+  padding:clamp(.85rem,2.45vw,1.7rem);border-radius:.8rem;scroll-margin-top:1rem;
+  font-variant-numeric:tabular-nums
+}
+#gates a,#gates summary {color:var(--sky);font-weight:bold}
+#gates a:focus-visible,#gates :focus-visible {outline:3px solid white;outline-offset:3px}
+#gates summary {padding:.5rem 0}
+#gates h2 {font-size:clamp(1.53rem,3.4vw,2.25rem);margin:.54rem 0 .8rem;color:white}
+#gates p {margin:0}
+.gate-head,#gate-examples,.gate-notice {display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.gate-head,.gate-notice {justify-content:space-between}
+.gate-head {font-size:.87rem}
+.gate-head p {font:700 .83rem/1.4 var(--mono);color:var(--sun);text-transform:uppercase;letter-spacing:.065em}
+#gates button {background:#203c5c;color:white;border:1px solid #68839e;border-radius:.45rem;min-height:44px}
+#gates button:hover {border-color:white;background:#2e4b68}
+#gate-examples button {font-size:.88rem;padding:.52rem .86rem;border-radius:1.8rem}
+#gate-examples [aria-pressed=true] {color:#0b203b;background:var(--sky);border-color:var(--sky)}
+#gate-stages {
+  margin:1rem 0 .45rem;display:grid;gap:.5rem;grid-template-columns:1fr 1.25fr 1.68fr 1.55fr;
+}
+#gate-stages button {
+  display:flex;align-items:center;justify-content:center;line-height:1.22;
+  padding:.56rem .25rem;gap:.42rem;font-size:.92rem;background:transparent;
+  border-color:#5a748e
+}
+#gate-stages button::before {
+  content:'';flex:none;border-radius:.1rem;width:.72rem;height:.72rem;
+  border:2px solid var(--sector);box-sizing:border-box
+}
+#gate-stages button.included::before {background:var(--sector)}
+#gate-stages [aria-pressed=true] {background:#223f61;border-color:var(--sector);color:var(--sector)}
+#gate-stages button[data-step="1"],.gate-fill-0 {--sector:var(--sky)}
+#gate-stages button[data-step="2"],.gate-fill-1 {--sector:var(--sun)}
+#gate-stages button[data-step="3"],.gate-fill-2 {--sector:var(--mint)}
+#gate-stages button[data-step="4"],.gate-fill-3 {--sector:var(--peach)}
+#gates button.gate-lane {
+  display:grid;grid-template-columns:8.5rem 1fr 8.3rem;width:100%;align-items:center;
+  gap:.55rem;text-align:left;padding:.86rem 0;background:transparent;
+  border:none;border-bottom:1px dashed #47627d;border-radius:0;
+}
+#gate-lanes .gate-lane:hover strong {text-decoration:underline}
+.gate-lane span {font-size:1rem}
+.gate-lane b {display:inline-block;font:700 1rem var(--mono);margin-right:.5rem;color:var(--sun)}
+.gate-lane strong {text-align:right;font:700 clamp(1rem,2.35vw,1.48rem) var(--mono)}
+.gate-track {
+  display:flex;position:relative;overflow:hidden;width:100%;height:1.45rem;
+  background:#304964;border-radius:.22rem
+}
+.gate-track i {background:var(--sector);display:block;height:100%}
+.gate-track .gate-plain {background:#d6dfed}
+.gate-notice {margin:1rem 0 .65rem;gap:.7rem 1.2rem}
+.gate-notice div {flex:1 1 21rem}
+#gate-lead {display:block;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.13 var(--display);color:var(--sun);margin-bottom:.35rem}
+#gates #gate-step {background:var(--sun);border:0;color:#0b203b;padding:.68rem 1.1rem;font-size:1rem}
+#gates #gate-step:hover {background:#ffe89a}
+.gate-floor {color:#bdd4e7;font-size:.85rem}
+.gate-foot {border-block:1px solid #47627d;margin:.8rem 0;padding:.12rem 0;font-size:.93rem}
+.gate-foot details {margin:0}
+.gate-foot details[open] {margin-bottom:.65rem}
+#gate-pick div {display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+#gate-pick label {min-width:0}
+#gate-pick select {font:400 1rem var(--sans);background:white;color:#0d2748;width:100%}
+#gate-records {scroll-margin-top:1rem}
+#gate-records table {background:#eff6ff;color:#102544;width:100%;max-width:700px;border-collapse:collapse;margin:.78rem 0}
+#gate-records caption {color:white;text-align:left;padding-bottom:.4rem}
+#gate-records tr>* {text-align:right;background:transparent;color:inherit;padding:.45rem;border-bottom:1px solid #cbd8e6}
+#gate-records td {white-space:nowrap}
+#gate-records th:first-child {text-align:left}
+#gate-records .gate-recent {background:#ffe59d}
+#gate-records p {max-width:83ch;margin:.48rem 0}
+#peers button {font:700 .87rem var(--sans);min-height:44px;padding:.4rem .7rem}
+@media(max-width:720px) {
+  #gate-stages {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+  #gate-stages button {font-size:.86rem}
+  #gate-tour > summary span {display:block;margin-bottom:.25rem}
+  #gates button.gate-lane {grid-template-columns:1fr auto;gap:.4rem;padding:.65rem 0}
+  .gate-track {grid-column:1/-1;grid-row:2;height:1.16rem}
+  .gate-lane strong {font-size:1.14rem}
+  #gate-examples {gap:.38rem}
+  #gate-examples button {font-size:.8rem;padding:.32rem .62rem;line-height:1.2}
+  #gate-pick div {grid-template-columns:1fr}
+  #gate-records table {font-size:.8rem;white-space:normal}
+  #gate-records tr>* {padding:.42rem .24rem;white-space:nowrap}
+  #gate-records th:first-child {white-space:normal;overflow-wrap:anywhere;width:48%}
+  .gate-notice {margin-top:.8rem}
+  .gate-floor {font-size:.8rem}
+  #gates #gate-step {width:100%}
+  #peers {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #peers button {padding:.45rem .3rem;line-height:1.2}
+}

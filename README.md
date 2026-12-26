@@ -3,6 +3,7 @@
 Graph annual passenger movements and monthly screened passengers at Canadian airports. [Open Terminal Pulse](https://coolcode.ca/terminalpulse/) · [Saved results](https://coolcode.ca/terminalpulse/results/)
 
 <!-- coolcode:guide -->
+Open Try a close call. Halifax and Winnipeg were 73 screened passengers apart in April 2019. Start with domestic passengers, add Canada–US and other international traffic, then include non-passengers screened at the same checkpoints. Pick a different pair and month or try the two lead changes between Ottawa and Winnipeg.
 The annual chart starts with busier airports that report regularly. Select Show all airports to browse smaller airports or short histories. Searching by name, code or province always checks the full archive. Compare Toronto, Vancouver and Halifax ground rent per passenger movement and try the six federal revenue bands. Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open the Calgary passenger history to see when traffic passed its 2019 level. Compare Calgary with Edmonton, then check whether domestic and Canada–US routes followed the same pattern. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense. Open the YVR noise diary to compare annual aircraft movements, sound at a chosen monitor, noise concerns and the number of people reporting them. Switch to overnight runway activity and check what the other charts measure.
 <!-- /coolcode:guide -->
 
@@ -18,6 +19,23 @@ Try [Vancouver in 2025](https://coolcode.ca/terminalpulse/?group=Annual+passenge
 The interactive chart uses a common zero baseline across both airports. Gaps preserve missing periods. The previous-year and 2019 comparisons use the same sector and calendar month for screening. A missing count or zero denominator prevents a percentage comparison. Hover to preview, select a period to keep it and use the chart link to share the view. The URL includes the search, filters, airport keys and selected period. No search is sent to Statistics Canada.
 
 The [Calgary](https://coolcode.ca/terminalpulse/results/calgary-airport-passenger-traffic/), [Edmonton](https://coolcode.ca/terminalpulse/results/edmonton-airport-passenger-traffic/), [Ottawa](https://coolcode.ca/terminalpulse/results/ottawa-airport-passenger-traffic/) and [Winnipeg](https://coolcode.ca/terminalpulse/results/winnipeg-airport-passenger-traffic/) histories show the lowest annual count from 2020 onward, the first year back at or above 2019 and the contribution of each sector to the change since 2019. The annual table calculates changes from the previous calendar year and from 2019. The separate screening chart compares the latest reporting month with the same month in 2019.
+
+## Who else went through airport security?
+
+[Halifax and Winnipeg, April 2019](https://coolcode.ca/terminalpulse/?gates=YHZ.YWG.2019-04.3#gates) came within 73 passenger screenings. The lead changed when non-passengers at the same pre-board checkpoints were included. The first two steps are subtotals. The last two use independently published totals. Each step shows one more group from the same month. The order illustrates arithmetic, with no information about the order in which people were screened.
+
+| Screening group | Halifax (YHZ) | Winnipeg (YWG) |
+| --- | ---: | ---: |
+| Domestic passengers | 104,233 | 124,901 |
+| Canada–US passengers | 20,740 | 20,276 |
+| Other international passengers | 22,776 | 2,645 |
+| Total passengers | 147,749 | 147,822 |
+| Non-passengers | 3,787 | 1,410 |
+| Total screened traffic | 151,536 | 149,232 |
+
+Winnipeg’s domestic lead of 20,668 shrinks by 464, then by 20,131. The difference among non-passengers is 2,377 in Halifax’s favour, giving Halifax the final lead of 2,304. Try [March 2022 in Ottawa and Winnipeg](https://coolcode.ca/terminalpulse/?gates=YOW.YWG.2022-03.1#gates) for a lead that changes twice while adding passenger sectors alone.
+
+To verify, open the [monthly Statistics Canada ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/23100312-eng.zip). In 23100312.csv filter REF_DATE to 2019-04 and GEO to Halifax/Robert L Stanfield International, Nova Scotia and Winnipeg/James Armstrong Richardson International, Manitoba. Use VALUE in units of Number for the six Screened traffic categories. The [saved comparison](https://coolcode.ca/terminalpulse/data/checkpoints.json) lists its column order and separate UTC check time. The Non-passengers row includes people such as crew and airport staff assisting passengers at pre-board checkpoints. Dedicated non-passenger checkpoints are outside these counts. The metadata notes 1, 3 and 4 define coverage and possible data capture gaps. Screenings cannot identify distinct people, wait times or the number of employees at an airport.
 
 ## Data and interpretation
 
@@ -45,6 +63,10 @@ The [Vancouver airline fee calculator](https://coolcode.ca/terminalpulse/results
 The annual comparison joins Statistics Canada movements by calendar year to the authority’s [2025 consolidated accounts](https://www.yvr.ca/-/media/yvr/images/2025-annual-report/ilp-pdfs/english/yvr_2025_consolidated-financial-statements_en.pdf), statement of operations and notes 15 and 17(a). The main terminal improvement fee and eligible spending figures are separately rounded to tenths of a million. They exclude the South Terminal charge. The ground lease is an expense under a federal agreement. The annual result includes other income and expense. Passenger counts are contextual and may be revised separately.
 
 ## Expand or customize
+
+Set `gateExamples` in `web/config.json` to monthly screening pairs with two distinct codes from `airportCodes`, a shared month in YYYY-MM format and a short label. The first example supplies the opening teaser. Every mapped pair and shared month remains available in the selectors. Links use `?gates=YHZ.YWG.2019-04.3#gates`, where the last digit runs from 1 to 4. Selecting a boarding board number opens the underlying figures. Its chart link keeps both airports and the month in the main passenger chart. Quick comparisons also display city names. Changing the primary airport in the chart keeps the pinned month or year when covered.
+
+The existing weekly collector now extracts the non-passenger and all-screening rows from the same monthly ZIP in addition to passenger figures. It checks each airport’s published totals and reconciles monthly figures with the combined row for all eight airports before replacing the previous capture. Missing component rows stay null. Previously saved figures cannot disappear without review. The original histories and rankings keep their passenger-only definitions and schema. Use `python3 scripts/checkpoints.py PATH/airmonth.zip` only to rebuild this separate file from an already reviewed ZIP matching every passenger record. If the editions differ, run the full refresh below.
 
 Set `airportBatch` and `recordBatch` in `web/config.json` to positive whole numbers to change how many matches appear at once in the airport finder and the directory. All matches remain accessible. For interface changes, use the checked-in passenger series and follow the offline checks and main-branch publication steps below. The chart, ranking and worksheet downloads are generated in the browser.
 

@@ -173,6 +173,11 @@
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201"
     }
   ],
+  "gateExamples": [
+    {"codes":["YHZ","YWG"], "month":"2019-04", "label":"Photo finish"},
+    {"codes":["YOW","YWG"], "month":"2022-03", "label":"Two lead changes"},
+    {"codes":["YOW","YWG"], "month":"2023-09", "label":"Another close call"}
+  ],
   "airportCodes": {
     "Vancouver International": "YVR",
     "Halifax/Robert L Stanfield International": "YHZ",
