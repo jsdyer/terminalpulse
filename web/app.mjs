@@ -80,8 +80,14 @@ function draw(cfg) {
   status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
   $('prev').disabled=page===0; $('next').disabled=(page+1)*take>=found.length;
 }
+const checkpoints = fetchJSON('data/checkpoints.json');
+const configuration = fetchJSON('config.json?v=pace1');
+Promise.all([import('./pace.mjs'), configuration, checkpoints])
+  .then(([module, cfg, data])=>module.comparison(cfg, data))
+  .catch(()=>{ /* The published two-month result is available offline. */ });
+
 async function main() {
-  const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  const [cfg,index] = await Promise.all([configuration,fetchJSON('data/index.json')]);
   const groups=await Promise.all(index.groups.map(async g=>{
     const records=await fetchJSON('data/'+g.file);
     cached.set(g.file,records);
@@ -186,7 +192,7 @@ async function main() {
     $('view').scrollIntoView({block:'start'});
   });
   load(params.get('facet')||'',false);
-  Promise.all([import('./gates.mjs'),fetchJSON('data/checkpoints.json')])
+  Promise.all([import('./gates.mjs'),checkpoints])
     .then(([module,data])=>module.board(cfg,data))
     .catch(()=>{
       $('gate-loading').textContent='The screening comparison could not load. The main airport charts use separate files.';

@@ -1,12 +1,39 @@
 <link rel="stylesheet" href="./departures.css?v=4">
 <link rel="stylesheet" href="./flight.css">
 <link rel="stylesheet" href="./gates.css">
+<link rel="stylesheet" href="./pace.css">
 <section class="terminal" aria-labelledby="terminal-title">
   <p class="sign"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 19h20v2H2ZM2 10l2-.65 3 2.5 4-1.3L6 4l2.2-.7 7.3 5.8 4.8-1.5c2.4-.75 3.3 2.2 1 3L5 16Z"/></svg> Canadian airport traffic</p>
   <h1 id="terminal-title">{{HEADING}}</h1>
-  <p class="intro">Compare passenger traffic across Canada’s airports by year or explore monthly security screenings.</p>
+  <p class="intro"><a href="#view">Compare airports by year or month ↓</a></p>
   <aside class="guide" aria-label="About this tool"><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 </aside>
+</section>
+<section id="pace" aria-labelledby="pace-answer">
+  <div class="pace-result" aria-live="polite" aria-atomic="true">
+    <p id="pace-caption" hidden><span></span><span>Passenger screenings</span></p>
+    {{PACE}}
+  </div>
+  <div id="pace-chart" hidden>
+    <div role="group" aria-label="Compare passenger screenings">
+      <button id="pace-total" type="button" aria-pressed="false">Monthly total</button>
+      <button id="pace-daily" type="button" aria-pressed="true">Daily average</button>
+    </div>
+    <a class="pace-row"><span></span><b></b><i aria-hidden="true"></i></a>
+    <a class="pace-row"><span></span><b></b><i aria-hidden="true"></i></a>
+  </div>
+  <div id="pace-controls" hidden>
+    <label>Airport<select id="pace-airport"></select></label>
+    <label>Months<select id="pace-month"></select></label>
+  </div>
+  <details>
+    <summary>How the averages work</summary>
+    <p id="pace-math"></p>
+    <p>Divide passenger screenings by calendar days, including leap days. Subtract the two averages before rounding. Daily traffic can vary. Repeat screenings count, crews and other non-passengers are excluded, and records can have gaps. These numbers cannot predict wait times.</p>
+    <p id="pace-source"></p>
+    <p>In <a id="pace-table" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201">Statistics Canada table 23-10-0312-01</a>, use Total passengers under Screened traffic. <a href="./data/checkpoints.json">Saved counts</a></p>
+  </details>
+  <a id="pace-history" hidden>Open passenger chart →</a>
 </section>
 <nav id="view" class="switch" aria-label="Explore airport data">
   <a href="#form">Airport directory</a>
@@ -157,4 +184,4 @@
 <label>Sort by<select id="record-order"><option value="name">Airport name</option><option value="latest">Last reported period</option><option value="count">Passengers in latest period</option></select></label></div>
 <p id="sort-note" hidden>Latest periods vary by airport. Use <a href="results/busiest-canadian-airports/">Rankings</a> to compare a single period.</p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
 </section>
-<section id="destinations"><h2>Airport profiles and rankings</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=gate5"></script>
+<section id="destinations"><h2>Airport profiles and rankings</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=pace1"></script>

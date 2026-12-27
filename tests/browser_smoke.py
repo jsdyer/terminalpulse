@@ -1,3 +1,4 @@
+from pace_browser import check_pace
 from gates_browser import check_gates
 from finder_browser import check_finder
 from flight_browser import check_flight
@@ -199,6 +200,7 @@ try:
         check_flight(page,base)
         check_finder(page,base)
         check_gates(page,base)
+        check_pace(page,base)
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

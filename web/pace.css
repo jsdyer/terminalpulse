@@ -1,0 +1,73 @@
+/* Make room for the first comparison under the CoolCode toolbar. */
+@media screen {
+  .landing main {padding-top:.7rem}
+  .terminal {padding-block:1.15rem;background-size:100% 100%,auto 145%;background-position:center,right 56%}
+  .terminal h1 {font-size:clamp(2rem,4vw,3.4rem);margin:.28rem 0 .4rem}
+  .terminal .intro {font-size:1rem;max-width:min(53%,30rem)}
+  .terminal .intro a {color:var(--sign);font-weight:700}
+  .terminal .guide {margin-top:.36rem;max-width:none}
+  @media(max-width:44rem) {
+    .terminal {
+      padding:.8rem 1rem;
+      background:linear-gradient(90deg,#071c37 25%,#071c37c7 64%,#071c3780),#071c37 url(airfield.webp) right center/auto 130% no-repeat
+    }
+    .terminal .intro {max-width:26rem;font-size:.90rem;text-shadow:0 1px 3px #071c37}
+    .terminal .guide p {text-wrap:balance}
+    .terminal .guide small, .terminal .guide a {color:white;text-shadow:0 1px 3px #071c37}
+    .sign {font-size:.65rem}
+  }
+}
+#pace {
+  background:white;border-inline:1px solid var(--line);padding:var(--gutter);
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-areas:"result chart" "controls chart" "method link";gap:.9rem clamp(1.3rem,4vw,3.5rem);
+  font-variant-numeric:tabular-nums
+}
+#pace [hidden] {display:none}
+.pace-result {grid-area:result;align-self:center}
+#pace-caption {font-size:.9rem;color:#0054a9;font-weight:700;line-height:1.35;margin:0}
+#pace-caption span+span {display:inline-block}
+#pace-caption span+span::before {content:" · ";white-space:pre}
+#pace-answer {margin:.4rem 0;font-size:clamp(1.55rem,2.4vw,2.12rem);line-height:1.12}
+#pace-explanation {margin:0;line-height:1.4;color:#334e67;text-wrap:pretty}
+#pace-controls {grid-area:controls;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:.6rem;align-self:end}
+#pace-controls label {font-size:.87rem;min-width:0;color:var(--muted)}
+#pace-controls select {width:100%;background:white;border-color:#91a7be;color:var(--ink);font-weight:700;font-size:1rem;padding-inline:.4rem}
+#pace-chart {grid-area:chart;display:grid;align-content:space-between;gap:.48rem}
+#pace-chart [role="group"] {
+  background:#e9f1fa;border-radius:.7rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:.22rem;gap:.22rem
+}
+#pace-chart button {background:none;border:none;border-radius:.54rem;color:var(--ink);padding:.35rem .15rem;font-weight:700;font-size:.95rem}
+#pace-chart button[aria-pressed="true"] {color:white;background:var(--accent)}
+#pace-chart button:hover {text-decoration:underline}
+.pace-row {display:grid;grid-template-columns:1fr auto;align-items:baseline;text-decoration:none;color:var(--ink);gap:.24rem .3rem}
+.pace-row span {font-size:.95rem;font-weight:700}
+.pace-row b {font:700 1.32rem/1.25 var(--mono)}
+.pace-row:hover span {text-decoration:underline}
+.pace-row i {grid-column:1/-1;height:.85rem;background:#e9f1fa;overflow:hidden;border-radius:.23rem}
+.pace-row i::after {content:"";display:block;background:#5c728c;width:var(--fill);height:100%}
+.pace-row.ahead i::after {background:var(--accent)}
+.pace-row.ahead b {color:var(--accent)}
+#pace details {grid-area:method;margin:0;font-size:.9rem;color:#334e67}
+#pace-history {grid-area:link;font-weight:700;font-size:.9rem;justify-self:end;align-self:start}
+@media(max-width:54rem) {
+  #pace {grid-template-columns:minmax(0,1fr);grid-template-areas:"result" "chart" "controls" "link" "method";gap:.85rem}
+  #pace-history {justify-self:start}
+  #pace-chart {gap:.7rem}
+}
+@media(max-width:30rem) {
+  #pace {padding:.9rem .85rem;gap:.7rem}
+  #pace-caption {font-size:.82rem}
+  #pace-caption span+span {display:block}
+  #pace-caption span+span::before {content:none}
+  #pace-explanation,.pace-row span {font-size:.9rem}
+  .pace-row b {font-size:1.16rem}
+  #pace-chart button {font-size:.88rem}
+  #pace-controls {gap:.4rem}
+  #pace-controls select {font-size:1rem;padding-inline:.2rem}
+}
+@media(max-width:23rem) {
+  #pace-controls {grid-template-columns:1fr}
+  #pace-chart button {font-size:.82rem}
+}
