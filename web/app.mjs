@@ -1,6 +1,6 @@
 import {passengerCount, selectRows, sourceLink} from './model.mjs?v=3';
 import {charts} from './chart.mjs?v=gate5';
-import {setupFinder, orderedRecords} from './airport-finder.mjs';
+import {setupFinder, orderedRecords} from './airport-finder.mjs?v=2';
 let chart;
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);

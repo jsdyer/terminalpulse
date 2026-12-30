@@ -106,9 +106,9 @@ def build(root=ROOT):
         selected=[r for r in allrows if match(r,p,c)]
         if not selected:raise ValueError('Empty example: '+p['slug'])
         if p.get('compareWith'):
-            title,intro,body=profiles.page(web,p,c,selected,allrows)
+            title,intro,body,summary=profiles.page(web,p,c,selected,allrows)
             render('results/'+p['slug']+'/',title,intro,body)
-            listings.append((p,intro))
+            listings.append((p,summary))
             continue
         intro=highlights(selected,c)
         query={k:p[k] for k in ['group','facet','q'] if p.get(k)}
@@ -129,14 +129,19 @@ def build(root=ROOT):
         if p.get('q')=='YVR':
             further += '<aside>'+diary+'</aside>'
         if 'results/'+p['slug']+'/' in profile_routes:
-            title,intro,body=profiles.page(web,p,c,selected,allrows)
+            title,intro,body,summary=profiles.page(web,p,c,selected,allrows)
             render('results/'+p['slug']+'/',title,intro,body+further)
-            listings.append((p,intro))
+            listings.append((p,summary))
             continue
         charts = ''.join(history_chart(web, row, "../../") for row in selected[:2])
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p>'+charts+'<p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+further+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
-        listings.append((p,intro))
-    directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
+        listings.append((p,esc(intro)))
+    directory='<h1>'+esc(c['directoryTitle'])+'</h1><div class="airport-cards">'
+    for p,summary in listings:
+        url=base+'results/'+p['slug']+'/'
+        label=profiles.short_name(p)+' · '+p['q'] if 'results/'+p['slug']+'/' in profile_routes else p['title']
+        directory+='<section><h2>'+link(url,label)+'</h2><p>'+summary+'</p></section>'
+    directory+='</div>'
     render('results/',c['directoryTitle'],c['description'],directory+diary+'<h2>Airport finances</h2><p>'+fee_link+'</p><h2>Rank airports for one period</h2><ul>'+ranking_links+'</ul>')
     body=(web/'search.html').read_text().replace('{{SHORTLIST}}', esc(json.dumps(shortlist, ensure_ascii=False)))
     body=body.replace('{{PACE}}', pace.preview(web,c))

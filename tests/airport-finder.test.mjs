@@ -14,3 +14,13 @@ test('latest observed counts keep genuine zeros ahead of missing data without ch
   assert.deepEqual(orderedRecords(rows,'latest'),[c,b,a]);
   assert.deepEqual(rows,[a,c,b]);
 });
+
+test('annual previews rank matching cities by latest year, then traffic, without changing the finder',()=>{
+  const old=['Toronto A','Annual','Ontario','2019',5000];
+  const small=['Toronto B','Annual','Ontario','2025',0];
+  const large=['Toronto C (YYZ)','Annual','Ontario','2025',1000];
+  const rows=[old,small,large];
+  assert.deepEqual(matchingAirports(rows,'Toronto',true),[large,small,old]);
+  assert.deepEqual(matchingAirports(rows,'Toronto'),[old,small,large]);
+  assert.deepEqual(matchingAirports([a,b],'YVR',true),[b,a]);
+});

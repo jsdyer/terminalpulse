@@ -6,11 +6,11 @@
 }
 .air-note{
   background:linear-gradient(112deg,var(--ink) 25%,#112d55);
-  padding:clamp(1rem,3vw,2rem);border-radius:1rem;
+  padding:clamp(.92rem,2vw,1.5rem);border-radius:1rem;
   color:#f6fbff;position:relative;isolation:isolate;overflow:hidden
 }
 .air-note h1{
-  font:750 clamp(1.78rem,3.45vw,2.9rem)/1.05 var(--display,system-ui);
+  font:750 clamp(1.42rem,2.6vw,2rem)/1.05 var(--display,system-ui);
   letter-spacing:-.036em;margin:.5rem 0 .7rem;color:white;max-width:80%;text-wrap:balance
 }
 .air-note .intro{color:#edf6ff;line-height:1.45;max-width:min(77%,47rem);font-size:1.04rem}
@@ -53,7 +53,7 @@ main .switch a,.field-actions button{padding-block:.44rem}
   :is(#compare-noise,#annual,#reports,#accounts,#calculator,#terms){padding:.85rem}
   .field-actions button{padding-inline:.68rem;font-size:.88rem;flex:1 1 auto}
   .air-note .code{font-size:.69rem;letter-spacing:.04em}
-  .air-note h1{font-size:clamp(1.45rem,6.8vw,1.9rem);line-height:1.1}
+  .air-note h1{font-size:clamp(1.28rem,5.2vw,1.5rem);line-height:1.1}
   .air-note .intro{font-size:.93rem}
   .air-note + nav.switch{display:grid;grid-template-columns:1fr 1fr;gap:0 .4rem;line-height:1.25}
   .air-note + nav.switch a{font-size:.86rem;display:inline-flex;align-items:center;min-height:2.45rem}

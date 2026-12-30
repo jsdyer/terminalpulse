@@ -132,6 +132,10 @@ def airport_row(rows, code, key):
     return found[0]
 
 
+def short_name(spec):
+    return spec['title'].partition(' airport passenger traffic')[0]
+
+
 def page(web, spec, config, selected, allrows):
     code = spec['q']
     peers = [p for p in config['pages'] if p.get('q') in config['airportCodes'].values() and p['q'] != code]
@@ -152,28 +156,31 @@ def page(web, spec, config, selected, allrows):
     title = f'{spec["title"]}, {first}–{last}'
     intro = (f'{annual[0]} recorded {latest:,} passenger movements in {last}, '
              f'{comparison(latest, baseline)} the 2019 total.')
+    summary = (f'<strong>{latest:,}</strong> passenger movements in {last}'
+               f'<span>{comparison(latest, baseline)} the 2019 total</span>')
     growth = (f'Traffic rose by <strong>{latest - counts[low]:,}</strong> movements from the '
               f'{low} low to {last}.' if latest > counts[low] else
               f'The {last} total was the lowest since 2019.')
     body = f'''<article class="airport-profile">
 <section class="station-head">
 <div class="profile-id"><span>Airport</span><strong>{escape(code)}</strong><span>{escape(annual[2])}</span></div>
-<div class="profile-headline"><h1>{escape(spec["title"])}</h1><p class="intro">{escape(intro)}</p></div>
+<div class="profile-headline"><h1>{escape(short_name(spec))}</h1><p class="intro">{summary}</p></div>
 </section>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<nav aria-label="In this profile"><a href="#years">Full annual table</a><a href="#screenings">Monthly screening</a>
-<a href="{compare}">Compare {code} with {peer}</a><a href="../../?q={escape(code)}#traffic">Explore these records</a></nav>
+<nav aria-label="In this profile"><a href="#years">Annual table</a><a href="#screenings">Monthly screening</a>
+<a href="{compare}">Compare {code} with {peer}</a><a href="../../?q={escape(code)}#traffic">Open charts</a></nav>
 <section class="saved-chart" id="movements">
 <h2>Annual passenger movements, {first}–{last}</h2>
+{period_reader(annual, code, counts, rankings['annual'])}
+<div class="timeline" style="--level:{baseline/max(counts.values()):.5%}">{chart_bars(annual, counts, BASE)}</div>
 <dl class="milestones">
 <div><dt>2019 baseline</dt><dd>{baseline:,}</dd></div>
 <div><dt>Post-2019 low · {low}</dt><dd>{counts[low]:,}</dd></div>
 <div><dt>Latest year · {last}</dt><dd>{latest:,}</dd></div>
 </dl>
-{period_reader(annual, code, counts, rankings['annual'])}
-<div class="timeline" style="--level:{baseline/max(counts.values()):.5%}">{chart_bars(annual, counts, BASE)}</div>
 <p class="hint">The dashed line marks 2019 traffic. Each bar opens one year. The scale starts at zero. The busiest year was {peak} with {counts[peak]:,} movements.</p>
-<p>{growth} {result} <a href="{escape(annual[8])}">Statistics Canada annual table</a></p>
+<p>{growth} {result}</p>
+<p class="hint"><a href="{escape(annual[8])}">Statistics Canada annual table</a> · {escape(annual[0])}</p>
 </section>
 {sector_table(annual, series, last)}
 {annual_table(annual, counts)}
@@ -183,4 +190,4 @@ def page(web, spec, config, selected, allrows):
 <a href="../busiest-canadian-airports/">Annual airport rankings</a><a href="../">All airport histories</a></nav>
 </article>
 <script type="module" src="../../groundside-profile.mjs"></script>'''
-    return title, intro, body
+    return title, intro, body, summary

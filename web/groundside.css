@@ -4,10 +4,10 @@
 .rank-tabs a{font-weight:700;color:var(--night);padding:.28rem 0;text-decoration:none}
 .rank-tabs a:hover,.rank-tabs a[aria-current]{color:var(--sky);text-decoration:underline;text-underline-offset:.4rem;text-decoration-thickness:2px}
 .rank-tabs a:last-child{margin-left:auto;color:var(--sky)}
-.rank-board{background:linear-gradient(115deg,#0a182f,#143369);border-radius:1rem;color:white;padding:clamp(1rem,2.5vw,1.85rem)}
+.rank-board{background:linear-gradient(115deg,#0a182f,#143369);border-radius:1rem;color:white;padding:clamp(.9rem,2vw,1.4rem)}
 .rank-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem;letter-spacing:.09em;font:700 .8rem/1.35 var(--mono,monospace);color:#83e6ff;text-transform:uppercase}
 .rank-label span{font-weight:400;font-size:.77rem;letter-spacing:.03em;color:#d7e7fc}
-.rank-board h1{font:750 clamp(1.6rem,3.2vw,2.45rem)/1.13 var(--display,system-ui);letter-spacing:-.04em;color:white;margin:.62rem 0}
+.rank-board h1{font:750 clamp(1.3rem,2.7vw,2rem)/1.13 var(--display,system-ui);letter-spacing:-.04em;color:white;margin:.62rem 0}
 #rank-year{color:#ffd175;white-space:nowrap}
 .rank-board .rank-jump{display:none}
 .rank-board p{color:#e5effd;margin:.6rem 0 1rem}

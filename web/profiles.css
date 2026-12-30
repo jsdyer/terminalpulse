@@ -1,5 +1,4 @@
 .airport-profile { font-variant-numeric:tabular-nums }
-.airport-profile h1 { font-size:clamp(2rem,5vw,3.65rem) }
 .airport-profile nav { gap:.5rem 1.25rem; font-weight:600 }
 .milestones { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 2rem; margin-block:1rem }
 .milestones dd { font-size:clamp(1.35rem,3vw,1.9rem); font-weight:700; line-height:1.2 }
@@ -32,16 +31,18 @@
 
 /* Airport code, record and period selector stay aligned with the underlying bars. */
 .station-head{background:linear-gradient(105deg,#0b1b36,#173973);border-radius:1rem;color:white;display:flex;align-items:stretch;overflow:hidden;position:relative}
-.profile-id{display:grid;min-width:11.2rem;padding:1.25rem 1rem;place-content:center;justify-items:center;gap:.34rem;border-right:1px dashed #5f7ca4;background:#102952;text-align:center}
+.profile-id{display:grid;min-width:9.25rem;padding:1rem .8rem;place-content:center;justify-items:center;gap:.34rem;border-right:1px dashed #5f7ca4;background:#102952;text-align:center}
 .profile-id span{font-size:.87rem;color:#d4e5ff}
 .profile-id span:first-child{font:700 .75rem/1.2 var(--mono);text-transform:uppercase;color:#87e5ff;letter-spacing:.12em}
-.profile-id strong{font:700 3.1rem/1.15 var(--mono);color:#ffd167}
-.profile-headline{padding:clamp(1.1rem,2.6vw,2rem);align-content:center}
-.station-head h1{font-size:clamp(1.65rem,3.4vw,2.65rem);color:white;margin:0 0 .62rem}
-.station-head .intro{font-size:1.04rem;color:#e4edfc}
-.airport-profile [data-coolcode-commitments]{margin:.48rem 0 1rem}
+.profile-id strong{font:700 2.35rem/1.15 var(--mono);color:#ffd167}
+.profile-headline{padding:clamp(.82rem,1.55vw,1.2rem);align-content:center}
+.station-head h1{font-size:clamp(1.26rem,2.15vw,1.8rem);color:white;margin:0 0 .2rem}
+.station-head .intro{margin:0;color:#e4edfc}
+.station-head .intro strong{font:700 clamp(1.42rem,2.45vw,2rem)/1.3 var(--mono);color:#ffd167}
+.station-head .intro span{display:block;margin-top:.22rem;font-size:.94rem}
+.airport-profile [data-coolcode-commitments]{margin:.35rem 0 .65rem}
 .airport-profile .saved-chart{border:1px solid #cbd8e6;border-radius:.95rem;padding:clamp(.9rem,2.3vw,1.7rem)}
-.airport-profile .saved-chart h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+.airport-profile .saved-chart h2{font-size:clamp(1.15rem,2.3vw,1.46rem)}
 .airport-profile .milestones{gap:.5rem}
 .airport-profile .milestones>div{background:#eff4fb;padding:.72rem .95rem;border-radius:.6rem;flex:1}
 .airport-profile .milestones>div:last-child{background:#e6f2ff}
@@ -72,11 +73,17 @@
 }
 @media(max-width:640px){
   .station-head{display:block}
-  .profile-id{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.5rem;border-right:0;border-bottom:1px dashed #5f7ca4;padding:.75rem 1rem}
+  .profile-id{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.5rem;border-right:0;border-bottom:1px dashed #5f7ca4;padding:.38rem .94rem}
   .profile-id span:first-child{display:none}
-  .profile-id strong{font-size:1.8rem}
-  .station-head .intro{font-size:.96rem}
-  .profile-headline{padding:.95rem 1rem}
+  .profile-id strong{font-size:1.3rem}
+  .station-head .intro{font-size:.92rem}
+  .station-head .intro strong{display:block}
+  .station-head .intro span{font-size:.84rem}
+  .airport-profile [data-coolcode-commitments] small{font-size:.76rem}
+  .airport-profile [data-coolcode-commitments] a{white-space:nowrap}
+  .airport-profile .saved-chart{margin-block:.72rem}
+  .date-reader{margin:.74rem 0}
+  .profile-headline{padding:.65rem .94rem}
   .airport-profile nav{font-size:.89rem;gap:.45rem 1rem}
   .airport-profile .milestones{display:block}
   .airport-profile .milestones>div{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem;padding:.54rem .65rem;margin-bottom:.33rem}

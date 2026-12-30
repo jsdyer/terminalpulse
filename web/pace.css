@@ -1,21 +1,66 @@
-/* Make room for the first comparison under the CoolCode toolbar. */
-@media screen {
-  .landing main {padding-top:.7rem}
-  .terminal {padding-block:1.15rem;background-size:100% 100%,auto 145%;background-position:center,right 56%}
-  .terminal h1 {font-size:clamp(2rem,4vw,3.4rem);margin:.28rem 0 .4rem}
-  .terminal .intro {font-size:1rem;max-width:min(53%,30rem)}
-  .terminal .intro a {color:var(--sign);font-weight:700}
-  .terminal .guide {margin-top:.36rem;max-width:none}
-  @media(max-width:44rem) {
-    .terminal {
-      padding:.8rem 1rem;
-      background:linear-gradient(90deg,#071c37 25%,#071c37c7 64%,#071c3780),#071c37 url(airfield.webp) right center/auto 130% no-repeat
-    }
-    .terminal .intro {max-width:26rem;font-size:.90rem;text-shadow:0 1px 3px #071c37}
-    .terminal .guide p {text-wrap:balance}
-    .terminal .guide small, .terminal .guide a {color:white;text-shadow:0 1px 3px #071c37}
-    .sign {font-size:.65rem}
-  }
+/* The airfield stays visible while the lookup expands beneath it. */
+.landing main {padding-top:.65rem}
+.terminal {background:white;padding:0;color:var(--ink);overflow:hidden}
+.masthead {
+  padding:.85rem var(--gutter);
+  background:linear-gradient(90deg,#071c37 24%,#071c37bc 43%,transparent 65%),
+    #071c37 url(airfield.webp) right center / auto 165% no-repeat
+}
+.terminal h1 {font-size:clamp(1.55rem,2.6vw,2.15rem);margin:.2rem 0 0;letter-spacing:-.045em}
+.sign {font-size:.69rem;gap:.36rem;letter-spacing:.08em}
+.sign svg {width:1.35rem}
+.terminal .intro {max-width:none;margin:.5rem var(--gutter) 0;font-size:.92rem}
+.terminal .intro a {color:var(--accent);font-weight:700}
+.terminal .guide {max-width:none;margin:.16rem var(--gutter) .68rem}
+.terminal .guide :is(p,small,a) {color:var(--muted);font-size:.8rem}
+.lookup {padding:.85rem var(--gutter) 0}
+.lookup label {margin-bottom:.32rem}
+.lookup-field {position:relative}
+.lookup-field svg {position:absolute;width:1.35rem;left:.88rem;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}
+#airport-lookup {width:100%;padding:.65rem .65rem .65rem 2.7rem;min-height:3rem;border:1px solid #7e9cbe;border-radius:.55rem;color:var(--ink)}
+#airport-lookup:not(:placeholder-shown) {padding-right:3rem}
+#airport-lookup::-webkit-search-cancel-button {display:none}
+#lookup-clear {position:absolute;right:3px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--accent);font-size:1.55rem;line-height:1;width:2.7rem}
+#airport-lookup:focus {outline:3px solid #c3e1ff;border-color:var(--accent);outline-offset:0}
+#airport-lookup::placeholder {color:var(--muted)}
+#airport-examples {display:flex;align-items:center;gap:.44rem;margin-top:.4rem;font-size:.91rem;color:var(--muted)}
+#airport-examples button,#lookup-more {
+  padding:.3rem .73rem;border-radius:2rem;background:#f0f6ff;border:1px solid #ccdef5;color:#0057ac;min-height:2.18rem
+}
+#airport-examples button:hover,#lookup-more:hover {background:#dcecff}
+#lookup-status {margin:.5rem 0 0}
+#lookup-status:empty {display:none}
+#airport-matches {padding:0;margin:0;list-style:none}
+#airport-matches li {
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:.65rem 1rem;
+  align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)
+}
+#airport-matches small {display:block;color:var(--muted);font-size:.93rem}
+#airport-matches .count {font:700 1.55rem/1.2 var(--mono);color:var(--accent)}
+#airport-matches :is(button,a) {font-weight:700;font-size:.94rem;text-align:center}
+#airport-matches button {background:var(--accent);border:0;border-radius:.5rem;padding:.48rem 1rem}
+#airport-matches button:hover {background:#004b9e}
+#lookup-more {margin:.62rem 0}
+#pace-panel {margin:0;border-top:1px solid var(--line)}
+#pace-panel>summary {background:white;padding:.76rem var(--gutter)}
+@media(max-width:52rem) {
+  #airport-matches li {grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem}
+  #airport-matches li div {grid-column:1/-1;line-height:1.35}
+  #airport-matches button {padding:.42rem .5rem}
+}
+@media(max-width:34rem) {
+  .masthead {background-size:100% 100%,auto 135%;background-position:center,right center}
+  .sign {font-size:.6rem;letter-spacing:.045em}
+  .terminal .intro {font-size:.88rem}
+  .terminal .guide :is(p,small,a) {font-size:.75rem}
+  #airport-examples {font-size:.84rem}
+  #airport-examples button {padding-inline:.62rem}
+}
+@media(max-width:22rem) {
+  .masthead {background-size:100% 100%,auto 110%}
+  .terminal .guide p a {white-space:nowrap}
+  #airport-lookup {padding-left:2.06rem}
+  .lookup-field svg {width:1.1rem;left:.6rem}
 }
 #pace {
   background:white;border-inline:1px solid var(--line);padding:var(--gutter);
@@ -28,7 +73,7 @@
 #pace-caption {font-size:.9rem;color:#0054a9;font-weight:700;line-height:1.35;margin:0}
 #pace-caption span+span {display:inline-block}
 #pace-caption span+span::before {content:" · ";white-space:pre}
-#pace-answer {margin:.4rem 0;font-size:clamp(1.55rem,2.4vw,2.12rem);line-height:1.12}
+#pace-answer {margin:.4rem 0;font-size:clamp(1.35rem,2.25vw,1.8rem);line-height:1.12}
 #pace-explanation {margin:0;line-height:1.4;color:#334e67;text-wrap:pretty}
 #pace-controls {grid-area:controls;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:.6rem;align-self:end}
 #pace-controls label {font-size:.87rem;min-width:0;color:var(--muted)}
